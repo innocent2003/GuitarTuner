@@ -1,11 +1,19 @@
 <resources>
     <string name="app_name">Guitar Tuner</string>
-    <string name="standard_tuning">Standard tuning · E A D G B E</string>
-    <string name="play_a_string">Play a string</string>
+    <string name="app_title">GUITAR TUNER</string>
+    <string name="guitar_6_string">Guitar 6-string</string>
+    <string name="auto">AUTO</string>
+    <string name="choose_tuning">Choose tuning</string>
+    <string name="play_a_string">(Play a string to start)</string>
     <string name="in_tune">In tune</string>
-    <string name="tune_up">Tune up ↑</string>
-    <string name="tune_down">Tune down ↓</string>
-    <string name="auto_detect">Auto detect string</string>
+    <string name="tune_up">Too low · tune up ↑</string>
+    <string name="tune_down">Too high · tune down ↓</string>
+    <string name="playing_reference">Playing reference %1$s…</string>
+    <string name="coming_soon">Coming soon</string>
+    <string name="nav_tuner">Tuner</string>
+    <string name="nav_chords">Chords</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_settings">Settings</string>
     <string name="mic_permission_denied">Microphone permission is required to tune</string>
     <string name="mic_unavailable">Microphone is not available</string>
 </resources>

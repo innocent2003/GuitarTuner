@@ -1,11 +1,19 @@
 <resources>
     <string name="app_name">Lên dây Guitar</string>
-    <string name="standard_tuning">Chuẩn · E A D G B E</string>
-    <string name="play_a_string">Hãy gảy một dây đàn</string>
+    <string name="app_title">GUITAR TUNER</string>
+    <string name="guitar_6_string">Guitar 6 dây</string>
+    <string name="auto">TỰ ĐỘNG</string>
+    <string name="choose_tuning">Chọn kiểu lên dây</string>
+    <string name="play_a_string">(Gảy một dây để bắt đầu)</string>
     <string name="in_tune">Đã chuẩn</string>
-    <string name="tune_up">Vặn căng lên ↑</string>
-    <string name="tune_down">Vặn chùng xuống ↓</string>
-    <string name="auto_detect">Tự nhận dây</string>
+    <string name="tune_up">Thấp · vặn căng lên ↑</string>
+    <string name="tune_down">Cao · vặn chùng xuống ↓</string>
+    <string name="playing_reference">Đang phát âm mẫu %1$s…</string>
+    <string name="coming_soon">Sắp ra mắt</string>
+    <string name="nav_tuner">Tuner</string>
+    <string name="nav_chords">Hợp âm</string>
+    <string name="nav_tools">Công cụ</string>
+    <string name="nav_settings">Cài đặt</string>
     <string name="mic_permission_denied">Cần quyền micro để lên dây</string>
     <string name="mic_unavailable">Không dùng được micro</string>
 </resources>
