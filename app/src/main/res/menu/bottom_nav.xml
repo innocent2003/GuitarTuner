@@ -5,9 +5,9 @@
         android:icon="@drawable/ic_nav_tuner"
         android:title="@string/nav_tuner" />
     <item
-        android:id="@+id/nav_chords"
-        android:icon="@drawable/ic_nav_chords"
-        android:title="@string/nav_chords" />
+        android:id="@+id/nav_chromatic"
+        android:icon="@drawable/ic_nav_chromatic"
+        android:title="@string/nav_chromatic" />
     <item
         android:id="@+id/nav_tools"
         android:icon="@drawable/ic_nav_tools"

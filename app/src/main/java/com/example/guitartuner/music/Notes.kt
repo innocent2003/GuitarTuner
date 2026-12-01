@@ -1,4 +1,4 @@
-package com.example.guitartuner
+package com.example.guitartuner.music
 
 import kotlin.math.abs
 import kotlin.math.ln
@@ -7,7 +7,7 @@ import kotlin.math.roundToInt
 
 data class GuitarString(val midi: Int) {
     val frequency: Double get() = Notes.midiToFreq(midi)
-    val label: String get() = Notes.name(midi) + Notes.octave(midi)
+    val label: String get() = Notes.label(midi)
 }
 
 /** Strings ordered low (6th string) to high (1st string). */
@@ -15,7 +15,10 @@ data class Tuning(val name: String, val strings: List<GuitarString>)
 
 object Notes {
     private val NAMES = arrayOf("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
-    const val A4 = 440.0
+    const val DEFAULT_A4 = 440.0
+
+    /** Reference pitch (calibration). Updated from settings. */
+    @Volatile var a4: Double = DEFAULT_A4
 
     private fun tuning(name: String, vararg midi: Int) = Tuning(name, midi.map { GuitarString(it) })
 
@@ -33,15 +36,17 @@ object Notes {
     /** Standard tuning, low to high: E2 A2 D3 G3 B3 E4. */
     val STANDARD: List<GuitarString> = TUNINGS.first().strings
 
-    fun midiToFreq(midi: Int): Double = A4 * 2.0.pow((midi - 69) / 12.0)
+    fun midiToFreq(midi: Int): Double = a4 * 2.0.pow((midi - 69) / 12.0)
 
-    fun freqToMidiExact(freq: Double): Double = 69 + 12 * ln(freq / A4) / ln(2.0)
+    fun freqToMidiExact(freq: Double): Double = 69 + 12 * ln(freq / a4) / ln(2.0)
 
     fun nearestMidi(freq: Double): Int = freqToMidiExact(freq).roundToInt()
 
-    fun name(midi: Int): String = NAMES[((midi % 12) + 12) % 12]
+    fun name(midi: Int): String = NAMES[Math.floorMod(midi, 12)]
 
     fun octave(midi: Int): Int = Math.floorDiv(midi, 12) - 1
+
+    fun label(midi: Int): String = name(midi) + octave(midi)
 
     /** Cents of [freq] relative to [target] Hz. */
     fun cents(freq: Double, target: Double): Double = 1200 * ln(freq / target) / ln(2.0)

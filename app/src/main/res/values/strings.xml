@@ -11,9 +11,71 @@
     <string name="playing_reference">Playing reference %1$s…</string>
     <string name="coming_soon">Coming soon</string>
     <string name="nav_tuner">Tuner</string>
-    <string name="nav_chords">Chords</string>
+    <string name="nav_chromatic">Chromatic</string>
     <string name="nav_tools">Tools</string>
     <string name="nav_settings">Settings</string>
     <string name="mic_permission_denied">Microphone permission is required to tune</string>
     <string name="mic_unavailable">Microphone is not available</string>
+    <string name="generated_sound">Generated sound</string>
+    <string name="generated_sound_value">Generated sound: %1$s</string>
+    <string name="sound_sine">Pure tone</string>
+    <string name="sound_pluck">Plucked string</string>
+    <string name="previous_note">Previous note</string>
+    <string name="next_note">Next note</string>
+    <string name="play_reference">Play reference note</string>
+    <string name="tool_metronome">Metronome</string>
+    <string name="tool_chord_quiz">Learn chords</string>
+    <string name="tool_chord_library">Chord library</string>
+    <string name="back">Back</string>
+    <string name="beats_per_bar">Beats per bar</string>
+    <string name="tap_tempo">Tap tempo</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="chord_major">major</string>
+    <string name="chord_minor">minor</string>
+    <string name="voicing_n">#%1$d · %2$s</string>
+    <string name="tap_to_hear">Tap a diagram to hear the chord</string>
+    <string name="quiz_basic">Major / minor</string>
+    <string name="quiz_all">All chords</string>
+    <string name="quiz_question">Which chord is this?</string>
+    <string name="listen">Listen</string>
+    <string name="next">Next chord</string>
+    <string name="quiz_correct">Correct!</string>
+    <string name="quiz_wrong">Not quite, it is %1$s</string>
+    <string name="quiz_score">Score: %1$d / %2$d</string>
+    <string name="settings_header_title">Tune · Play · Practice</string>
+    <string name="settings_header_subtitle">Everything you need to keep your guitar in tune.</string>
+    <string name="calibration">Calibration</string>
+    <string name="calibration_subtitle">Concert pitch A4 = %1$s Hz</string>
+    <string name="calibration_hint">Standard concert pitch is 440 Hz. Change it to tune together with an instrument that cannot be retuned (e.g. a piano).</string>
+    <string name="a4_value">A4 = %1$s Hz</string>
+    <string name="reset">Reset</string>
+    <string name="tuner_options">Tuner options</string>
+    <string name="tuner_options_subtitle">In-tune accuracy ±%1$d cents</string>
+    <string name="tolerance_option">±%1$d cents</string>
+    <string name="app_settings">App settings</string>
+    <string name="app_settings_subtitle">Language: %1$s · Keep screen on: %2$s</string>
+    <string name="on">on</string>
+    <string name="off">off</string>
+    <string name="language">Language</string>
+    <string name="language_system">System default</string>
+    <string name="keep_screen_on">Keep screen on while tuning</string>
+    <string name="about_app">About the app</string>
+    <string name="support">Customer support</string>
+    <string name="rate_us">Rate us</string>
+    <string name="share">Share</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="terms">Terms and conditions</string>
+    <string name="version_format">Version %1$s</string>
+    <string name="about_message">Version %1$s
+
+A guitar tuner with chromatic tuner, metronome and chord tools.</string>
+    <string name="support_subject">Guitar Tuner %1$s – support</string>
+    <string name="share_text">I tune my guitar with this app: %1$s</string>
+    <string name="no_app_to_open">No app found to open this</string>
+
+    <!-- Fill these in before publishing; empty = the menu item shows "Coming soon". -->
+    <string name="support_email" translatable="false"></string>
+    <string name="privacy_url" translatable="false"></string>
+    <string name="terms_url" translatable="false"></string>
 </resources>

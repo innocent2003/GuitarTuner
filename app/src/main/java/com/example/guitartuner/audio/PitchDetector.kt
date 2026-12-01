@@ -1,4 +1,4 @@
-package com.example.guitartuner
+package com.example.guitartuner.audio
 
 /**
  * YIN pitch detection (de Cheveigné & Kawahara, 2002).

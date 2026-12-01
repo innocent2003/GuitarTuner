@@ -1,25 +1,24 @@
-package com.example.guitartuner
+package com.example.guitartuner.ui.tuner
 
-import android.Manifest
-import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.SystemClock
-import android.view.WindowManager
+import android.view.View
 import android.widget.TextView
-import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.example.guitartuner.R
+import com.example.guitartuner.audio.TonePlayer
+import com.example.guitartuner.music.Notes
+import com.example.guitartuner.music.Tuning
+import com.example.guitartuner.ui.MicFragment
+import com.example.guitartuner.ui.widget.HeadstockView
+import com.example.guitartuner.ui.widget.TunerMeterView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
 import java.util.Locale
 import kotlin.math.abs
 
-class MainActivity : AppCompatActivity() {
+/** Guitar tuner: auto-detects the string (or tune one selected string), headstock buttons play reference notes. */
+class TunerFragment : MicFragment(R.layout.fragment_tuner) {
 
     private lateinit var meter: TunerMeterView
     private lateinit var headstock: HeadstockView
@@ -29,9 +28,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tuningName: TextView
     private lateinit var autoSwitch: MaterialSwitch
 
-    private val recorder = AudioPitchRecorder { hz -> runOnUiThread { onPitch(hz) } }
     private val tonePlayer = TonePlayer()
-
     private var tuning: Tuning = Notes.TUNINGS.first()
 
     /** Manually selected string index (0 = lowest); -1 = auto detect. */
@@ -39,82 +36,43 @@ class MainActivity : AppCompatActivity() {
     private var smoothedHz = -1.0
     private var silentFrames = 0
 
-    /** Ignore the microphone until this time, so the app doesn't "hear" its own reference tone. */
+    /** Ignore the microphone until this time, so we don't "hear" our own reference tone. */
     private var muteMicUntil = 0L
 
-    private val requestMic =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            if (granted) startListening() else statusText.setText(R.string.mic_permission_denied)
-        }
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        meter = view.findViewById(R.id.meter)
+        headstock = view.findViewById(R.id.headstock)
+        noteText = view.findViewById(R.id.note_text)
+        freqText = view.findViewById(R.id.freq_text)
+        statusText = view.findViewById(R.id.status_text)
+        tuningName = view.findViewById(R.id.tuning_name)
+        autoSwitch = view.findViewById(R.id.auto_switch)
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-
-        meter = findViewById(R.id.meter)
-        headstock = findViewById(R.id.headstock)
-        noteText = findViewById(R.id.note_text)
-        freqText = findViewById(R.id.freq_text)
-        statusText = findViewById(R.id.status_text)
-        tuningName = findViewById(R.id.tuning_name)
-        autoSwitch = findViewById(R.id.auto_switch)
-
+        meter.tolerance = settings.tolerance.toFloat()
         headstock.onStringClick = { index -> onStringTapped(index) }
 
         autoSwitch.isChecked = true
         autoSwitch.setOnCheckedChangeListener { _, checked ->
-            if (checked) {
-                selectedIndex = -1
-            } else if (selectedIndex < 0) {
-                selectedIndex = 0
-            }
+            if (checked) selectedIndex = -1 else if (selectedIndex < 0) selectedIndex = 0
             showIdle()
         }
+        view.findViewById<View>(R.id.tuning_card).setOnClickListener { showTuningPicker() }
 
-        findViewById<android.view.View>(R.id.tuning_card).setOnClickListener { showTuningPicker() }
-
-        val nav = findViewById<BottomNavigationView>(R.id.bottom_nav)
-        nav.selectedItemId = R.id.nav_tuner
-        nav.setOnItemSelectedListener { item ->
-            if (item.itemId != R.id.nav_tuner) {
-                Toast.makeText(this, R.string.coming_soon, Toast.LENGTH_SHORT).show()
-            }
-            item.itemId == R.id.nav_tuner
-        }
-
-        applyTuning(tuning)
-    }
-
-    override fun onResume() {
-        super.onResume()
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
-            == PackageManager.PERMISSION_GRANTED
-        ) {
-            startListening()
-        } else {
-            requestMic.launch(Manifest.permission.RECORD_AUDIO)
-        }
+        applyTuning(Notes.TUNINGS.getOrElse(settings.tuningIndex) { Notes.TUNINGS.first() })
     }
 
     override fun onPause() {
         super.onPause()
-        recorder.stop()
         tonePlayer.stop()
     }
 
-    private fun startListening() {
-        if (!recorder.start()) statusText.setText(R.string.mic_unavailable)
+    override fun onMicDenied() {
+        statusText.setText(R.string.mic_permission_denied)
     }
 
     private fun applyTuning(t: Tuning) {
         tuning = t
+        settings.tuningIndex = Notes.TUNINGS.indexOf(t)
         tuningName.text = t.name
         headstock.labels = t.strings.map { it.label }
         smoothedHz = -1.0
@@ -122,8 +80,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showTuningPicker() {
-        val names = Notes.TUNINGS.map { tn -> "${tn.name}  (${tn.strings.joinToString(" ") { Notes.name(it.midi) }})" }
-        MaterialAlertDialogBuilder(this)
+        val names = Notes.TUNINGS.map { tn ->
+            "${tn.name}  (${tn.strings.joinToString(" ") { Notes.name(it.midi) }})"
+        }
+        MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.choose_tuning)
             .setSingleChoiceItems(names.toTypedArray(), Notes.TUNINGS.indexOf(tuning)) { dialog, which ->
                 applyTuning(Notes.TUNINGS[which])
@@ -137,7 +97,7 @@ class MainActivity : AppCompatActivity() {
         selectedIndex = index
         if (autoSwitch.isChecked) autoSwitch.isChecked = false // listener keeps selectedIndex
         val string = tuning.strings[index]
-        tonePlayer.play(string)
+        tonePlayer.playPluck(string.frequency)
         muteMicUntil = SystemClock.elapsedRealtime() + TonePlayer.DURATION_MS
         smoothedHz = -1.0
         meter.setCents(null)
@@ -146,10 +106,10 @@ class MainActivity : AppCompatActivity() {
         noteText.text = string.label
         freqText.text = String.format(Locale.US, "%.2f Hz", string.frequency)
         statusText.text = getString(R.string.playing_reference, string.label)
-        statusText.setTextColor(ContextCompat.getColor(this, R.color.accent))
+        statusText.setTextColor(ContextCompat.getColor(requireContext(), R.color.accent))
     }
 
-    private fun onPitch(hz: Float) {
+    override fun onPitch(hz: Float) {
         if (SystemClock.elapsedRealtime() < muteMicUntil) return
 
         // Ignore silence and values outside the guitar range.
@@ -180,7 +140,7 @@ class MainActivity : AppCompatActivity() {
             // Far from every open string: show the nearest chromatic note instead.
             val midi = Notes.nearestMidi(freq)
             targetHz = Notes.midiToFreq(midi)
-            noteText.text = Notes.name(midi) + Notes.octave(midi)
+            noteText.text = Notes.label(midi)
             headstock.highlighted = -1
         } else {
             targetHz = target.frequency
@@ -189,7 +149,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         val cents = Notes.cents(freq, targetHz).toFloat()
-        val inTune = abs(cents) <= 5f
+        val inTune = abs(cents) <= settings.tolerance
         meter.setCents(cents)
         headstock.highlightState = if (inTune) HeadstockView.State.IN_TUNE else HeadstockView.State.SELECTED
         freqText.text = String.format(Locale.US, "%.1f Hz · %+.0f cent", freq, cents)
@@ -201,7 +161,7 @@ class MainActivity : AppCompatActivity() {
             }
         )
         statusText.setTextColor(
-            ContextCompat.getColor(this, if (inTune) R.color.in_tune else R.color.white)
+            ContextCompat.getColor(requireContext(), if (inTune) R.color.in_tune else R.color.white)
         )
     }
 
@@ -213,6 +173,6 @@ class MainActivity : AppCompatActivity() {
         noteText.text = selected?.label ?: "–"
         freqText.text = selected?.let { String.format(Locale.US, "%.2f Hz", it.frequency) } ?: ""
         statusText.setText(R.string.play_a_string)
-        statusText.setTextColor(ContextCompat.getColor(this, R.color.text_secondary))
+        statusText.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_secondary))
     }
 }

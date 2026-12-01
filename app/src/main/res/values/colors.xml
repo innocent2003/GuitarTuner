@@ -9,4 +9,6 @@
     <color name="accent">#FF2DD4BF</color>
     <color name="switch_on">#FF22C55E</color>
     <color name="in_tune">#FF22C55E</color>
+    <color name="wrong">#FFEF4444</color>
+    <color name="beat_idle">#FF3A3D44</color>
 </resources>

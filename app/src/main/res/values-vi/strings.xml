@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name">Lên dây Guitar</string>
-    <string name="app_title">GUITAR TUNER</string>
     <string name="guitar_6_string">Guitar 6 dây</string>
     <string name="auto">TỰ ĐỘNG</string>
     <string name="choose_tuning">Chọn kiểu lên dây</string>
@@ -11,9 +10,66 @@
     <string name="playing_reference">Đang phát âm mẫu %1$s…</string>
     <string name="coming_soon">Sắp ra mắt</string>
     <string name="nav_tuner">Tuner</string>
-    <string name="nav_chords">Hợp âm</string>
+    <string name="nav_chromatic">Sắc độ</string>
     <string name="nav_tools">Công cụ</string>
     <string name="nav_settings">Cài đặt</string>
     <string name="mic_permission_denied">Cần quyền micro để lên dây</string>
     <string name="mic_unavailable">Không dùng được micro</string>
+    <string name="generated_sound">Âm thanh tạo ra</string>
+    <string name="generated_sound_value">Âm thanh tạo ra: %1$s</string>
+    <string name="sound_sine">Âm thuần</string>
+    <string name="sound_pluck">Tiếng gảy dây</string>
+    <string name="previous_note">Nốt trước</string>
+    <string name="next_note">Nốt sau</string>
+    <string name="play_reference">Phát nốt mẫu</string>
+    <string name="tool_metronome">Nhịp</string>
+    <string name="tool_chord_quiz">Học hợp âm</string>
+    <string name="tool_chord_library">Thư viện hợp âm</string>
+    <string name="back">Quay lại</string>
+    <string name="beats_per_bar">Số phách mỗi ô nhịp</string>
+    <string name="tap_tempo">Gõ nhịp</string>
+    <string name="start">Bắt đầu</string>
+    <string name="stop">Dừng</string>
+    <string name="chord_major">trưởng</string>
+    <string name="chord_minor">thứ</string>
+    <string name="voicing_n">#%1$d · %2$s</string>
+    <string name="tap_to_hear">Chạm vào hình bấm để nghe hợp âm</string>
+    <string name="quiz_basic">Trưởng / thứ</string>
+    <string name="quiz_all">Tất cả</string>
+    <string name="quiz_question">Đây là hợp âm gì?</string>
+    <string name="listen">Nghe</string>
+    <string name="next">Hợp âm tiếp theo</string>
+    <string name="quiz_correct">Chính xác!</string>
+    <string name="quiz_wrong">Chưa đúng, đây là %1$s</string>
+    <string name="quiz_score">Điểm: %1$d / %2$d</string>
+    <string name="settings_header_title">Lên dây · Chơi · Luyện tập</string>
+    <string name="settings_header_subtitle">Mọi thứ bạn cần để cây đàn luôn đúng tông.</string>
+    <string name="calibration">Điều chỉnh cài đặt</string>
+    <string name="calibration_subtitle">Cao độ chuẩn A4 = %1$s Hz</string>
+    <string name="calibration_hint">Cao độ chuẩn là 440 Hz. Đổi giá trị này khi cần chơi cùng nhạc cụ không chỉnh được (vd. piano).</string>
+    <string name="a4_value">A4 = %1$s Hz</string>
+    <string name="reset">Đặt lại</string>
+    <string name="tuner_options">Tùy chỉnh bộ dò</string>
+    <string name="tuner_options_subtitle">Độ chính xác ±%1$d cent</string>
+    <string name="tolerance_option">±%1$d cent</string>
+    <string name="app_settings">Cài đặt ứng dụng</string>
+    <string name="app_settings_subtitle">Ngôn ngữ: %1$s · Giữ màn hình sáng: %2$s</string>
+    <string name="on">bật</string>
+    <string name="off">tắt</string>
+    <string name="language">Ngôn ngữ</string>
+    <string name="language_system">Theo hệ thống</string>
+    <string name="keep_screen_on">Giữ màn hình sáng khi lên dây</string>
+    <string name="about_app">Giới thiệu về ứng dụng</string>
+    <string name="support">Hỗ trợ khách hàng</string>
+    <string name="rate_us">Đánh giá chúng tôi</string>
+    <string name="share">Chia sẻ</string>
+    <string name="privacy_policy">Chính sách bảo mật</string>
+    <string name="terms">Điều khoản và điều kiện</string>
+    <string name="version_format">Phiên bản %1$s</string>
+    <string name="about_message">Phiên bản %1$s
+
+Ứng dụng lên dây guitar kèm bộ dò sắc độ, máy đếm nhịp và công cụ hợp âm.</string>
+    <string name="support_subject">Lên dây Guitar %1$s – hỗ trợ</string>
+    <string name="share_text">Mình lên dây đàn bằng ứng dụng này: %1$s</string>
+    <string name="no_app_to_open">Không có ứng dụng nào mở được</string>
 </resources>

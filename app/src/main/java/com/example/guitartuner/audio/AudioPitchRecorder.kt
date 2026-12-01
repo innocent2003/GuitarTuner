@@ -1,4 +1,4 @@
-package com.example.guitartuner
+package com.example.guitartuner.audio
 
 import android.annotation.SuppressLint
 import android.media.AudioFormat

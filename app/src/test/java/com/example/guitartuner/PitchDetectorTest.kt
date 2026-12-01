@@ -1,5 +1,8 @@
 package com.example.guitartuner
 
+import com.example.guitartuner.audio.PitchDetector
+import com.example.guitartuner.music.Notes
+
 import org.junit.Assert.*
 import org.junit.Test
 import kotlin.math.*
