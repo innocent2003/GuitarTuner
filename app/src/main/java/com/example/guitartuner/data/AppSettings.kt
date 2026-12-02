@@ -26,8 +26,9 @@ class AppSettings(context: Context) {
         get() = prefs.getBoolean(KEY_SCREEN_ON, true)
         set(value) = prefs.edit { putBoolean(KEY_SCREEN_ON, value) }
 
-    var tuningIndex: Int
-        get() = prefs.getInt(KEY_TUNING, 0)
+    /** Id of the selected tuning (from tunings.json); missing = the first tuning. */
+    var tuningId: Int
+        get() = prefs.getInt(KEY_TUNING, Int.MIN_VALUE)
         set(value) = prefs.edit { putInt(KEY_TUNING, value) }
 
     var metronomeBpm: Int
@@ -47,7 +48,7 @@ class AppSettings(context: Context) {
         private const val KEY_A4 = "a4"
         private const val KEY_TOLERANCE = "tolerance"
         private const val KEY_SCREEN_ON = "keep_screen_on"
-        private const val KEY_TUNING = "tuning"
+        private const val KEY_TUNING = "tuning_id"
         private const val KEY_BPM = "metronome_bpm"
         private const val KEY_BEATS = "metronome_beats"
 

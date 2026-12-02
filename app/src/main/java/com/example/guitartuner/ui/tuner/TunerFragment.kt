@@ -6,11 +6,11 @@ import android.view.View
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.example.guitartuner.R
-import com.example.guitartuner.audio.SampleBank
 import com.example.guitartuner.audio.TonePlayer
-import com.example.guitartuner.audio.playGuitarNote
+import com.example.guitartuner.audio.playInstrumentNote
 import com.example.guitartuner.music.Notes
 import com.example.guitartuner.music.Tuning
+import com.example.guitartuner.music.TuningRepository
 import com.example.guitartuner.ui.MicFragment
 import com.example.guitartuner.ui.widget.HeadstockView
 import com.example.guitartuner.ui.widget.TunerMeterView
@@ -28,9 +28,11 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
     private lateinit var freqText: TextView
     private lateinit var statusText: TextView
     private lateinit var tuningName: TextView
+    private lateinit var tuningSubtitle: TextView
     private lateinit var autoSwitch: MaterialSwitch
 
     private val tonePlayer = TonePlayer()
+    private lateinit var repository: TuningRepository
     private var tuning: Tuning = Notes.TUNINGS.first()
 
     /** Manually selected string index (0 = lowest); -1 = auto detect. */
@@ -52,6 +54,8 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         freqText = view.findViewById(R.id.freq_text)
         statusText = view.findViewById(R.id.status_text)
         tuningName = view.findViewById(R.id.tuning_name)
+        tuningSubtitle = view.findViewById(R.id.tuning_subtitle)
+        repository = TuningRepository.get(requireContext())
         autoSwitch = view.findViewById(R.id.auto_switch)
 
         meter.barCount = 19
@@ -68,7 +72,7 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         }
         view.findViewById<View>(R.id.tuning_card).setOnClickListener { showTuningPicker() }
 
-        applyTuning(Notes.TUNINGS.getOrElse(settings.tuningIndex) { Notes.TUNINGS.first() })
+        applyTuning(repository.byId(settings.tuningId) ?: repository.default)
     }
 
     override fun onPause() {
@@ -105,24 +109,45 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
 
     private fun applyTuning(t: Tuning) {
         tuning = t
-        settings.tuningIndex = Notes.TUNINGS.indexOf(t)
+        settings.tuningId = t.id
         tuningName.text = t.name
+        tuningSubtitle.text = t.instrumentLabel
+        if (selectedIndex >= t.strings.size) selectedIndex = if (autoSwitch.isChecked) -1 else 0
         headstock.labels = t.strings.map { it.label }
-        samples.preload(SampleBank.INSTRUMENT_GUITAR, t.strings.map { it.midi })
+        samples.preload(t.soundPrefix, t.strings.map { it.midi }.distinct())
         smoothedHz = -1.0
         showIdle()
     }
 
+    /** Two steps: choose the instrument, then one of its tunings. */
     private fun showTuningPicker() {
-        val names = Notes.TUNINGS.map { tn ->
-            "${tn.name}  (${tn.strings.joinToString(" ") { Notes.name(it.midi) }})"
+        val instruments = repository.instruments
+        val counts = instruments.map { repository.forInstrument(it).size }
+        val labels = instruments.mapIndexed { i, name -> "$name  (${counts[i]})" }
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.choose_instrument)
+            .setSingleChoiceItems(labels.toTypedArray(), instruments.indexOf(tuning.instrumentLabel)) { dialog, which ->
+                dialog.dismiss()
+                showTuningsOf(instruments[which])
+            }
+            .show()
+    }
+
+    private fun showTuningsOf(instrument: String) {
+        val list = repository.forInstrument(instrument)
+        val labels = list.map { tn ->
+            val group = listOfNotNull(tn.category.takeIf { it.isNotEmpty() && it != tn.name }, tn.subCategory)
+                .joinToString(" · ")
+            val notes = tn.strings.joinToString(" ") { it.label }
+            if (group.isEmpty()) "${tn.name}\n$notes" else "${tn.name}\n$group — $notes"
         }
         MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.choose_tuning)
-            .setSingleChoiceItems(names.toTypedArray(), Notes.TUNINGS.indexOf(tuning)) { dialog, which ->
-                applyTuning(Notes.TUNINGS[which])
+            .setTitle(instrument)
+            .setSingleChoiceItems(labels.toTypedArray(), list.indexOf(tuning)) { dialog, which ->
+                applyTuning(list[which])
                 dialog.dismiss()
             }
+            .setNegativeButton(R.string.back) { _, _ -> showTuningPicker() }
             .show()
     }
 
@@ -131,7 +156,7 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         selectedIndex = index
         if (autoSwitch.isChecked) autoSwitch.isChecked = false // listener keeps selectedIndex
         val string = tuning.strings[index]
-        val durationMs = tonePlayer.playGuitarNote(samples, string.midi)
+        val durationMs = tonePlayer.playInstrumentNote(samples, tuning.soundPrefix, string.midi)
         muteMicUntil = SystemClock.elapsedRealtime() + durationMs
         smoothedHz = -1.0
         meter.setCents(null)
@@ -146,8 +171,10 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
     override fun onPitch(hz: Float) {
         if (SystemClock.elapsedRealtime() < muteMicUntil) return
 
-        // Ignore silence and values outside the guitar range.
-        if (hz < 60f || hz > 1400f) {
+        // Ignore silence and values far outside the instrument's range.
+        val low = (tuning.strings.minOf { it.frequency } * 0.6).coerceAtLeast(25.0)
+        val high = tuning.highest.frequency * 3
+        if (hz < low || hz > high) {
             tooHighFrames = 0
             if (++silentFrames == 8) {
                 smoothedHz = -1.0
@@ -189,7 +216,7 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         val overCents = if (selectedIndex >= 0) {
             Notes.cents(freq, target.frequency)
         } else {
-            Notes.cents(freq, tuning.strings.last().frequency).takeIf { it < MAX_PLAUSIBLE_CENTS } ?: 0.0
+            Notes.cents(freq, tuning.highest.frequency).takeIf { it < MAX_PLAUSIBLE_CENTS } ?: 0.0
         }
         checkOverTension(overCents.toFloat())
         val inTune = abs(cents) <= settings.tolerance

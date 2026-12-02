@@ -76,4 +76,5 @@
     <string name="too_low">Quá thấp</string>
     <string name="warning_too_tight">Cẩn thận! Dây đang căng quá mức và có thể bị đứt. Hãy nới dây ra.</string>
     <string name="ad_privacy_options">Tùy chọn quyền riêng tư quảng cáo</string>
+    <string name="choose_instrument">Chọn nhạc cụ</string>
 </resources>

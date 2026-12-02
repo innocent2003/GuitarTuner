@@ -44,6 +44,7 @@
                     tools:text="Standard Tuning" />
 
                 <TextView
+                    android:id="@+id/tuning_subtitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/guitar_6_string"

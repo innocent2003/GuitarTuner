@@ -86,9 +86,13 @@ class SampleBank(context: Context) {
     }
 }
 
+/** Plays [instrument]'s recording of [midi] (e.g. "ukulele"), or a synthesized pluck. Returns ms. */
+fun TonePlayer.playInstrumentNote(bank: SampleBank, instrument: String, midi: Int): Long =
+    bank.note(instrument, midi)?.let { playPcm(it) } ?: playPluck(Notes.midiToFreq(midi))
+
 /** Plays the guitar recording of [midi], or a synthesized pluck if there is none. Returns ms. */
 fun TonePlayer.playGuitarNote(bank: SampleBank, midi: Int): Long =
-    bank.guitar(midi)?.let { playPcm(it) } ?: playPluck(Notes.midiToFreq(midi))
+    playInstrumentNote(bank, SampleBank.INSTRUMENT_GUITAR, midi)
 
 /** Strums [midis] with guitar recordings (synthesized if any note is missing). Returns ms. */
 fun TonePlayer.playGuitarChord(bank: SampleBank, midis: List<Int>): Long {

@@ -26,7 +26,11 @@ class HeadstockView @JvmOverloads constructor(
 
     /** Labels of the 6 strings, low to high. */
     var labels: List<String> = listOf("E2", "A2", "D3", "G3", "B3", "E4")
-        set(value) { field = value; invalidate() }
+        set(value) {
+            field = value
+            layoutSlots(value.size)
+            invalidate()
+        }
 
     /** Index (0 = lowest string) of the highlighted string, or -1. */
     var highlighted: Int = -1
@@ -67,12 +71,26 @@ class HeadstockView @JvmOverloads constructor(
         isFakeBoldText = false
     }
 
-    private val buttons = Array(6) { RectF() }
+    private var buttons = Array(6) { RectF() }
     private val path = Path()
     private val innerPath = Path()
 
     /** Visual position (0..5, left side top to bottom then right side top to bottom) -> string index. */
-    private val slotToString = intArrayOf(2, 1, 0, 3, 4, 5)
+    private var slotToString = intArrayOf(2, 1, 0, 3, 4, 5)
+
+    /** Tuners per side: the lower half of the strings on the left, the rest on the right. */
+    private var rowCount = 3
+
+    /**
+     * Any number of strings (1..12): left side top to bottom holds strings L-1..0 (e.g. D3 A2 E2),
+     * right side top to bottom holds L..n-1 (G3 B3 E4), where L = ceil(n / 2).
+     */
+    private fun layoutSlots(n: Int) {
+        val leftCount = (n + 1) / 2
+        rowCount = leftCount.coerceAtLeast(1)
+        slotToString = ((leftCount - 1 downTo 0) + (leftCount until n)).toIntArray()
+        buttons = Array(n) { RectF() }
+    }
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
@@ -80,8 +98,13 @@ class HeadstockView @JvmOverloads constructor(
         val h = height.toFloat()
         val cx = w / 2f
 
-        // Note buttons: fixed size in dp (smaller on narrow screens), near the screen edges.
-        val btn = min(56 * density, w * 0.15f)
+        val n = slotToString.size
+        if (n == 0) return
+
+        // Tuner rows, evenly spaced; buttons sit a little above their tuner key.
+        val rowStep = if (rowCount > 1) h * 0.56f / (rowCount - 1) else h
+        // Note buttons: fixed size in dp, smaller on narrow screens or with many strings.
+        val btn = min(min(56 * density, w * 0.15f), rowStep - 10 * density)
         val corner = 10 * density
         val btnMargin = w * 0.1f
         text.textSize = btn * 0.33f
@@ -115,18 +138,20 @@ class HeadstockView @JvmOverloads constructor(
         canvas.drawPath(innerPath, line.apply { color = Color.parseColor("#6A6E76"); strokeWidth = 1.2f * density })
         canvas.drawPath(path, outline)
 
-        // Three tuner rows; buttons sit a little above their tuner key.
-        val span = bottom - top
-        val rows = floatArrayOf(top + span * 0.26f, top + span * 0.5f, top + span * 0.74f)
+        val firstRow = maxOf(top + h * 0.2f, btn + 10 * density)
+        val rows = FloatArray(rowCount) { r ->
+            if (rowCount == 1) maxOf(h * 0.45f, firstRow) else firstRow + r * rowStep
+        }
         val holeOffset = w * 0.055f
         val holeR = btn * 0.17f
         val keyW = 13 * density
         val keyH = 22 * density
         val hiColor = if (highlightState == State.IN_TUNE) Color.parseColor("#22C55E") else Color.parseColor("#2DD4BF")
 
-        for (slot in 0 until 6) {
-            val left = slot < 3
-            val cy = rows[slot % 3]
+        val nutStep = 1.6f * bottomHalf / maxOf(n - 1, 1)
+        for (slot in 0 until n) {
+            val left = slot < rowCount
+            val cy = rows[if (left) slot else slot - rowCount]
             val stringIdx = slotToString[slot]
             val isHi = stringIdx == highlighted
             val half = halfAt(cy)
@@ -134,7 +159,7 @@ class HeadstockView @JvmOverloads constructor(
 
             // String: from the peg hole down to the nut, converging.
             val holeX = if (left) cx - holeOffset else cx + holeOffset
-            val nutX = cx + (stringIdx - 2.5f) * (bottomHalf * 0.32f)
+            val nutX = cx + (stringIdx - (n - 1) / 2f) * nutStep
             line.color = if (isHi) hiColor else Color.parseColor("#9A9EA6")
             line.strokeWidth = (if (isHi) 2.4f else 1.2f) * density
             canvas.drawLine(holeX, cy + holeR, nutX, bottom, line)
