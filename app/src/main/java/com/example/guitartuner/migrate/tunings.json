@@ -1,0 +1,6135 @@
+[
+  {
+    "id": 1,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "E2",
+      "A2",
+      "D3",
+      "G3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": false,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 2,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop D (basic)",
+    "notes": [
+      "D2",
+      "A2",
+      "D3",
+      "G3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": false,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 3,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop C#",
+    "notes": [
+      "C#2",
+      "G#2",
+      "C#3",
+      "F#3",
+      "A#3",
+      "D#4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 4,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop C",
+    "notes": [
+      "C2",
+      "G2",
+      "C3",
+      "F3",
+      "A3",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 5,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop C in standard",
+    "notes": [
+      "C2",
+      "A2",
+      "D3",
+      "G3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 6,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop B",
+    "notes": [
+      "B1",
+      "F#2",
+      "B2",
+      "E3",
+      "G#3",
+      "C#4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 7,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop B in standard",
+    "notes": [
+      "B1",
+      "A2",
+      "D3",
+      "G3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 8,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop A#",
+    "notes": [
+      "A#1",
+      "F2",
+      "A#2",
+      "D#3",
+      "G3",
+      "C4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 9,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop A",
+    "notes": [
+      "A1",
+      "E2",
+      "A2",
+      "D3",
+      "F#3",
+      "B3"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 10,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop A in standard",
+    "notes": [
+      "A1",
+      "A2",
+      "D3",
+      "G3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 11,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop G#",
+    "notes": [
+      "G#2",
+      "D#3",
+      "G#3",
+      "C#4",
+      "F4",
+      "A#4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 12,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop G",
+    "notes": [
+      "G2",
+      "D3",
+      "G3",
+      "C4",
+      "E4",
+      "A4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 13,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop F#",
+    "notes": [
+      "F#2",
+      "C#3",
+      "F#3",
+      "B3",
+      "D#4",
+      "G#4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 14,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop F",
+    "notes": [
+      "F2",
+      "C3",
+      "F3",
+      "A#3",
+      "D4",
+      "G4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 15,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop E",
+    "notes": [
+      "E2",
+      "B2",
+      "E3",
+      "A3",
+      "C#4",
+      "F#4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 16,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop D#",
+    "notes": [
+      "D#2",
+      "A#2",
+      "D#3",
+      "G#3",
+      "C3",
+      "F4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 17,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Double-Dropped",
+    "name": "Double Drop D",
+    "notes": [
+      "D2",
+      "A2",
+      "D3",
+      "G3",
+      "B3",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 18,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Double-Dropped",
+    "name": "Double Drop C",
+    "notes": [
+      "C2",
+      "G2",
+      "C3",
+      "F3",
+      "A3",
+      "C4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 19,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open A",
+    "notes": [
+      "E2",
+      "A2",
+      "C#3",
+      "E3",
+      "A3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": false,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 20,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open A ver. 2",
+    "notes": [
+      "E2",
+      "A2",
+      "E3",
+      "A3",
+      "C#4",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 21,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open B",
+    "notes": [
+      "B1",
+      "F#2",
+      "B2",
+      "F#3",
+      "B3",
+      "D#4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 22,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open B ver. 2",
+    "notes": [
+      "F#2",
+      "B2",
+      "D#3",
+      "F#3",
+      "B3",
+      "D#4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 23,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open C",
+    "notes": [
+      "C2",
+      "G2",
+      "C3",
+      "G3",
+      "C4",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 24,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open D",
+    "notes": [
+      "D2",
+      "A2",
+      "D3",
+      "F#3",
+      "A3",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": false,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 25,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open D ver. 2",
+    "notes": [
+      "D2",
+      "D2",
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 26,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open E",
+    "notes": [
+      "E2",
+      "B2",
+      "E3",
+      "G#3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 27,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open F",
+    "notes": [
+      "F2",
+      "A2",
+      "C3",
+      "F3",
+      "C4",
+      "F4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 28,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open F ver. 2",
+    "notes": [
+      "C2",
+      "F2",
+      "C3",
+      "F3",
+      "A3",
+      "F4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 29,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open G",
+    "notes": [
+      "D2",
+      "G2",
+      "D3",
+      "G3",
+      "B3",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": false,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 30,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Minor Cross-note",
+    "name": "Cross-Note A",
+    "notes": [
+      "E2",
+      "A2",
+      "E3",
+      "A3",
+      "C4",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 31,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Minor Cross-note",
+    "name": "Cross-Note A ver. 2",
+    "notes": [
+      "E2",
+      "A2",
+      "C3",
+      "E3",
+      "A3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 32,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Minor Cross-note",
+    "name": "Cross-Note C",
+    "notes": [
+      "C2",
+      "G2",
+      "C3",
+      "G3",
+      "C4",
+      "D#4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 33,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Minor Cross-note",
+    "name": "Cross-Note C ver. 2",
+    "notes": [
+      "C2",
+      "C3",
+      "G3",
+      "C4",
+      "D#4",
+      "G4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 34,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Minor Cross-note",
+    "name": "Cross-Note C ver. 3",
+    "notes": [
+      "C2",
+      "C3",
+      "G3",
+      "C4",
+      "D#4",
+      "G#4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 35,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Minor Cross-note",
+    "name": "Cross-Note D",
+    "notes": [
+      "D2",
+      "A2",
+      "D3",
+      "F3",
+      "A3",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 36,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Minor Cross-note",
+    "name": "Cross-Note D ver. 2",
+    "notes": [
+      "D2",
+      "A2",
+      "D3",
+      "A3",
+      "D4",
+      "F4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 37,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Minor Cross-note",
+    "name": "Cross-Note E",
+    "notes": [
+      "E2",
+      "B2",
+      "E3",
+      "G3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 38,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Minor Cross-note",
+    "name": "Cross-Note F",
+    "notes": [
+      "F2",
+      "C3",
+      "F3",
+      "G#3",
+      "C4",
+      "F4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 39,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Minor Cross-note",
+    "name": "Cross-Note G",
+    "notes": [
+      "D2",
+      "G2",
+      "D3",
+      "G3",
+      "A#3",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 40,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Modal",
+    "name": "Asus2",
+    "notes": [
+      "E2",
+      "A2",
+      "B2",
+      "E3",
+      "A3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 41,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Modal",
+    "name": "Asus4",
+    "notes": [
+      "E2",
+      "A2",
+      "D3",
+      "E3",
+      "A3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 42,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Modal",
+    "name": "B modal",
+    "notes": [
+      "B1",
+      "E2",
+      "B2",
+      "E3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 43,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Modal",
+    "name": "Bsus4",
+    "notes": [
+      "B1",
+      "F#2",
+      "B2",
+      "E3",
+      "F#3",
+      "B3"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 44,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Modal",
+    "name": "Csus2",
+    "notes": [
+      "C2",
+      "G2",
+      "C3",
+      "G3",
+      "C4",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 45,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Modal",
+    "name": "Csus4",
+    "notes": [
+      "C2",
+      "G2",
+      "C3",
+      "F3",
+      "G3",
+      "C4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 46,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Modal",
+    "name": "Csus4 ver. 2",
+    "notes": [
+      "C2",
+      "G2",
+      "C3",
+      "G3",
+      "C4",
+      "F4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 47,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Modal",
+    "name": "Csus4+9",
+    "notes": [
+      "C2",
+      "G2",
+      "C3",
+      "F3",
+      "C4",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 48,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Modal",
+    "name": "Dsus2 (Pelican tuning)",
+    "notes": [
+      "D2",
+      "A2",
+      "D3",
+      "E3",
+      "A3",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 49,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Modal",
+    "name": "Dsus4 (celtic tuning)",
+    "notes": [
+      "D2",
+      "A2",
+      "D3",
+      "G3",
+      "A3",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 50,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Modal",
+    "name": "Esus2",
+    "notes": [
+      "E2",
+      "B2",
+      "E3",
+      "F#3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 51,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Modal",
+    "name": "Esus4",
+    "notes": [
+      "E2",
+      "B2",
+      "E3",
+      "A3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 52,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Modal",
+    "name": "E modal",
+    "notes": [
+      "E2",
+      "B2",
+      "E3",
+      "E3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 53,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Modal",
+    "name": "E modal ver. 2 (Bruce Palmer)",
+    "notes": [
+      "E2",
+      "E2",
+      "E3",
+      "E3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 54,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Modal",
+    "name": "Gsus2",
+    "notes": [
+      "D2",
+      "G2",
+      "D3",
+      "G3",
+      "A3",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 55,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Modal",
+    "name": "Gsus4",
+    "notes": [
+      "D2",
+      "G2",
+      "D3",
+      "G3",
+      "C4",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 56,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Modal",
+    "name": "Gsus4/C (Orkney tuning)",
+    "notes": [
+      "C2",
+      "G2",
+      "D3",
+      "G3",
+      "C4",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 57,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Extended chord",
+    "name": "Amaj7 (Spirit tuning)",
+    "notes": [
+      "C#2",
+      "A2",
+      "C#3",
+      "G#3",
+      "A3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 58,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Extended chord",
+    "name": "Am7",
+    "notes": [
+      "E2",
+      "A2",
+      "E3",
+      "G3",
+      "C4",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 59,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Extended chord",
+    "name": "C6",
+    "notes": [
+      "C2",
+      "A2",
+      "C3",
+      "G3",
+      "C4",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 60,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Extended chord",
+    "name": "D7",
+    "notes": [
+      "D2",
+      "A2",
+      "D3",
+      "F#3",
+      "A3",
+      "C4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 61,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Extended chord",
+    "name": "Dadd9",
+    "notes": [
+      "D2",
+      "A2",
+      "D3",
+      "F#3",
+      "A3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 62,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Extended chord",
+    "name": "Dm7",
+    "notes": [
+      "D2",
+      "A2",
+      "D3",
+      "F3",
+      "A3",
+      "C4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 63,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Extended chord",
+    "name": "Dm add9",
+    "notes": [
+      "D2",
+      "A2",
+      "D3",
+      "F3",
+      "A3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 64,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Extended chord",
+    "name": "E7",
+    "notes": [
+      "E2",
+      "G#2",
+      "D3",
+      "E3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 65,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Extended chord",
+    "name": "Em7",
+    "notes": [
+      "E2",
+      "B2",
+      "D3",
+      "G3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 66,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Extended chord",
+    "name": "G6",
+    "notes": [
+      "D2",
+      "G2",
+      "D3",
+      "G3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 67,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Extended chord",
+    "name": "G7",
+    "notes": [
+      "D2",
+      "G2",
+      "D3",
+      "G3",
+      "B3",
+      "F4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 68,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Open Tunings",
+    "subCategory": "Extended chord",
+    "name": "Gmaj7",
+    "notes": [
+      "D2",
+      "G2",
+      "D3",
+      "F#3",
+      "B3",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 69,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Regular Tunings",
+    "subCategory": null,
+    "name": "M3 tuning (Major Thirds)",
+    "notes": [
+      "G#2",
+      "C3",
+      "E3",
+      "G#3",
+      "C4",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 70,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Regular Tunings",
+    "subCategory": null,
+    "name": "M3 tuning ver. 2",
+    "notes": [
+      "F#2",
+      "A#2",
+      "D3",
+      "F#3",
+      "A#3",
+      "D3"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "TRUE",
+      "TRUE",
+      "TRUE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 71,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Regular Tunings",
+    "subCategory": null,
+    "name": "M3 tuning ver. 3",
+    "notes": [
+      "E2",
+      "G#2",
+      "C3",
+      "E3",
+      "G#3",
+      "C4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "TRUE",
+      "TRUE",
+      "TRUE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 72,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Regular Tunings",
+    "subCategory": null,
+    "name": "All Fourths",
+    "notes": [
+      "E2",
+      "A2",
+      "D3",
+      "G3",
+      "C4",
+      "F4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 73,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Regular Tunings",
+    "subCategory": null,
+    "name": "Augmented Fourths",
+    "notes": [
+      "C2",
+      "F#2",
+      "C3",
+      "F#3",
+      "C4",
+      "F#4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "TRUE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 74,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Regular Tunings",
+    "subCategory": null,
+    "name": "Augmented Fourths ver. 2",
+    "notes": [
+      "B1",
+      "F2",
+      "B2",
+      "F3",
+      "B3",
+      "F4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 75,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Regular Tunings",
+    "subCategory": null,
+    "name": "All Fifths (NST)",
+    "notes": [
+      "C2",
+      "G2",
+      "D3",
+      "A3",
+      "E4",
+      "G4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 76,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Shifted Standard Tunings",
+    "subCategory": "Lowered",
+    "name": "Half Step Down",
+    "notes": [
+      "D#2",
+      "G#2",
+      "C#3",
+      "F#3",
+      "A#3",
+      "D#4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 77,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Shifted Standard Tunings",
+    "subCategory": "Lowered",
+    "name": "Full Step Down",
+    "notes": [
+      "D2",
+      "G2",
+      "C3",
+      "F3",
+      "A3",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 78,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Shifted Standard Tunings",
+    "subCategory": "Lowered",
+    "name": "One and Half Steps Down",
+    "notes": [
+      "C#2",
+      "F#2",
+      "B2",
+      "E3",
+      "G#3",
+      "C#4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 79,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Shifted Standard Tunings",
+    "subCategory": "Lowered",
+    "name": "Two Full Steps Down",
+    "notes": [
+      "C2",
+      "F2",
+      "A#2",
+      "D#3",
+      "G3",
+      "C4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 80,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Shifted Standard Tunings",
+    "subCategory": "Lowered",
+    "name": "Two and Half Steps Down",
+    "notes": [
+      "B1",
+      "E2",
+      "A2",
+      "D3",
+      "F#3",
+      "B3"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 81,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Shifted Standard Tunings",
+    "subCategory": "Lowered",
+    "name": "Three Full Steps Down",
+    "notes": [
+      "A#1",
+      "D#2",
+      "G#2",
+      "C#3",
+      "F3",
+      "A#3"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 82,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Shifted Standard Tunings",
+    "subCategory": "Lowered",
+    "name": "Three and Half Steps Down",
+    "notes": [
+      "A1",
+      "D2",
+      "G2",
+      "C3",
+      "E3",
+      "A3"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 83,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Shifted Standard Tunings",
+    "subCategory": "Raised",
+    "name": "Half Step Up",
+    "notes": [
+      "F2",
+      "A#2",
+      "D#3",
+      "G#3",
+      "C4",
+      "F4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 84,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Shifted Standard Tunings",
+    "subCategory": "Raised",
+    "name": "One Full Step Up",
+    "notes": [
+      "F#2",
+      "B2",
+      "E3",
+      "A3",
+      "C#4",
+      "F#4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 85,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Shifted Standard Tunings",
+    "subCategory": "Raised",
+    "name": "One and Half Steps Up (Terz tuning)",
+    "notes": [
+      "G2",
+      "C3",
+      "F3",
+      "A#3",
+      "D4",
+      "G4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 86,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Balalaika tuning",
+    "notes": [
+      "E2",
+      "A2",
+      "D3",
+      "E3",
+      "E3",
+      "A4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 87,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Dobro tuning",
+    "notes": [
+      "G2",
+      "B2",
+      "D3",
+      "G3",
+      "B3",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 88,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Lute Tuning",
+    "notes": [
+      "E2",
+      "A2",
+      "D3",
+      "F#3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 89,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "MandoGuitar",
+    "notes": [
+      "C2",
+      "G2",
+      "D3",
+      "A3",
+      "E4",
+      "B4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 90,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Nashville",
+    "notes": [
+      "E3",
+      "A3",
+      "D4",
+      "G4",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 91,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "DadDad",
+    "notes": [
+      "D2",
+      "A2",
+      "D3",
+      "D3",
+      "A3",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 92,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Ostrich (D)",
+    "notes": [
+      "D2",
+      "D3",
+      "D3",
+      "D3",
+      "D4",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 93,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Ostrich (E)",
+    "notes": [
+      "E2",
+      "E2",
+      "E3",
+      "E3",
+      "E4",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "FALSE",
+      "FALSE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 94,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Pentatonic",
+    "notes": [
+      "A2",
+      "C3",
+      "D3",
+      "E3",
+      "G3",
+      "A3"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 95,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Nick Drake",
+    "notes": [
+      "C2",
+      "G2",
+      "C3",
+      "F3",
+      "C4",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 96,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Admiral",
+    "notes": [
+      "C2",
+      "G2",
+      "D3",
+      "G3",
+      "B3",
+      "C4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 97,
+    "instrumentName": "Guitar",
+    "instrumentType": "6-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Slow Motion",
+    "notes": [
+      "D2",
+      "G2",
+      "D3",
+      "F3",
+      "C4",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 98,
+    "instrumentName": "Guitar",
+    "instrumentType": "7-string",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "B1",
+      "E2",
+      "A2",
+      "D3",
+      "G3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 99,
+    "instrumentName": "Guitar",
+    "instrumentType": "7-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop A",
+    "notes": [
+      "A1",
+      "E2",
+      "A2",
+      "D3",
+      "G3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 100,
+    "instrumentName": "Guitar",
+    "instrumentType": "7-string",
+    "category": "Shifted Standard Tunings",
+    "subCategory": "Lowered",
+    "name": "One Full Step Down",
+    "notes": [
+      "A1",
+      "D2",
+      "G2",
+      "C3",
+      "F3",
+      "A3",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 101,
+    "instrumentName": "Guitar",
+    "instrumentType": "7-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Russian Tuning",
+    "notes": [
+      "D2",
+      "G2",
+      "B2",
+      "D3",
+      "G3",
+      "B3",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 102,
+    "instrumentName": "Guitar",
+    "instrumentType": "7-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Brazilian Tuning",
+    "notes": [
+      "C2",
+      "E2",
+      "A2",
+      "D3",
+      "G3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 103,
+    "instrumentName": "Guitar",
+    "instrumentType": "12-string",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "E3",
+      "E2",
+      "A3",
+      "A2",
+      "D4",
+      "D3",
+      "G4",
+      "G3",
+      "B3",
+      "B3",
+      "E4",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": false,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 104,
+    "instrumentName": "Guitar",
+    "instrumentType": "12-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop D",
+    "notes": [
+      "D3",
+      "D2",
+      "A3",
+      "A2",
+      "D4",
+      "D3",
+      "G4",
+      "G3",
+      "B3",
+      "B3",
+      "E4",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 105,
+    "instrumentName": "Guitar",
+    "instrumentType": "12-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop C#",
+    "notes": [
+      "C#3",
+      "C#2",
+      "G#3",
+      "G#2",
+      "C#4",
+      "C#3",
+      "F#4",
+      "F#3",
+      "A#3",
+      "A#3",
+      "D#4",
+      "D#4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 106,
+    "instrumentName": "Guitar",
+    "instrumentType": "12-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop C",
+    "notes": [
+      "C3",
+      "C2",
+      "G3",
+      "G2",
+      "C4",
+      "C3",
+      "F4",
+      "F3",
+      "A3",
+      "A3",
+      "D4",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 107,
+    "instrumentName": "Guitar",
+    "instrumentType": "12-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop B",
+    "notes": [
+      "B2",
+      "B1",
+      "F#3",
+      "F#2",
+      "B3",
+      "B2",
+      "E4",
+      "E3",
+      "G#3",
+      "G#3",
+      "C#4",
+      "C#4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 108,
+    "instrumentName": "Guitar",
+    "instrumentType": "12-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop A",
+    "notes": [
+      "A2",
+      "A1",
+      "E3",
+      "E2",
+      "A3",
+      "A2",
+      "D4",
+      "D3",
+      "F#3",
+      "F#3",
+      "B3",
+      "B3"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 109,
+    "instrumentName": "Guitar",
+    "instrumentType": "12-string",
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open C",
+    "notes": [
+      "C3",
+      "C2",
+      "G3",
+      "G2",
+      "C4",
+      "C3",
+      "G4",
+      "G3",
+      "C4",
+      "C4",
+      "E4",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 110,
+    "instrumentName": "Guitar",
+    "instrumentType": "12-string",
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open D",
+    "notes": [
+      "D3",
+      "D2",
+      "A3",
+      "A2",
+      "D4",
+      "D3",
+      "F#4",
+      "F#3",
+      "A3",
+      "A3",
+      "D4",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 111,
+    "instrumentName": "Guitar",
+    "instrumentType": "12-string",
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open E",
+    "notes": [
+      "E3",
+      "E2",
+      "B3",
+      "B2",
+      "E4",
+      "E3",
+      "G#4",
+      "G#3",
+      "B3",
+      "B3",
+      "E4",
+      "E4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 112,
+    "instrumentName": "Guitar",
+    "instrumentType": "12-string",
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open G",
+    "notes": [
+      "D3",
+      "D2",
+      "G3",
+      "G2",
+      "D4",
+      "D3",
+      "G4",
+      "G3",
+      "B3",
+      "B3",
+      "D4",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 113,
+    "instrumentName": "Guitar",
+    "instrumentType": "12-string",
+    "category": "Open Tunings",
+    "subCategory": "Modal",
+    "name": "D modal",
+    "notes": [
+      "D3",
+      "D2",
+      "A3",
+      "A2",
+      "D4",
+      "D3",
+      "G4",
+      "G3",
+      "A3",
+      "A3",
+      "D4",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 114,
+    "instrumentName": "Guitar",
+    "instrumentType": "12-string",
+    "category": "Shifted Standard Tunings",
+    "subCategory": "Lowered",
+    "name": "Half Step Down",
+    "notes": [
+      "D#3",
+      "D#2",
+      "G#3",
+      "G#2",
+      "C#4",
+      "C#3",
+      "F#4",
+      "F#3",
+      "A#3",
+      "A#3",
+      "D#4",
+      "D#4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 115,
+    "instrumentName": "Guitar",
+    "instrumentType": "12-string",
+    "category": "Shifted Standard Tunings",
+    "subCategory": "Lowered",
+    "name": "One Full Step Down",
+    "notes": [
+      "D3",
+      "D2",
+      "G3",
+      "G2",
+      "C4",
+      "C3",
+      "F4",
+      "F3",
+      "A3",
+      "A3",
+      "D4",
+      "D4"
+    ],
+    "soundPrefix": "guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 116,
+    "instrumentName": "Bass Guitar",
+    "instrumentType": "4-string",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "E1",
+      "A1",
+      "D2",
+      "G2"
+    ],
+    "soundPrefix": "bass_guitar",
+    "isPremium": false,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 117,
+    "instrumentName": "Bass Guitar",
+    "instrumentType": "4-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop D",
+    "notes": [
+      "D1",
+      "A1",
+      "D2",
+      "G2"
+    ],
+    "soundPrefix": "bass_guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 118,
+    "instrumentName": "Bass Guitar",
+    "instrumentType": "4-string",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop C",
+    "notes": [
+      "C1",
+      "A1",
+      "D2",
+      "G2"
+    ],
+    "soundPrefix": "bass_guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 119,
+    "instrumentName": "Bass Guitar",
+    "instrumentType": "4-string",
+    "category": "Shifted Standard Tunings",
+    "subCategory": "Lowered",
+    "name": "Half Step Down",
+    "notes": [
+      "D#1",
+      "G#1",
+      "C#2",
+      "F#2"
+    ],
+    "soundPrefix": "bass_guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 120,
+    "instrumentName": "Bass Guitar",
+    "instrumentType": "4-string",
+    "category": "Shifted Standard Tunings",
+    "subCategory": "Lowered",
+    "name": "One Full Step down",
+    "notes": [
+      "D1",
+      "G1",
+      "C2",
+      "F2"
+    ],
+    "soundPrefix": "bass_guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 121,
+    "instrumentName": "Bass Guitar",
+    "instrumentType": "4-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Low B",
+    "notes": [
+      "B0",
+      "E1",
+      "A1",
+      "D2"
+    ],
+    "soundPrefix": "bass_guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 122,
+    "instrumentName": "Bass Guitar",
+    "instrumentType": "4-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "C Tuning",
+    "notes": [
+      "C1",
+      "F1",
+      "A#1",
+      "D#2"
+    ],
+    "soundPrefix": "bass_guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 123,
+    "instrumentName": "Bass Guitar",
+    "instrumentType": "5-string",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "B0",
+      "E1",
+      "A1",
+      "D2",
+      "G2"
+    ],
+    "soundPrefix": "bass_guitar",
+    "isPremium": false,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 124,
+    "instrumentName": "Bass Guitar",
+    "instrumentType": "5-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Low C",
+    "notes": [
+      "C1",
+      "E1",
+      "A1",
+      "D2",
+      "G2"
+    ],
+    "soundPrefix": "bass_guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 125,
+    "instrumentName": "Bass Guitar",
+    "instrumentType": "5-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "High C",
+    "notes": [
+      "E1",
+      "A1",
+      "D2",
+      "G2",
+      "C3"
+    ],
+    "soundPrefix": "bass_guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 126,
+    "instrumentName": "Bass Guitar",
+    "instrumentType": "5-string",
+    "category": "Shifted Standard Tunings",
+    "subCategory": "Lowered",
+    "name": "Half Step Down",
+    "notes": [
+      "A#0",
+      "D#1",
+      "G#1",
+      "C#2",
+      "F#2"
+    ],
+    "soundPrefix": "bass_guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 127,
+    "instrumentName": "Bass Guitar",
+    "instrumentType": "5-string",
+    "category": "Shifted Standard Tunings",
+    "subCategory": "Lowered",
+    "name": "One Full Step Down",
+    "notes": [
+      "A0",
+      "D1",
+      "G1",
+      "C2",
+      "F2"
+    ],
+    "soundPrefix": "bass_guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 128,
+    "instrumentName": "Bass Guitar",
+    "instrumentType": "5-string",
+    "category": "Shifted Tunings",
+    "subCategory": "Lowered",
+    "name": "High C Half Step Down",
+    "notes": [
+      "D#1",
+      "G#1",
+      "C#2",
+      "F#2",
+      "B2"
+    ],
+    "soundPrefix": "bass_guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 129,
+    "instrumentName": "Bass Guitar",
+    "instrumentType": "5-string",
+    "category": "Shifted Tunings",
+    "subCategory": "Lowered",
+    "name": "High C One Full Step Down",
+    "notes": [
+      "D1",
+      "G1",
+      "C2",
+      "F2",
+      "A#2"
+    ],
+    "soundPrefix": "bass_guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 130,
+    "instrumentName": "Bass Guitar",
+    "instrumentType": "6-string",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "B0",
+      "E1",
+      "A1",
+      "D2",
+      "G2",
+      "C3"
+    ],
+    "soundPrefix": "bass_guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 131,
+    "instrumentName": "Bass Guitar",
+    "instrumentType": "6-string",
+    "category": "Shifted Standard Tunings",
+    "subCategory": "Lowered",
+    "name": "Half Step Down",
+    "notes": [
+      "A#0",
+      "D#1",
+      "G#1",
+      "C#2",
+      "F#2",
+      "B2"
+    ],
+    "soundPrefix": "bass_guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE"
+    ]
+  },
+  {
+    "id": 132,
+    "instrumentName": "Bass Guitar",
+    "instrumentType": "6-string",
+    "category": "Shifted Standard Tunings",
+    "subCategory": "Lowered",
+    "name": "One Full Step Down",
+    "notes": [
+      "A0",
+      "D1",
+      "G1",
+      "C2",
+      "F2",
+      "A#2"
+    ],
+    "soundPrefix": "bass_guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 133,
+    "instrumentName": "Bass Guitar",
+    "instrumentType": "6-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Low C",
+    "notes": [
+      "C1",
+      "E1",
+      "A1",
+      "D2",
+      "G2",
+      "C3"
+    ],
+    "soundPrefix": "bass_guitar",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 134,
+    "instrumentName": "Ukulele",
+    "instrumentType": "Soprano",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": "C6 Standard",
+    "notes": [
+      "G4",
+      "C4",
+      "E4",
+      "A4"
+    ],
+    "soundPrefix": "ukulele",
+    "isPremium": false,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 135,
+    "instrumentName": "Ukulele",
+    "instrumentType": "Soprano",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": "D6 Old Standard",
+    "notes": [
+      "A4",
+      "D4",
+      "F#4",
+      "B4"
+    ],
+    "soundPrefix": "ukulele",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 136,
+    "instrumentName": "Ukulele",
+    "instrumentType": "Soprano",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "C6 Low G",
+    "notes": [
+      "G3",
+      "C4",
+      "E4",
+      "A4"
+    ],
+    "soundPrefix": "ukulele",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 137,
+    "instrumentName": "Ukulele",
+    "instrumentType": "Soprano",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "D6 Low A",
+    "notes": [
+      "A3",
+      "D4",
+      "F#4",
+      "B4"
+    ],
+    "soundPrefix": "ukulele",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 138,
+    "instrumentName": "Ukulele",
+    "instrumentType": "Soprano",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "C Slack key",
+    "notes": [
+      "G4",
+      "C4",
+      "E4",
+      "G4"
+    ],
+    "soundPrefix": "ukulele",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 139,
+    "instrumentName": "Ukulele",
+    "instrumentType": "Sopranino",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": "G6 Standard",
+    "notes": [
+      "D5",
+      "G4",
+      "B4",
+      "E5"
+    ],
+    "soundPrefix": "ukulele",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 140,
+    "instrumentName": "Ukulele",
+    "instrumentType": "Sopranino",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": "F6 Alternate Standard",
+    "notes": [
+      "C5",
+      "F4",
+      "A4",
+      "D5"
+    ],
+    "soundPrefix": "ukulele",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 141,
+    "instrumentName": "Ukulele",
+    "instrumentType": "Concert",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": "C6 Standard",
+    "notes": [
+      "G4",
+      "C4",
+      "E4",
+      "A4"
+    ],
+    "soundPrefix": "ukulele",
+    "isPremium": false,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 142,
+    "instrumentName": "Ukulele",
+    "instrumentType": "Concert",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "C6 Low G",
+    "notes": [
+      "G3",
+      "C4",
+      "E4",
+      "A4"
+    ],
+    "soundPrefix": "ukulele",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 143,
+    "instrumentName": "Ukulele",
+    "instrumentType": "Tenor",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": "C6 High G Standard",
+    "notes": [
+      "G4",
+      "C4",
+      "E4",
+      "A4"
+    ],
+    "soundPrefix": "ukulele",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 144,
+    "instrumentName": "Ukulele",
+    "instrumentType": "Tenor",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": "C6 Low G Standard",
+    "notes": [
+      "G3",
+      "C4",
+      "E4",
+      "A4"
+    ],
+    "soundPrefix": "ukulele",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 145,
+    "instrumentName": "Ukulele",
+    "instrumentType": "Tenor",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "G6",
+    "notes": [
+      "D4",
+      "G3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "ukulele",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 146,
+    "instrumentName": "Ukulele",
+    "instrumentType": "Tenor",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "G6 Low D (Guitar)",
+    "notes": [
+      "D3",
+      "G3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "ukulele",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 147,
+    "instrumentName": "Ukulele",
+    "instrumentType": "Tenor",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "D6 Low A",
+    "notes": [
+      "A3",
+      "D4",
+      "F#4",
+      "B4"
+    ],
+    "soundPrefix": "ukulele",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 148,
+    "instrumentName": "Ukulele",
+    "instrumentType": "Baritone",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": "G6 Standard",
+    "notes": [
+      "D3",
+      "G3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "ukulele",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 149,
+    "instrumentName": "Ukulele",
+    "instrumentType": "Baritone",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop C",
+    "notes": [
+      "C3",
+      "G3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "ukulele",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 150,
+    "instrumentName": "Ukulele",
+    "instrumentType": "Bass",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "E2",
+      "A2",
+      "D3",
+      "G3"
+    ],
+    "soundPrefix": "ukulele",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 151,
+    "instrumentName": "Ukulele",
+    "instrumentType": "Contrabass",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "E1",
+      "A1",
+      "D2",
+      "G2"
+    ],
+    "soundPrefix": "ukulele",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 152,
+    "instrumentName": "Ukulele",
+    "instrumentType": "Contrabass",
+    "category": "Dropped Tunings",
+    "subCategory": "Single-Dropped",
+    "name": "Drop D",
+    "notes": [
+      "D1",
+      "A1",
+      "D2",
+      "G2"
+    ],
+    "soundPrefix": "ukulele",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 153,
+    "instrumentName": "Cavaquinho",
+    "instrumentType": null,
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": "Traditional (brazilian)",
+    "notes": [
+      "D4",
+      "G4",
+      "B4",
+      "D5"
+    ],
+    "soundPrefix": "cavaquinho",
+    "isPremium": false,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 154,
+    "instrumentName": "Cavaquinho",
+    "instrumentType": null,
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Natural (guitar tuning)",
+    "notes": [
+      "D4",
+      "G4",
+      "B4",
+      "E5"
+    ],
+    "soundPrefix": "cavaquinho",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 155,
+    "instrumentName": "Cavaquinho",
+    "instrumentType": null,
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Portuguese",
+    "notes": [
+      "C4",
+      "G4",
+      "A4",
+      "D5"
+    ],
+    "soundPrefix": "cavaquinho",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 156,
+    "instrumentName": "Cavaquinho",
+    "instrumentType": null,
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Ukulele tuning",
+    "notes": [
+      "G3",
+      "C4",
+      "E4",
+      "A4"
+    ],
+    "soundPrefix": "cavaquinho",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 157,
+    "instrumentName": "Cavaquinho",
+    "instrumentType": null,
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Mandolin tuning",
+    "notes": [
+      "G3",
+      "D4",
+      "A4",
+      "E5"
+    ],
+    "soundPrefix": "cavaquinho",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 158,
+    "instrumentName": "Cavaquinho",
+    "instrumentType": null,
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Alternative 1",
+    "notes": [
+      "G4",
+      "C5",
+      "B4",
+      "D5"
+    ],
+    "soundPrefix": "cavaquinho",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 159,
+    "instrumentName": "Cavaquinho",
+    "instrumentType": null,
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Alternative 2",
+    "notes": [
+      "A4",
+      "A4",
+      "C#5",
+      "E5"
+    ],
+    "soundPrefix": "cavaquinho",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 160,
+    "instrumentName": "Mandolin",
+    "instrumentType": "Piccolo",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "C4",
+      "C4",
+      "G4",
+      "G4",
+      "D5",
+      "D5",
+      "A5",
+      "A5"
+    ],
+    "soundPrefix": "mandolin",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 161,
+    "instrumentName": "Mandolin",
+    "instrumentType": "Soprano",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "G3",
+      "G3",
+      "D4",
+      "D4",
+      "A4",
+      "A4",
+      "E5",
+      "E5"
+    ],
+    "soundPrefix": "mandolin",
+    "isPremium": false,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 162,
+    "instrumentName": "Mandolin",
+    "instrumentType": "Mandola",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "C3",
+      "C3",
+      "G3",
+      "G3",
+      "D4",
+      "D4",
+      "A4",
+      "A4"
+    ],
+    "soundPrefix": "mandolin",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 163,
+    "instrumentName": "Mandolin",
+    "instrumentType": "Octave",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "G2",
+      "G2",
+      "D3",
+      "D3",
+      "A3",
+      "A3",
+      "E4",
+      "E4"
+    ],
+    "soundPrefix": "mandolin",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 164,
+    "instrumentName": "Mandolin",
+    "instrumentType": "Mandocello",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "C2",
+      "C2",
+      "G2",
+      "G2",
+      "D3",
+      "D3",
+      "A3",
+      "A3"
+    ],
+    "soundPrefix": "mandolin",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 165,
+    "instrumentName": "Mandolin",
+    "instrumentType": "Mandobass",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "E1",
+      "A1",
+      "D2",
+      "G2"
+    ],
+    "soundPrefix": "mandolin",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 166,
+    "instrumentName": "Bouzouki",
+    "instrumentType": "Three-course",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": "Greek",
+    "notes": [
+      "D3",
+      "D4",
+      "A3",
+      "A3",
+      "D4",
+      "D4"
+    ],
+    "soundPrefix": "bouzuki",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 167,
+    "instrumentName": "Bouzouki",
+    "instrumentType": "Four-course",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": "Greek",
+    "notes": [
+      "C3",
+      "C4",
+      "F3",
+      "F4",
+      "A3",
+      "A3",
+      "D4",
+      "D4"
+    ],
+    "soundPrefix": "bouzuki",
+    "isPremium": false,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 168,
+    "instrumentName": "Bouzouki",
+    "instrumentType": "Four-course",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Irish",
+    "notes": [
+      "G2",
+      "G3",
+      "D3",
+      "D4",
+      "A3",
+      "A3",
+      "D4",
+      "D4"
+    ],
+    "soundPrefix": "bouzuki",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 169,
+    "instrumentName": "Bouzouki",
+    "instrumentType": "Four-course",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Mandolin tuning",
+    "notes": [
+      "G2",
+      "G3",
+      "D3",
+      "D4",
+      "A3",
+      "A3",
+      "E4",
+      "E4"
+    ],
+    "soundPrefix": "bouzuki",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 170,
+    "instrumentName": "Bouzouki",
+    "instrumentType": "Four-course",
+    "category": "Open Tunings",
+    "subCategory": "Modal",
+    "name": "Modal D",
+    "notes": [
+      "A2",
+      "A3",
+      "D3",
+      "D4",
+      "A3",
+      "A3",
+      "E4",
+      "E4"
+    ],
+    "soundPrefix": "bouzuki",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 171,
+    "instrumentName": "Balalaika",
+    "instrumentType": "Piccolo",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "B4",
+      "E5",
+      "A5"
+    ],
+    "soundPrefix": "balalaika",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 172,
+    "instrumentName": "Balalaika",
+    "instrumentType": "Prima",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "E4",
+      "E4",
+      "A4"
+    ],
+    "soundPrefix": "balalaika",
+    "isPremium": false,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 173,
+    "instrumentName": "Balalaika",
+    "instrumentType": "Prima",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Guitar tuning",
+    "notes": [
+      "G3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "balalaika",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 174,
+    "instrumentName": "Balalaika",
+    "instrumentType": "Prima",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Russian guitar tuning",
+    "notes": [
+      "G3",
+      "B3",
+      "D4"
+    ],
+    "soundPrefix": "balalaika",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 175,
+    "instrumentName": "Balalaika",
+    "instrumentType": "Prima",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Domra tuning",
+    "notes": [
+      "E4",
+      "A4",
+      "D5"
+    ],
+    "soundPrefix": "balalaika",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 176,
+    "instrumentName": "Balalaika",
+    "instrumentType": "Prima",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Folk tuning",
+    "notes": [
+      "C4",
+      "E4",
+      "G4"
+    ],
+    "soundPrefix": "balalaika",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 177,
+    "instrumentName": "Balalaika",
+    "instrumentType": "Secunda",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "A3",
+      "A3",
+      "D4"
+    ],
+    "soundPrefix": "balalaika",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 178,
+    "instrumentName": "Balalaika",
+    "instrumentType": "Alto",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "E3",
+      "E3",
+      "A3"
+    ],
+    "soundPrefix": "balalaika",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 179,
+    "instrumentName": "Balalaika",
+    "instrumentType": "Bass",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "E2",
+      "A2",
+      "D3"
+    ],
+    "soundPrefix": "balalaika",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 180,
+    "instrumentName": "Balalaika",
+    "instrumentType": "Contrabass",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "E1",
+      "A1",
+      "D2"
+    ],
+    "soundPrefix": "balalaika",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 181,
+    "instrumentName": "Domra",
+    "instrumentType": "Piccolo",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "B4",
+      "E5",
+      "A5"
+    ],
+    "soundPrefix": "domra",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 182,
+    "instrumentName": "Domra",
+    "instrumentType": "Prima",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "E4",
+      "A4",
+      "D5"
+    ],
+    "soundPrefix": "domra",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 183,
+    "instrumentName": "Domra",
+    "instrumentType": "Mezzo-soprano",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "B3",
+      "E4",
+      "A4"
+    ],
+    "soundPrefix": "domra",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 184,
+    "instrumentName": "Domra",
+    "instrumentType": "Alto",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "E3",
+      "A3",
+      "D4"
+    ],
+    "soundPrefix": "domra",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 185,
+    "instrumentName": "Domra",
+    "instrumentType": "Tenor",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "B2",
+      "E3",
+      "A3"
+    ],
+    "soundPrefix": "domra",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 186,
+    "instrumentName": "Domra",
+    "instrumentType": "Bass",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "E2",
+      "A2",
+      "D3"
+    ],
+    "soundPrefix": "domra",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 187,
+    "instrumentName": "Domra",
+    "instrumentType": "Contrabass",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": "Minor",
+    "notes": [
+      "E1",
+      "A1",
+      "D2"
+    ],
+    "soundPrefix": "domra",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 188,
+    "instrumentName": "Domra",
+    "instrumentType": "Contrabass",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": "Major",
+    "notes": [
+      "A1",
+      "D2",
+      "G2"
+    ],
+    "soundPrefix": "domra",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 189,
+    "instrumentName": "Domra",
+    "instrumentType": "Piccolo 4-string",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "C4",
+      "G4",
+      "D5",
+      "A5"
+    ],
+    "soundPrefix": "domra",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 190,
+    "instrumentName": "Domra",
+    "instrumentType": "Prima 4-string",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "G3",
+      "D4",
+      "A4",
+      "E5"
+    ],
+    "soundPrefix": "domra",
+    "isPremium": false,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 191,
+    "instrumentName": "Domra",
+    "instrumentType": "Alto 4-string",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "C3",
+      "G3",
+      "D4",
+      "A4"
+    ],
+    "soundPrefix": "domra",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 192,
+    "instrumentName": "Domra",
+    "instrumentType": "Tenor 4-string",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "G2",
+      "D3",
+      "A3",
+      "E4"
+    ],
+    "soundPrefix": "domra",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 193,
+    "instrumentName": "Domra",
+    "instrumentType": "Bass 4-string",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "C2",
+      "G2",
+      "D3",
+      "A3"
+    ],
+    "soundPrefix": "domra",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 194,
+    "instrumentName": "Domra",
+    "instrumentType": "Contrabass 4-string",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "E1",
+      "A1",
+      "D2",
+      "G2"
+    ],
+    "soundPrefix": "domra",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 195,
+    "instrumentName": "Banjo",
+    "instrumentType": "4-string",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "C3",
+      "G3",
+      "B3",
+      "D4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": false,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 196,
+    "instrumentName": "Banjo",
+    "instrumentType": "4-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Chicago tuning",
+    "notes": [
+      "D3",
+      "G3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 197,
+    "instrumentName": "Banjo",
+    "instrumentType": "Tenor",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": "All-fifths",
+    "notes": [
+      "C3",
+      "G3",
+      "D4",
+      "A4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 198,
+    "instrumentName": "Banjo",
+    "instrumentType": "Tenor",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Mandolin tuning (Irish)",
+    "notes": [
+      "G2",
+      "D3",
+      "A3",
+      "E4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 199,
+    "instrumentName": "Banjo",
+    "instrumentType": "Cello",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "C2",
+      "G2",
+      "D3",
+      "A3"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 200,
+    "instrumentName": "Banjo",
+    "instrumentType": "Bass",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "E1",
+      "A1",
+      "D2",
+      "G2"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 201,
+    "instrumentName": "Banjo",
+    "instrumentType": "Contrabass",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "C1",
+      "G1",
+      "D2",
+      "A2"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 202,
+    "instrumentName": "Banjo",
+    "instrumentType": "5-string",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": "Standard Open G",
+    "notes": [
+      "G4",
+      "D3",
+      "G3",
+      "B3",
+      "D4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": false,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 203,
+    "instrumentName": "Banjo",
+    "instrumentType": "5-string",
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open A",
+    "notes": [
+      "A4",
+      "E3",
+      "A3",
+      "C#4",
+      "E4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 204,
+    "instrumentName": "Banjo",
+    "instrumentType": "5-string",
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open C",
+    "notes": [
+      "G4",
+      "C3",
+      "G3",
+      "C4",
+      "E4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 205,
+    "instrumentName": "Banjo",
+    "instrumentType": "5-string",
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open D",
+    "notes": [
+      "F#4",
+      "D3",
+      "F#3",
+      "A3",
+      "D4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 206,
+    "instrumentName": "Banjo",
+    "instrumentType": "5-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "C Tuning (Old Open G)",
+    "notes": [
+      "G4",
+      "C3",
+      "G3",
+      "B3",
+      "D4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 207,
+    "instrumentName": "Banjo",
+    "instrumentType": "5-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Double C",
+    "notes": [
+      "G4",
+      "C3",
+      "G3",
+      "C4",
+      "D4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 208,
+    "instrumentName": "Banjo",
+    "instrumentType": "5-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Double D",
+    "notes": [
+      "A4",
+      "D3",
+      "A3",
+      "D4",
+      "E4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 209,
+    "instrumentName": "Banjo",
+    "instrumentType": "5-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Sawmill (Mountain modal)",
+    "notes": [
+      "G4",
+      "D3",
+      "G3",
+      "C4",
+      "D4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 210,
+    "instrumentName": "Banjo",
+    "instrumentType": "5-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Willie Moore",
+    "notes": [
+      "G4",
+      "D3",
+      "G3",
+      "A3",
+      "D4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 211,
+    "instrumentName": "Banjo",
+    "instrumentType": "5-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Doc Bog's D",
+    "notes": [
+      "F#4",
+      "D3",
+      "G3",
+      "A3",
+      "D4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 212,
+    "instrumentName": "Banjo",
+    "instrumentType": "5-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Cumberland Gap",
+    "notes": [
+      "G4",
+      "E3",
+      "A3",
+      "D4",
+      "E4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 213,
+    "instrumentName": "Banjo",
+    "instrumentType": "5-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "G minor",
+    "notes": [
+      "G4",
+      "D3",
+      "G3",
+      "A#3",
+      "D4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 214,
+    "instrumentName": "Banjo",
+    "instrumentType": "5-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Folk Rock",
+    "notes": [
+      "G4",
+      "C3",
+      "F3",
+      "A3",
+      "C4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 215,
+    "instrumentName": "Banjo",
+    "instrumentType": "5-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Guitar",
+    "notes": [
+      "G4",
+      "D3",
+      "G3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 216,
+    "instrumentName": "Banjo",
+    "instrumentType": "6-string",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "G4",
+      "G2",
+      "D3",
+      "G3",
+      "B3",
+      "D4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 217,
+    "instrumentName": "Banjo",
+    "instrumentType": "6-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Guitar tuning",
+    "notes": [
+      "E2",
+      "A2",
+      "D3",
+      "G3",
+      "B3",
+      "E4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 218,
+    "instrumentName": "Banjo",
+    "instrumentType": "Banjolin",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": "Mandolin tuning",
+    "notes": [
+      "G3",
+      "D4",
+      "A4",
+      "E5"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 219,
+    "instrumentName": "Banjo",
+    "instrumentType": "Banjolele",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": "Ukulele C6 tuning",
+    "notes": [
+      "G4",
+      "C4",
+      "E4",
+      "A4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 220,
+    "instrumentName": "Banjo",
+    "instrumentType": "Banjolele",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Ukulele D6 tuning",
+    "notes": [
+      "A4",
+      "D4",
+      "F#4",
+      "B4"
+    ],
+    "soundPrefix": "banjo",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 221,
+    "instrumentName": "Violin",
+    "instrumentType": null,
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "G3",
+      "D4",
+      "A4",
+      "E5"
+    ],
+    "soundPrefix": "violin",
+    "isPremium": false,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 222,
+    "instrumentName": "Viola",
+    "instrumentType": null,
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "C3",
+      "G3",
+      "D4",
+      "A4"
+    ],
+    "soundPrefix": "viola",
+    "isPremium": false,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 223,
+    "instrumentName": "Cello",
+    "instrumentType": null,
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "C2",
+      "G2",
+      "D3",
+      "A3"
+    ],
+    "soundPrefix": "cello",
+    "isPremium": false,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 224,
+    "instrumentName": "Doublebass",
+    "instrumentType": "4-string",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "E1",
+      "A1",
+      "D2",
+      "G2"
+    ],
+    "soundPrefix": "doublebass",
+    "isPremium": false,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 225,
+    "instrumentName": "Doublebass",
+    "instrumentType": "5-string",
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "B0",
+      "E1",
+      "A1",
+      "D2",
+      "G2"
+    ],
+    "soundPrefix": "doublebass",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 226,
+    "instrumentName": "Doublebass",
+    "instrumentType": "5-string",
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Low C",
+    "notes": [
+      "C1",
+      "E1",
+      "A1",
+      "D2",
+      "G2"
+    ],
+    "soundPrefix": "doublebass",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 227,
+    "instrumentName": "Fiddle",
+    "instrumentType": null,
+    "category": "Standard Tuning",
+    "subCategory": null,
+    "name": null,
+    "notes": [
+      "G3",
+      "D4",
+      "A4",
+      "E5"
+    ],
+    "soundPrefix": "violin",
+    "isPremium": false,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 228,
+    "instrumentName": "Fiddle",
+    "instrumentType": null,
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open A (Calico)",
+    "notes": [
+      "A3",
+      "E4",
+      "A4",
+      "C#5"
+    ],
+    "soundPrefix": "violin",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 229,
+    "instrumentName": "Fiddle",
+    "instrumentType": null,
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open D",
+    "notes": [
+      "D3",
+      "D4",
+      "A4",
+      "D5"
+    ],
+    "soundPrefix": "violin",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 230,
+    "instrumentName": "Fiddle",
+    "instrumentType": null,
+    "category": "Open Tunings",
+    "subCategory": "Major key",
+    "name": "Open G",
+    "notes": [
+      "G3",
+      "D4",
+      "G4",
+      "B4"
+    ],
+    "soundPrefix": "violin",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 231,
+    "instrumentName": "Fiddle",
+    "instrumentType": null,
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Cajun",
+    "notes": [
+      "F3",
+      "C4",
+      "G4",
+      "D5"
+    ],
+    "soundPrefix": "violin",
+    "isPremium": true,
+    "isFlatNote": [
+      "TRUE",
+      "FALSE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 232,
+    "instrumentName": "Fiddle",
+    "instrumentType": null,
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Sawmill",
+    "notes": [
+      "G3",
+      "D4",
+      "G4",
+      "D5"
+    ],
+    "soundPrefix": "violin",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 233,
+    "instrumentName": "Fiddle",
+    "instrumentType": null,
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Gee-dad",
+    "notes": [
+      "G3",
+      "D4",
+      "A4",
+      "D5"
+    ],
+    "soundPrefix": "violin",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 234,
+    "instrumentName": "Fiddle",
+    "instrumentType": null,
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "High bass",
+    "notes": [
+      "A3",
+      "D4",
+      "A4",
+      "E5"
+    ],
+    "soundPrefix": "violin",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 235,
+    "instrumentName": "Fiddle",
+    "instrumentType": null,
+    "category": "Other Tunings",
+    "subCategory": null,
+    "name": "Cross tuning",
+    "notes": [
+      "A3",
+      "E4",
+      "A4",
+      "E5"
+    ],
+    "soundPrefix": "violin",
+    "isPremium": true,
+    "isFlatNote": [
+      "FALSE",
+      "TRUE",
+      "FALSE",
+      "TRUE",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 236,
+    "instrumentName": "Clarinet",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Piccolo clarinet in E♭",
+    "notes": [
+      "D#5",
+      "A4",
+      "A#4"
+    ],
+    "soundPrefix": "piccoloclarinet",
+    "isPremium": true,
+    "isFlatNote": []
+  },
+  {
+    "id": 237,
+    "instrumentName": "Clarinet",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Piccolo clarinet in D",
+    "notes": [
+      "D5",
+      "A4"
+    ],
+    "soundPrefix": "piccoloclarinet",
+    "isPremium": true,
+    "isFlatNote": []
+  },
+  {
+    "id": 238,
+    "instrumentName": "Clarinet",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Clarinet in C",
+    "notes": [
+      "C5",
+      "A4",
+      "G4"
+    ],
+    "soundPrefix": "clarinet",
+    "isPremium": true,
+    "isFlatNote": []
+  },
+  {
+    "id": 239,
+    "instrumentName": "Clarinet",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Clarinet in B♭",
+    "notes": [
+      "A#4",
+      "A4",
+      "F4"
+    ],
+    "soundPrefix": "clarinet",
+    "isPremium": false,
+    "isFlatNote": []
+  },
+  {
+    "id": 240,
+    "instrumentName": "Clarinet",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Clarinet in A",
+    "notes": [
+      "A4",
+      "E4"
+    ],
+    "soundPrefix": "clarinet",
+    "isPremium": true,
+    "isFlatNote": []
+  },
+  {
+    "id": 241,
+    "instrumentName": "Clarinet",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Basset horn in F",
+    "notes": [
+      "F4",
+      "A4",
+      "C4"
+    ],
+    "soundPrefix": "bassclarinet",
+    "isPremium": true,
+    "isFlatNote": []
+  },
+  {
+    "id": 242,
+    "instrumentName": "Clarinet",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Alto clarinet in E♭",
+    "notes": [
+      "D#4",
+      "A4",
+      "A#3"
+    ],
+    "soundPrefix": "bassclarinet",
+    "isPremium": true,
+    "isFlatNote": []
+  },
+  {
+    "id": 243,
+    "instrumentName": "Clarinet",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Bass clarinet in B♭",
+    "notes": [
+      "D#4",
+      "A4",
+      "A#3"
+    ],
+    "soundPrefix": "bassclarinet",
+    "isPremium": true,
+    "isFlatNote": []
+  },
+  {
+    "id": 244,
+    "instrumentName": "Oboe",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Oboe",
+    "notes": [
+      "A4"
+    ],
+    "soundPrefix": "oboe",
+    "isPremium": false,
+    "isFlatNote": []
+  },
+  {
+    "id": 245,
+    "instrumentName": "Oboe",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Oboe d'amore in A",
+    "notes": [
+      "F#4",
+      "A4"
+    ],
+    "soundPrefix": "oboedamore",
+    "isPremium": true,
+    "isFlatNote": []
+  },
+  {
+    "id": 246,
+    "instrumentName": "Oboe",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "English horn in F",
+    "notes": [
+      "D4",
+      "A4"
+    ],
+    "soundPrefix": "englishhorn",
+    "isPremium": true,
+    "isFlatNote": []
+  },
+  {
+    "id": 247,
+    "instrumentName": "Flute",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Piccolo flute",
+    "notes": [
+      "A4",
+      "A5"
+    ],
+    "soundPrefix": "piccoloflute",
+    "isPremium": true,
+    "isFlatNote": []
+  },
+  {
+    "id": 248,
+    "instrumentName": "Flute",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Flute",
+    "notes": [
+      "A4",
+      "A5"
+    ],
+    "soundPrefix": "flute",
+    "isPremium": false,
+    "isFlatNote": []
+  },
+  {
+    "id": 249,
+    "instrumentName": "Flute",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Alto flute in G",
+    "notes": [
+      "A4"
+    ],
+    "soundPrefix": "altoflute",
+    "isPremium": true,
+    "isFlatNote": []
+  },
+  {
+    "id": 250,
+    "instrumentName": "Saxophone",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Soprano saxophone in B♭",
+    "notes": [
+      "A#4",
+      "A4"
+    ],
+    "soundPrefix": "sopranosax",
+    "isPremium": true,
+    "isFlatNote": []
+  },
+  {
+    "id": 251,
+    "instrumentName": "Saxophone",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Alto saxophone in E♭",
+    "notes": [
+      "A#4",
+      "A4"
+    ],
+    "soundPrefix": "altosax",
+    "isPremium": false,
+    "isFlatNote": []
+  },
+  {
+    "id": 252,
+    "instrumentName": "Saxophone",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Tenor saxophone in B♭",
+    "notes": [
+      "A#4",
+      "A4",
+      "A#3",
+      "A3"
+    ],
+    "soundPrefix": "tenorsax",
+    "isPremium": true,
+    "isFlatNote": []
+  },
+  {
+    "id": 253,
+    "instrumentName": "Saxophone",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Baritone saxophone in E♭",
+    "notes": [
+      "A#3",
+      "A3",
+      "A#2",
+      "A2"
+    ],
+    "soundPrefix": "baritonesax",
+    "isPremium": true,
+    "isFlatNote": []
+  },
+  {
+    "id": 254,
+    "instrumentName": "Trumpet",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Trumpet in E♭",
+    "notes": [
+      "D#5",
+      "A4",
+      "A#4"
+    ],
+    "soundPrefix": "trumpet",
+    "isPremium": true,
+    "isFlatNote": []
+  },
+  {
+    "id": 255,
+    "instrumentName": "Trumpet",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Trumpet in B♭",
+    "notes": [
+      "A#4",
+      "A4",
+      "F4"
+    ],
+    "soundPrefix": "trumpet",
+    "isPremium": false,
+    "isFlatNote": []
+  },
+  {
+    "id": 256,
+    "instrumentName": "Trumpet",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Trumpet in C",
+    "notes": [
+      "C5",
+      "A4",
+      "G4"
+    ],
+    "soundPrefix": "trumpet",
+    "isPremium": true,
+    "isFlatNote": []
+  },
+  {
+    "id": 257,
+    "instrumentName": "Trombone",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Trombone",
+    "notes": [
+      "F3",
+      "A3",
+      "A#3",
+      "A4"
+    ],
+    "soundPrefix": "trombone",
+    "isPremium": false,
+    "isFlatNote": []
+  },
+  {
+    "id": 258,
+    "instrumentName": "Trombone",
+    "instrumentType": "",
+    "category": "",
+    "subCategory": null,
+    "name": "Bass Trombone",
+    "notes": [
+      "A#2",
+      "F3",
+      "A3",
+      "A#3"
+    ],
+    "soundPrefix": "basstrombone",
+    "isPremium": true,
+    "isFlatNote": []
+  }
+]

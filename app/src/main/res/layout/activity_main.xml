@@ -1,19 +1,104 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:background="@color/background"
+    android:orientation="vertical"
+    tools:context=".ui.MainActivity">
 
+    <!-- Top bar -->
     <TextView
+        android:id="@+id/title_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="2dp"
+        android:letterSpacing="0.04"
+        android:text="@string/app_title"
+        android:textColor="@color/accent"
+        android:textSize="20sp"
+        android:textStyle="bold" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/fragment_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- AdMob banner; hidden until an ad loads (see ads/AdsManager.kt). -->
+    <FrameLayout
+        android:id="@+id/ad_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
+
+    <!-- Bottom navigation -->
+    <LinearLayout
+        android:id="@+id/nav_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/nav_background"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/nav_tuner"
+            style="@style/NavItem">
+
+            <ImageView
+                style="@style/NavIcon"
+                android:src="@drawable/ic_nav_tuner" />
+
+            <TextView
+                style="@style/NavLabel"
+                android:text="@string/nav_tuner" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_chromatic"
+            style="@style/NavItem">
+
+            <ImageView
+                style="@style/NavIcon"
+                android:src="@drawable/ic_nav_chromatic" />
+
+            <TextView
+                style="@style/NavLabel"
+                android:text="@string/nav_chromatic" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_tools"
+            style="@style/NavItem">
+
+            <ImageView
+                style="@style/NavIcon"
+                android:src="@drawable/ic_nav_tools" />
+
+            <TextView
+                style="@style/NavLabel"
+                android:text="@string/nav_tools" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_settings"
+            style="@style/NavItem">
+
+            <ImageView
+                style="@style/NavIcon"
+                android:src="@drawable/ic_nav_settings" />
+
+            <TextView
+                style="@style/NavLabel"
+                android:text="@string/nav_settings" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

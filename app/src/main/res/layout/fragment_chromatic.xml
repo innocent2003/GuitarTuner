@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    tools:context=".ui.chromatic.ChromaticFragment">
+
+    <!-- Reference sound type -->
+    <LinearLayout
+        android:id="@+id/sound_card"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_card"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_speaker"
+            app:tint="@color/text_secondary" />
+
+        <TextView
+            android:id="@+id/sound_type_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            tools:text="Generated sound: Sine" />
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginStart="6dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_chevron_right" />
+    </LinearLayout>
+
+    <com.example.guitartuner.ui.widget.TunerMeterView
+        android:id="@+id/meter"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="4"
+        android:minHeight="160dp" />
+
+    <!-- Target note with previous / next -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp">
+
+        <TextView
+            android:id="@+id/prev_note"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:textColor="#4DFFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            tools:text="G#4" />
+
+        <ImageButton
+            android:id="@+id/prev_button"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_circle_dark"
+            android:contentDescription="@string/previous_note"
+            android:src="@drawable/ic_chevron_left" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="2"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/note_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:textSize="44sp"
+                android:textStyle="bold"
+                tools:text="A4" />
+
+            <TextView
+                android:id="@+id/freq_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                tools:text="440,0 Hz" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/next_button"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_circle_dark"
+            android:contentDescription="@string/next_note"
+            android:src="@drawable/ic_chevron_right" />
+
+        <TextView
+            android:id="@+id/next_note"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:textColor="#4DFFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            tools:text="A#4" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:minHeight="8dp" />
+
+    <ImageButton
+        android:id="@+id/play_button"
+        android:layout_width="76dp"
+        android:layout_height="76dp"
+        android:background="@drawable/bg_circle_white"
+        android:contentDescription="@string/play_reference"
+        android:padding="20dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_play"
+        app:tint="#FF0E0F12" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:minHeight="8dp" />
+
+    <!-- Note being heard; tap to make it the target -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/detected_pill"
+        style="@style/Widget.Material3.Button.OutlinedButton.Icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:minWidth="132dp"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        app:icon="@drawable/ic_tuning_fork"
+        app:iconTint="@color/white"
+        app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Medium"
+        app:strokeColor="@color/white"
+        tools:text="A4" />
+
+</LinearLayout>
