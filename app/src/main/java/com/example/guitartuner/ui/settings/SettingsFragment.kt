@@ -43,6 +43,10 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
         view.findViewById<View>(R.id.item_share).setOnClickListener { shareApp() }
         view.findViewById<View>(R.id.item_privacy).setOnClickListener { openUrl(getString(R.string.privacy_url)) }
         view.findViewById<View>(R.id.item_terms).setOnClickListener { openUrl(getString(R.string.terms_url)) }
+        view.findViewById<View>(R.id.item_ad_privacy).apply {
+            visibility = if (main.ads.isPrivacyOptionsRequired) View.VISIBLE else View.GONE
+            setOnClickListener { main.ads.showPrivacyOptions() }
+        }
         view.findViewById<TextView>(R.id.version_text).text = getString(R.string.version_format, appVersion())
 
         refreshSubtitles()

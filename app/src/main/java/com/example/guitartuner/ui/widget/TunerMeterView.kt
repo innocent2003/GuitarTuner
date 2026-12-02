@@ -37,6 +37,10 @@ class TunerMeterView @JvmOverloads constructor(
     var centerLabel: String = ""
         set(value) { field = value; invalidate() }
 
+    /** Shown under the pointer when the pitch is beyond the scale (> +50 / < -50 cents). */
+    var tooHighText: String = ""
+    var tooLowText: String = ""
+
     /** ± cents treated as in tune. */
     var tolerance = 5f
         set(value) { field = value; invalidate() }
@@ -99,7 +103,7 @@ class TunerMeterView @JvmOverloads constructor(
         super.onDraw(canvas)
         val step = width / barCount.toFloat()
         val top = if (detailed) 58 * density else 22 * density
-        val bottom = if (detailed) 44 * density else 8 * density
+        val bottom = if (detailed) 44 * density else 30 * density
         val maxH = height - top - bottom
         val midY = top + maxH / 2f
         barPaint.strokeWidth = (step * 0.3f).coerceAtMost(6 * density)
@@ -152,9 +156,10 @@ class TunerMeterView @JvmOverloads constructor(
             canvas.drawLine(barX(i), midY - h / 2f, barX(i), midY + h / 2f, barPaint)
         }
 
-        if (detailed && active) {
+        val beyond = rawCents > 50f || rawCents < -50f
+        if (active && (detailed || beyond)) {
             val px = barX(pointer)
-            val ty = midY + maxH / 2f + 8 * density
+            val ty = midY + maxH / 2f + 6 * density
             markerPaint.style = Paint.Style.FILL
             markerPaint.color = strong
             markerPath.reset()
@@ -163,10 +168,20 @@ class TunerMeterView @JvmOverloads constructor(
             markerPath.lineTo(px + 5 * density, ty + 8 * density)
             markerPath.close()
             canvas.drawPath(markerPath, markerPaint)
+
+            val v = rawCents.roundToInt()
+            val text = when {
+                rawCents > 50f && tooHighText.isNotEmpty() -> tooHighText
+                rawCents < -50f && tooLowText.isNotEmpty() -> tooLowText
+                v > 0 -> "+$v"
+                else -> "$v"
+            }
             labelPaint.color = strong
             labelPaint.textSize = 16 * density
-            val v = rawCents.roundToInt()
-            canvas.drawText(if (v > 0) "+$v" else "$v", px, ty + 28 * density, labelPaint)
+            // Keep long labels ("Too high") inside the view at the ends of the scale.
+            val half = labelPaint.measureText(text) / 2f
+            val tx = px.coerceIn(half, width - half)
+            canvas.drawText(text, tx, ty + 26 * density, labelPaint)
             labelPaint.color = Color.parseColor("#8A8F98")
             labelPaint.textSize = 13 * density
         }

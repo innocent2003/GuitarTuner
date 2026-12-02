@@ -78,4 +78,8 @@ A guitar tuner with chromatic tuner, metronome and chord tools.</string>
     <string name="support_email" translatable="false"></string>
     <string name="privacy_url" translatable="false"></string>
     <string name="terms_url" translatable="false"></string>
+    <string name="too_high">Too high</string>
+    <string name="too_low">Too low</string>
+    <string name="warning_too_tight">Careful! The string is tuned far too high and may snap. Loosen it.</string>
+    <string name="ad_privacy_options">Ad privacy options</string>
 </resources>

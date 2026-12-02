@@ -287,6 +287,28 @@
 
         <View style="@style/SettingsDivider" />
 
+        <!-- Only shown when the user's region requires it (GDPR). -->
+        <LinearLayout
+            android:id="@+id/item_ad_privacy"
+            style="@style/SettingsRow"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="16dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_shield"
+                app:tint="@color/accent" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ad_privacy_options"
+                android:textColor="@color/white"
+                android:textSize="18sp" />
+        </LinearLayout>
+
         <TextView
             android:id="@+id/version_text"
             android:layout_width="wrap_content"

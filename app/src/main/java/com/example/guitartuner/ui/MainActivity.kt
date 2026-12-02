@@ -14,6 +14,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.example.guitartuner.R
+import com.example.guitartuner.ads.AdsManager
 import com.example.guitartuner.data.AppSettings
 import com.example.guitartuner.ui.chromatic.ChromaticFragment
 import com.example.guitartuner.ui.settings.SettingsFragment
@@ -27,6 +28,9 @@ import com.example.guitartuner.ui.tuner.TunerFragment
 class MainActivity : AppCompatActivity() {
 
     lateinit var settings: AppSettings
+        private set
+
+    lateinit var ads: AdsManager
         private set
 
     private var currentTab = R.id.nav_tuner
@@ -58,6 +62,19 @@ class MainActivity : AppCompatActivity() {
         currentTab = savedInstanceState?.getInt(KEY_TAB, R.id.nav_tuner) ?: R.id.nav_tuner
         updateNavSelection()
         if (savedInstanceState == null) showTab(currentTab)
+
+        ads = AdsManager(this, findViewById(R.id.ad_container))
+        ads.start()
+    }
+
+    override fun onPause() {
+        ads.pause()
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        ads.destroy()
+        super.onDestroy()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -82,6 +99,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        ads.resume()
         applyKeepScreenOn()
     }
 

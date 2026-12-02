@@ -39,6 +39,10 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
     /** Ignore the microphone until this time, so we don't "hear" our own reference tone. */
     private var muteMicUntil = 0L
 
+    private lateinit var warningText: TextView
+    private var tooHighFrames = 0
+    private val hideWarning = Runnable { warningText.animate().alpha(0f).withEndAction { warningText.visibility = View.GONE } }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         meter = view.findViewById(R.id.meter)
         headstock = view.findViewById(R.id.headstock)
@@ -49,6 +53,9 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         autoSwitch = view.findViewById(R.id.auto_switch)
 
         meter.barCount = 19
+        meter.tooHighText = getString(R.string.too_high)
+        meter.tooLowText = getString(R.string.too_low)
+        warningText = view.findViewById(R.id.warning_text)
         meter.tolerance = settings.tolerance.toFloat()
         headstock.onStringClick = { index -> onStringTapped(index) }
 
@@ -65,6 +72,29 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
     override fun onPause() {
         super.onPause()
         tonePlayer.stop()
+    }
+
+    override fun onDestroyView() {
+        warningText.removeCallbacks(hideWarning)
+        super.onDestroyView()
+    }
+
+    /**
+     * Over-tightening can snap a string: warn when it stays well above its target pitch.
+     * Called for every analyzed frame with the cents relative to the target string.
+     */
+    private fun checkOverTension(cents: Float) {
+        tooHighFrames = if (cents > WARN_CENTS) tooHighFrames + 1 else 0
+        if (tooHighFrames == WARN_FRAMES) showWarning()
+    }
+
+    private fun showWarning() {
+        warningText.removeCallbacks(hideWarning)
+        warningText.animate().cancel()
+        warningText.alpha = 0f
+        warningText.visibility = View.VISIBLE
+        warningText.animate().alpha(1f).setDuration(150)
+        warningText.postDelayed(hideWarning, WARN_SHOW_MS)
     }
 
     override fun onMicDenied() {
@@ -115,6 +145,7 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
 
         // Ignore silence and values outside the guitar range.
         if (hz < 60f || hz > 1400f) {
+            tooHighFrames = 0
             if (++silentFrames == 8) {
                 smoothedHz = -1.0
                 showIdle()
@@ -150,6 +181,14 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         }
 
         val cents = Notes.cents(freq, targetHz).toFloat()
+        // Manual mode: compare with the selected string. Auto mode: only a pitch above the
+        // highest string is clearly over-tightened (anything lower may just be another string).
+        val overCents = if (selectedIndex >= 0) {
+            Notes.cents(freq, target.frequency)
+        } else {
+            Notes.cents(freq, tuning.strings.last().frequency).takeIf { it < MAX_PLAUSIBLE_CENTS } ?: 0.0
+        }
+        checkOverTension(overCents.toFloat())
         val inTune = abs(cents) <= settings.tolerance
         meter.setCents(cents)
         headstock.highlightState = if (inTune) HeadstockView.State.IN_TUNE else HeadstockView.State.SELECTED
@@ -175,5 +214,17 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         freqText.text = selected?.let { String.format(Locale.US, "%.2f Hz", it.frequency) } ?: ""
         statusText.setText(R.string.play_a_string)
         statusText.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_secondary))
+    }
+
+    companion object {
+        /** Warn when a string is this many cents above its target… */
+        private const val WARN_CENTS = 50f
+
+        /** …for this many consecutive frames (about half a second). */
+        private const val WARN_FRAMES = 5
+        private const val WARN_SHOW_MS = 3500L
+
+        /** Higher than this above the top string is not a string being tightened (e.g. a fretted note). */
+        private const val MAX_PLAUSIBLE_CENTS = 400.0
     }
 }

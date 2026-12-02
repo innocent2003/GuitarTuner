@@ -72,4 +72,8 @@
     <string name="support_subject">Lên dây Guitar %1$s – hỗ trợ</string>
     <string name="share_text">Mình lên dây đàn bằng ứng dụng này: %1$s</string>
     <string name="no_app_to_open">Không có ứng dụng nào mở được</string>
+    <string name="too_high">Quá cao</string>
+    <string name="too_low">Quá thấp</string>
+    <string name="warning_too_tight">Cẩn thận! Dây đang căng quá mức và có thể bị đứt. Hãy nới dây ra.</string>
+    <string name="ad_privacy_options">Tùy chọn quyền riêng tư quảng cáo</string>
 </resources>

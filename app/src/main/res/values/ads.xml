@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        AdMob IDs. These are Google's official TEST IDs: they always show test ads and are safe
+        to use while developing. Before publishing, replace both with the IDs from your AdMob
+        account (Apps > App settings, and Ad units > Banner).
+    -->
+    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="admob_banner_id" translatable="false">ca-app-pub-3940256099942544/9214589741</string>
+</resources>
