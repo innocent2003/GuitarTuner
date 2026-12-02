@@ -45,11 +45,11 @@ class HeadstockView @JvmOverloads constructor(
     }
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = Color.parseColor("#1A1C20")
+        color = Color.parseColor("#141518")
     }
     private val inner = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = Color.parseColor("#26292E")
+        color = Color.parseColor("#1F2125")
     }
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
@@ -60,7 +60,7 @@ class HeadstockView @JvmOverloads constructor(
     private val buttonStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 1.2f * density
-        color = Color.parseColor("#4A4E56")
+        color = Color.parseColor("#3A3D44")
     }
     private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
@@ -76,85 +76,89 @@ class HeadstockView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        // Work inside a box with a fixed aspect ratio, centered in the view.
-        val boxW = min(width.toFloat(), height * 0.95f)
-        val boxH = min(height.toFloat(), boxW * 1.05f)
-        val ox = (width - boxW) / 2f
-        val oy = (height - boxH) / 2f
-        fun x(f: Float) = ox + boxW * f
-        fun y(f: Float) = oy + boxH * f
+        val w = width.toFloat()
+        val h = height.toFloat()
+        val cx = w / 2f
 
-        // Headstock outline: wide at the top, narrowing towards the nut at the bottom.
-        val topY = 0.06f
-        val botY = 1.0f
-        val topL = 0.26f
-        val topR = 0.74f
-        val botL = 0.36f
-        val botR = 0.64f
-        fun leftEdge(fy: Float) = topL + (botL - topL) * (fy - topY) / (botY - topY)
-        fun rightEdge(fy: Float) = topR + (botR - topR) * (fy - topY) / (botY - topY)
+        // Note buttons: fixed size in dp (smaller on narrow screens), near the screen edges.
+        val btn = min(56 * density, w * 0.15f)
+        val corner = 10 * density
+        val btnMargin = w * 0.1f
+        text.textSize = btn * 0.33f
+
+        // Headstock: wide at the top, narrowing towards the nut at the bottom of the view.
+        val top = btn * 0.15f
+        val bottom = h
+        val topHalf = w * 0.17f
+        val bottomHalf = w * 0.1f
+        fun halfAt(y: Float) = topHalf + (bottomHalf - topHalf) * (y - top) / (bottom - top)
+        val crown = 6 * density // the top edge rises slightly towards the middle
 
         path.reset()
-        path.moveTo(x(topL), y(topY + 0.02f))
-        path.lineTo(x(0.5f), y(topY - 0.025f))
-        path.lineTo(x(topR), y(topY + 0.02f))
-        path.lineTo(x(botR), y(botY))
-        path.lineTo(x(botL), y(botY))
+        path.moveTo(cx - topHalf, top + crown)
+        path.lineTo(cx, top)
+        path.lineTo(cx + topHalf, top + crown)
+        path.lineTo(cx + bottomHalf, bottom)
+        path.lineTo(cx - bottomHalf, bottom)
         path.close()
         canvas.drawPath(path, fill)
 
+        val inset = 7 * density
         innerPath.reset()
-        innerPath.moveTo(x(topL + 0.025f), y(topY + 0.04f))
-        innerPath.lineTo(x(0.5f), y(topY + 0.005f))
-        innerPath.lineTo(x(topR - 0.025f), y(topY + 0.04f))
-        innerPath.lineTo(x(botR - 0.02f), y(botY))
-        innerPath.lineTo(x(botL + 0.02f), y(botY))
+        innerPath.moveTo(cx - topHalf + inset, top + crown + inset)
+        innerPath.lineTo(cx, top + inset)
+        innerPath.lineTo(cx + topHalf - inset, top + crown + inset)
+        innerPath.lineTo(cx + bottomHalf - inset * 0.8f, bottom)
+        innerPath.lineTo(cx - bottomHalf + inset * 0.8f, bottom)
         innerPath.close()
         canvas.drawPath(innerPath, inner)
+        canvas.drawPath(innerPath, line.apply { color = Color.parseColor("#6A6E76"); strokeWidth = 1.2f * density })
         canvas.drawPath(path, outline)
 
-        val rows = floatArrayOf(0.17f, 0.40f, 0.63f)
-        val pegR = 0.028f * boxW
-        val btnW = 0.15f * boxW
-        val btnH = 0.14f * boxW
-        val corner = 8 * density
-        text.textSize = btnH * 0.32f
+        // Three tuner rows; buttons sit a little above their tuner key.
+        val span = bottom - top
+        val rows = floatArrayOf(top + span * 0.26f, top + span * 0.5f, top + span * 0.74f)
+        val holeOffset = w * 0.055f
+        val holeR = btn * 0.17f
+        val keyW = 13 * density
+        val keyH = 22 * density
+        val hiColor = if (highlightState == State.IN_TUNE) Color.parseColor("#22C55E") else Color.parseColor("#2DD4BF")
 
         for (slot in 0 until 6) {
             val left = slot < 3
-            val fy = rows[slot % 3]
-            val edge = if (left) leftEdge(fy) else rightEdge(fy)
-            val cy = y(fy)
+            val cy = rows[slot % 3]
             val stringIdx = slotToString[slot]
             val isHi = stringIdx == highlighted
-            val hiColor = if (highlightState == State.IN_TUNE) Color.parseColor("#22C55E") else Color.parseColor("#2DD4BF")
+            val half = halfAt(cy)
+            val edgeX = if (left) cx - half else cx + half
 
-            // Peg hole inside the headstock.
-            val holeX = x(if (left) edge + 0.08f else edge - 0.08f)
+            // String: from the peg hole down to the nut, converging.
+            val holeX = if (left) cx - holeOffset else cx + holeOffset
+            val nutX = cx + (stringIdx - 2.5f) * (bottomHalf * 0.32f)
             line.color = if (isHi) hiColor else Color.parseColor("#9A9EA6")
-            canvas.drawCircle(holeX, cy, pegR, line)
+            line.strokeWidth = (if (isHi) 2.4f else 1.2f) * density
+            canvas.drawLine(holeX, cy + holeR, nutX, bottom, line)
+            line.strokeWidth = 1.8f * density
+            canvas.drawCircle(holeX, cy, holeR, line)
 
-            // String from the peg hole down to the nut.
-            val nutX = x(0.455f + 0.018f * stringIdx)
-            line.strokeWidth = (if (isHi) 2.5f else 1.3f) * density
-            canvas.drawLine(holeX, cy + pegR, nutX, y(botY), line)
-            line.strokeWidth = 1.5f * density
-
-            // Tuner key sticking out of the side.
-            val keyW = 0.05f * boxW
-            val keyH = 0.07f * boxW
-            val keyX = if (left) x(edge) - keyW else x(edge)
+            // Tuner key on the side of the headstock, with a short shaft.
+            val shaft = 6 * density
+            val keyX = if (left) edgeX - shaft - keyW else edgeX + shaft
             val keyRect = RectF(keyX, cy - keyH / 2f, keyX + keyW, cy + keyH / 2f)
+            val shaftFrom = if (left) keyRect.right else keyRect.left
+            canvas.drawLine(shaftFrom, cy, edgeX, cy, outline)
             canvas.drawRoundRect(keyRect, 4 * density, 4 * density, fill)
             canvas.drawRoundRect(keyRect, 4 * density, 4 * density, outline)
 
-            // Note button and the connector line.
-            val bx = if (left) x(0.03f) else x(0.97f) - btnW
+            // Note button; an L-shaped line connects it to the key.
+            val bx = if (left) btnMargin else w - btnMargin - btn
+            val by = cy - btn - 4 * density
             val b = buttons[slot]
-            b.set(bx, cy - btnH / 2f, bx + btnW, cy + btnH / 2f)
-            val connStart = if (left) b.right else b.left
-            val connEnd = if (left) keyRect.left else keyRect.right
-            canvas.drawLine(connStart, cy, connEnd, cy, outline)
+            b.set(bx, by, bx + btn, by + btn)
+            val joinX = if (left) b.left + btn * 0.25f else b.right - btn * 0.25f
+            val lineY = cy + keyH * 0.25f
+            canvas.drawLine(joinX, b.bottom, joinX, lineY, outline)
+            canvas.drawLine(joinX, lineY, if (left) keyRect.left else keyRect.right, lineY, outline)
 
             buttonFill.color = if (isHi) hiColor else Color.parseColor("#1E2024")
             canvas.drawRoundRect(b, corner, corner, buttonFill)

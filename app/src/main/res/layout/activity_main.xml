@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -15,12 +14,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
-        android:layout_marginTop="14dp"
-        android:layout_marginBottom="4dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="2dp"
         android:letterSpacing="0.04"
         android:text="@string/app_title"
         android:textColor="@color/accent"
-        android:textSize="22sp"
+        android:textSize="20sp"
         android:textStyle="bold" />
 
     <androidx.fragment.app.FragmentContainerView
@@ -34,15 +33,65 @@
         android:layout_height="1dp"
         android:background="@color/divider" />
 
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottom_nav"
+    <!-- Bottom navigation -->
+    <LinearLayout
+        android:id="@+id/nav_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/surface"
-        app:itemActiveIndicatorStyle="@style/NavIndicator"
-        app:itemIconTint="@color/nav_item_icon"
-        app:itemTextColor="@color/nav_item"
-        app:labelVisibilityMode="labeled"
-        app:menu="@menu/bottom_nav" />
+        android:background="@color/nav_background"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/nav_tuner"
+            style="@style/NavItem">
+
+            <ImageView
+                style="@style/NavIcon"
+                android:src="@drawable/ic_nav_tuner" />
+
+            <TextView
+                style="@style/NavLabel"
+                android:text="@string/nav_tuner" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_chromatic"
+            style="@style/NavItem">
+
+            <ImageView
+                style="@style/NavIcon"
+                android:src="@drawable/ic_nav_chromatic" />
+
+            <TextView
+                style="@style/NavLabel"
+                android:text="@string/nav_chromatic" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_tools"
+            style="@style/NavItem">
+
+            <ImageView
+                style="@style/NavIcon"
+                android:src="@drawable/ic_nav_tools" />
+
+            <TextView
+                style="@style/NavLabel"
+                android:text="@string/nav_tools" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_settings"
+            style="@style/NavItem">
+
+            <ImageView
+                style="@style/NavIcon"
+                android:src="@drawable/ic_nav_settings" />
+
+            <TextView
+                style="@style/NavLabel"
+                android:text="@string/nav_settings" />
+        </LinearLayout>
+    </LinearLayout>
 
 </LinearLayout>

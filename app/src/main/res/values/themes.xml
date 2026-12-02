@@ -9,12 +9,32 @@
 
     <style name="Theme.GuitarTuner" parent="Base.Theme.GuitarTuner" />
 
-    <!-- Bottom navigation: small rounded accent square behind the selected icon. -->
-    <style name="NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/accent</item>
-        <item name="android:width">30dp</item>
-        <item name="android:height">26dp</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.Material3.Corner.ExtraSmall</item>
+    <style name="NavItem">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">68dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="NavIcon">
+        <item name="android:layout_width">28dp</item>
+        <item name="android:layout_height">28dp</item>
+        <item name="android:background">@drawable/bg_nav_icon</item>
+        <item name="android:contentDescription">@null</item>
+        <item name="android:padding">3dp</item>
+        <item name="tint">@color/nav_item_icon</item>
+    </style>
+
+    <style name="NavLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">5dp</item>
+        <item name="android:textColor">@color/nav_item_text</item>
+        <item name="android:textSize">13sp</item>
     </style>
 
     <style name="RoundIconButton" parent="Widget.Material3.Button.TonalButton">

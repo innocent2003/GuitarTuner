@@ -3,6 +3,7 @@ package com.example.guitartuner.ui
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.view.View
 import android.view.WindowManager
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -18,7 +19,6 @@ import com.example.guitartuner.ui.chromatic.ChromaticFragment
 import com.example.guitartuner.ui.settings.SettingsFragment
 import com.example.guitartuner.ui.tools.ToolsFragment
 import com.example.guitartuner.ui.tuner.TunerFragment
-import com.google.android.material.bottomnavigation.BottomNavigationView
 
 /**
  * Single activity: top bar + one fragment per bottom-navigation tab.
@@ -28,6 +28,8 @@ class MainActivity : AppCompatActivity() {
 
     lateinit var settings: AppSettings
         private set
+
+    private var currentTab = R.id.nav_tuner
 
     private val requestMic =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -44,21 +46,38 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
+            // The nav bar's background runs behind the system navigation bar.
+            findViewById<View>(R.id.nav_bar).setPadding(0, 0, 0, systemBars.bottom)
             insets
         }
 
-        val nav = findViewById<BottomNavigationView>(R.id.bottom_nav)
-        nav.setOnItemSelectedListener { item ->
-            showTab(item.itemId)
-            true
+        for (id in NAV_ITEMS) {
+            findViewById<View>(id).setOnClickListener { onNavClick(id) }
         }
-        nav.setOnItemReselectedListener { item ->
+        currentTab = savedInstanceState?.getInt(KEY_TAB, R.id.nav_tuner) ?: R.id.nav_tuner
+        updateNavSelection()
+        if (savedInstanceState == null) showTab(currentTab)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(KEY_TAB, currentTab)
+    }
+
+    private fun onNavClick(id: Int) {
+        if (id == currentTab) {
             // Re-tapping a tab returns to its root screen (e.g. Tools > Metronome > Tools).
-            if (supportFragmentManager.backStackEntryCount > 0) showTab(item.itemId)
+            if (supportFragmentManager.backStackEntryCount > 0) showTab(id)
+            return
         }
-        // The first tab is selected by default; just show its screen.
-        if (savedInstanceState == null) showTab(R.id.nav_tuner)
+        currentTab = id
+        updateNavSelection()
+        showTab(id)
+    }
+
+    private fun updateNavSelection() {
+        for (id in NAV_ITEMS) findViewById<View>(id).isSelected = id == currentTab
     }
 
     override fun onResume() {
@@ -115,5 +134,10 @@ class MainActivity : AppCompatActivity() {
             micRequested = true
             requestMic.launch(Manifest.permission.RECORD_AUDIO)
         }
+    }
+
+    companion object {
+        private const val KEY_TAB = "tab"
+        private val NAV_ITEMS = listOf(R.id.nav_tuner, R.id.nav_chromatic, R.id.nav_tools, R.id.nav_settings)
     }
 }

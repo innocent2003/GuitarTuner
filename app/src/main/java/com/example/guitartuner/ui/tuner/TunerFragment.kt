@@ -48,6 +48,7 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         tuningName = view.findViewById(R.id.tuning_name)
         autoSwitch = view.findViewById(R.id.auto_switch)
 
+        meter.barCount = 19
         meter.tolerance = settings.tolerance.toFloat()
         headstock.onStringClick = { index -> onStringTapped(index) }
 

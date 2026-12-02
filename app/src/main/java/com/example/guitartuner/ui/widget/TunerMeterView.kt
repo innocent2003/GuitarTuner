@@ -25,8 +25,10 @@ class TunerMeterView @JvmOverloads constructor(
 ) : View(context, attrs) {
 
     private val density = resources.displayMetrics.density
-    private val barCount = 29
-    private val center = barCount / 2
+    /** Number of bars (odd, so there is a center bar). */
+    var barCount = 29
+        set(value) { field = value or 1; heights = makeHeights(field); invalidate() }
+    private val center get() = barCount / 2
 
     var detailed = false
         set(value) { field = value; invalidate() }
@@ -40,11 +42,13 @@ class TunerMeterView @JvmOverloads constructor(
         set(value) { field = value; invalidate() }
 
     /** Decorative bar heights (0..1), symmetric around the center. */
-    private val heights = FloatArray(barCount) { i ->
+    private var heights = makeHeights(barCount)
+
+    private fun makeHeights(count: Int): FloatArray {
         val pattern = floatArrayOf(
             1f, 0.55f, 0.62f, 0.72f, 0.48f, 0.85f, 0.5f, 0.35f, 0.66f, 0.4f, 0.3f, 0.75f, 0.28f, 0.22f, 0.2f,
         )
-        pattern[abs(i - center).coerceAtMost(pattern.size - 1)]
+        return FloatArray(count) { i -> pattern[abs(i - count / 2).coerceAtMost(pattern.size - 1)] }
     }
 
     private var position = 0f // displayed cents, animated

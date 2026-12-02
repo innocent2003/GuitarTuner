@@ -4,6 +4,7 @@
     <color name="white">#FFFFFFFF</color>
     <color name="background">#FF0E0F12</color>
     <color name="surface">#FF1C1E22</color>
+    <color name="nav_background">#FF141518</color>
     <color name="divider">#FF23262B</color>
     <color name="text_secondary">#FF8A8F98</color>
     <color name="accent">#FF2DD4BF</color>
