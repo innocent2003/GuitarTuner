@@ -83,4 +83,11 @@ A guitar tuner with chromatic tuner, metronome and chord tools.</string>
     <string name="warning_too_tight">Careful! The string is tuned far too high and may snap. Loosen it.</string>
     <string name="ad_privacy_options">Ad privacy options</string>
     <string name="choose_instrument">Choose instrument</string>
+    <string name="tuning_library">Tuning library</string>
+    <string name="instrument">Instrument</string>
+    <string name="category">Category</string>
+    <string name="all_categories">All categories</string>
+    <string name="free_tunings">Free tunings</string>
+    <string name="premium_tunings">Premium tunings</string>
+    <string name="premium_badge">PRO</string>
 </resources>

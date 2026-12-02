@@ -14,7 +14,6 @@ import com.example.guitartuner.music.TuningRepository
 import com.example.guitartuner.ui.MicFragment
 import com.example.guitartuner.ui.widget.HeadstockView
 import com.example.guitartuner.ui.widget.TunerMeterView
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
 import java.util.Locale
 import kotlin.math.abs
@@ -70,7 +69,7 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
             if (checked) selectedIndex = -1 else if (selectedIndex < 0) selectedIndex = 0
             showIdle()
         }
-        view.findViewById<View>(R.id.tuning_card).setOnClickListener { showTuningPicker() }
+        view.findViewById<View>(R.id.tuning_card).setOnClickListener { mainActivity.openScreen(TuningLibraryFragment()) }
 
         applyTuning(repository.byId(settings.tuningId) ?: repository.default)
     }
@@ -117,38 +116,6 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         samples.preload(t.soundPrefix, t.strings.map { it.midi }.distinct())
         smoothedHz = -1.0
         showIdle()
-    }
-
-    /** Two steps: choose the instrument, then one of its tunings. */
-    private fun showTuningPicker() {
-        val instruments = repository.instruments
-        val counts = instruments.map { repository.forInstrument(it).size }
-        val labels = instruments.mapIndexed { i, name -> "$name  (${counts[i]})" }
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.choose_instrument)
-            .setSingleChoiceItems(labels.toTypedArray(), instruments.indexOf(tuning.instrumentLabel)) { dialog, which ->
-                dialog.dismiss()
-                showTuningsOf(instruments[which])
-            }
-            .show()
-    }
-
-    private fun showTuningsOf(instrument: String) {
-        val list = repository.forInstrument(instrument)
-        val labels = list.map { tn ->
-            val group = listOfNotNull(tn.category.takeIf { it.isNotEmpty() && it != tn.name }, tn.subCategory)
-                .joinToString(" · ")
-            val notes = tn.strings.joinToString(" ") { it.label }
-            if (group.isEmpty()) "${tn.name}\n$notes" else "${tn.name}\n$group — $notes"
-        }
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(instrument)
-            .setSingleChoiceItems(labels.toTypedArray(), list.indexOf(tuning)) { dialog, which ->
-                applyTuning(list[which])
-                dialog.dismiss()
-            }
-            .setNegativeButton(R.string.back) { _, _ -> showTuningPicker() }
-            .show()
     }
 
     /** Tapping a string selects it (manual mode) and plays its reference tone. */

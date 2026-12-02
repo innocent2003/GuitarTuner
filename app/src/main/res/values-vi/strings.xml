@@ -77,4 +77,11 @@
     <string name="warning_too_tight">Cẩn thận! Dây đang căng quá mức và có thể bị đứt. Hãy nới dây ra.</string>
     <string name="ad_privacy_options">Tùy chọn quyền riêng tư quảng cáo</string>
     <string name="choose_instrument">Chọn nhạc cụ</string>
+    <string name="tuning_library">Thư viện lên dây</string>
+    <string name="instrument">Nhạc cụ</string>
+    <string name="category">Thể loại</string>
+    <string name="all_categories">Tất cả thể loại</string>
+    <string name="free_tunings">Lên dây miễn phí</string>
+    <string name="premium_tunings">Lên dây cao cấp</string>
+    <string name="premium_badge">PRO</string>
 </resources>
