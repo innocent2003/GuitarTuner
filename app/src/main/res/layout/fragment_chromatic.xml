@@ -51,9 +51,11 @@
     <com.example.guitartuner.ui.widget.TunerMeterView
         android:id="@+id/meter"
         android:layout_width="match_parent"
-        android:layout_height="250dp"
+        android:layout_height="0dp"
         android:layout_marginHorizontal="8dp"
-        android:layout_marginTop="16dp" />
+        android:layout_marginTop="8dp"
+        android:layout_weight="4"
+        android:minHeight="160dp" />
 
     <!-- Target note with previous / next -->
     <LinearLayout
@@ -132,15 +134,16 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:minHeight="8dp" />
 
     <ImageButton
         android:id="@+id/play_button"
-        android:layout_width="84dp"
-        android:layout_height="84dp"
+        android:layout_width="76dp"
+        android:layout_height="76dp"
         android:background="@drawable/bg_circle_white"
         android:contentDescription="@string/play_reference"
-        android:padding="22dp"
+        android:padding="20dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_play"
         app:tint="#FF0E0F12" />
@@ -148,7 +151,8 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:minHeight="8dp" />
 
     <!-- Note being heard; tap to make it the target -->
     <com.google.android.material.button.MaterialButton
@@ -156,7 +160,7 @@
         style="@style/Widget.Material3.Button.OutlinedButton.Icon"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
+        android:layout_marginBottom="12dp"
         android:minWidth="132dp"
         android:textColor="@color/white"
         android:textSize="20sp"
