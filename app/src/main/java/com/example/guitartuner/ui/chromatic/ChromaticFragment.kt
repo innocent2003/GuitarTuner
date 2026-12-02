@@ -6,6 +6,7 @@ import android.widget.ImageButton
 import android.widget.TextView
 import com.example.guitartuner.R
 import com.example.guitartuner.audio.TonePlayer
+import com.example.guitartuner.audio.playGuitarNote
 import com.example.guitartuner.music.Notes
 import com.example.guitartuner.ui.MicFragment
 import com.example.guitartuner.ui.widget.TunerMeterView
@@ -21,7 +22,7 @@ import kotlin.math.abs
  */
 class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
 
-    private enum class SoundType { PLUCK, SINE }
+    private enum class SoundType { SINE, GUITAR }
 
     private lateinit var meter: TunerMeterView
     private lateinit var noteText: TextView
@@ -96,13 +97,15 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
 
     private fun startTone() {
         val f = Notes.midiToFreq(targetMidi)
-        if (soundType == SoundType.SINE) tonePlayer.playSineLoop(f) else tonePlayer.playPluck(f)
         playButton.setImageResource(R.drawable.ic_stop)
         meter.setCents(null)
-        // A pluck ends by itself; restore the play icon afterwards.
-        if (soundType == SoundType.PLUCK) {
+        if (soundType == SoundType.SINE) {
+            tonePlayer.playSineLoop(f)
+        } else {
+            // A recorded note ends by itself; restore the play icon afterwards.
+            val durationMs = tonePlayer.playGuitarNote(samples, targetMidi)
             playButton.postDelayed({ if (!tonePlayer.isPlaying) playButton.setImageResource(R.drawable.ic_play) },
-                TonePlayer.DURATION_MS + 100)
+                durationMs + 100)
         }
     }
 
@@ -112,7 +115,7 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
     }
 
     private fun chooseSoundType() {
-        val items = arrayOf(getString(R.string.sound_sine), getString(R.string.sound_pluck))
+        val items = arrayOf(getString(R.string.sound_sine), getString(R.string.sound_guitar))
         MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.generated_sound)
             .setSingleChoiceItems(items, soundType.ordinal) { d, which ->
@@ -127,7 +130,7 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
     private fun updateSoundTypeLabel() {
         soundTypeText.text = getString(
             R.string.generated_sound_value,
-            getString(if (soundType == SoundType.SINE) R.string.sound_sine else R.string.sound_pluck),
+            getString(if (soundType == SoundType.SINE) R.string.sound_sine else R.string.sound_guitar),
         )
     }
 

@@ -9,9 +9,11 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.example.guitartuner.R
 import com.example.guitartuner.audio.TonePlayer
+import com.example.guitartuner.audio.playGuitarChord
 import com.example.guitartuner.music.ChordLibrary
 import com.example.guitartuner.music.ChordType
 import com.example.guitartuner.music.Notes
+import com.example.guitartuner.ui.MainActivity
 import com.example.guitartuner.ui.widget.ChordDiagramView
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
@@ -77,7 +79,7 @@ class ChordLibraryFragment : Fragment(R.layout.fragment_chord_library) {
             item.findViewById<TextView>(R.id.voicing_label).text =
                 getString(R.string.voicing_n, i + 1, voicing.frets.joinToString(" ") { if (it < 0) "x" else "$it" })
             item.setOnClickListener {
-                tonePlayer.playChord(voicing.midiNotes().map { Notes.midiToFreq(it) })
+                tonePlayer.playGuitarChord((requireActivity() as MainActivity).samples, voicing.midiNotes())
             }
             voicingList.addView(item)
         }

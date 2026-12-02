@@ -6,7 +6,9 @@ import android.view.View
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.example.guitartuner.R
+import com.example.guitartuner.audio.SampleBank
 import com.example.guitartuner.audio.TonePlayer
+import com.example.guitartuner.audio.playGuitarNote
 import com.example.guitartuner.music.Notes
 import com.example.guitartuner.music.Tuning
 import com.example.guitartuner.ui.MicFragment
@@ -106,6 +108,7 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         settings.tuningIndex = Notes.TUNINGS.indexOf(t)
         tuningName.text = t.name
         headstock.labels = t.strings.map { it.label }
+        samples.preload(SampleBank.INSTRUMENT_GUITAR, t.strings.map { it.midi })
         smoothedHz = -1.0
         showIdle()
     }
@@ -128,8 +131,8 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         selectedIndex = index
         if (autoSwitch.isChecked) autoSwitch.isChecked = false // listener keeps selectedIndex
         val string = tuning.strings[index]
-        tonePlayer.playPluck(string.frequency)
-        muteMicUntil = SystemClock.elapsedRealtime() + TonePlayer.DURATION_MS
+        val durationMs = tonePlayer.playGuitarNote(samples, string.midi)
+        muteMicUntil = SystemClock.elapsedRealtime() + durationMs
         smoothedHz = -1.0
         meter.setCents(null)
         headstock.highlightState = HeadstockView.State.SELECTED

@@ -8,10 +8,12 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.example.guitartuner.R
 import com.example.guitartuner.audio.TonePlayer
+import com.example.guitartuner.audio.playGuitarChord
 import com.example.guitartuner.music.Chord
 import com.example.guitartuner.music.ChordLibrary
 import com.example.guitartuner.music.ChordType
 import com.example.guitartuner.music.Notes
+import com.example.guitartuner.ui.MainActivity
 import com.example.guitartuner.ui.widget.ChordDiagramView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.button.MaterialButtonToggleGroup
@@ -112,7 +114,7 @@ class ChordQuizFragment : Fragment(R.layout.fragment_chord_quiz) {
 
     private fun playCurrent() {
         val voicing = current?.voicings?.first() ?: return
-        tonePlayer.playChord(voicing.midiNotes().map { Notes.midiToFreq(it) })
+        tonePlayer.playGuitarChord((requireActivity() as MainActivity).samples, voicing.midiNotes())
     }
 
     private fun updateScore() {

@@ -35,21 +35,29 @@ class TonePlayer {
     val isPlaying: Boolean
         get() = track != null && (looping || SystemClock.elapsedRealtime() < playingUntil)
 
-    fun playPluck(freq: Double) {
-        playStatic(toPcm(pluck(freq)), loop = false)
-    }
+    /** Synthesized plucked note. Returns its duration in ms. */
+    fun playPluck(freq: Double): Long = playStatic(toPcm(pluck(freq)), loop = false)
 
-    fun playChord(freqs: List<Double>) {
-        if (freqs.isEmpty()) return
+    /** Plays a recorded/decoded sample (mono, [SAMPLE_RATE]). Returns its duration in ms. */
+    fun playPcm(pcm: ShortArray): Long = playStatic(pcm, loop = false)
+
+    /** Synthesized strummed chord. Returns its duration in ms. */
+    fun playChord(freqs: List<Double>): Long = playStrum(freqs.map { pluck(it) })
+
+    /** Strums recorded samples, low string first. Returns the duration in ms. */
+    fun playChordPcm(notes: List<ShortArray>): Long =
+        playStrum(notes.map { pcm -> DoubleArray(pcm.size) { pcm[it] / 32768.0 } })
+
+    private fun playStrum(notes: List<DoubleArray>): Long {
+        if (notes.isEmpty()) return 0
         val delay = SAMPLE_RATE * STRUM_DELAY_MS / 1000
-        val total = (SAMPLE_RATE * DURATION_MS / 1000).toInt() + delay * freqs.size
+        val total = notes.withIndex().maxOf { (i, n) -> i * delay + n.size }
         val mix = DoubleArray(total)
-        freqs.forEachIndexed { i, f ->
-            val note = pluck(f)
+        notes.forEachIndexed { i, note ->
             val start = i * delay
-            for (n in note.indices) if (start + n < total) mix[start + n] += note[n]
+            for (n in note.indices) mix[start + n] += note[n]
         }
-        playStatic(toPcm(mix), loop = false)
+        return playStatic(toPcm(mix), loop = false)
     }
 
     /** Pure sine at [freq], looping seamlessly (buffer holds a whole number of cycles). */
@@ -70,8 +78,9 @@ class TonePlayer {
         track = null
     }
 
-    private fun playStatic(pcm: ShortArray, loop: Boolean) {
+    private fun playStatic(pcm: ShortArray, loop: Boolean): Long {
         stop()
+        if (pcm.isEmpty()) return 0
         val t = AudioTrack.Builder()
             .setAudioAttributes(
                 AudioAttributes.Builder()
@@ -94,7 +103,9 @@ class TonePlayer {
         t.play()
         track = t
         looping = loop
-        playingUntil = SystemClock.elapsedRealtime() + pcm.size * 1000L / SAMPLE_RATE
+        val durationMs = pcm.size * 1000L / SAMPLE_RATE
+        playingUntil = SystemClock.elapsedRealtime() + durationMs
+        return durationMs
     }
 
     /**

@@ -19,7 +19,7 @@
     <string name="generated_sound">Generated sound</string>
     <string name="generated_sound_value">Generated sound: %1$s</string>
     <string name="sound_sine">Pure tone</string>
-    <string name="sound_pluck">Plucked string</string>
+    <string name="sound_guitar">Guitar</string>
     <string name="previous_note">Previous note</string>
     <string name="next_note">Next note</string>
     <string name="play_reference">Play reference note</string>

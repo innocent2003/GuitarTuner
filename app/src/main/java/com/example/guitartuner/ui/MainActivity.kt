@@ -15,6 +15,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.example.guitartuner.R
 import com.example.guitartuner.ads.AdsManager
+import com.example.guitartuner.audio.SampleBank
 import com.example.guitartuner.data.AppSettings
 import com.example.guitartuner.ui.chromatic.ChromaticFragment
 import com.example.guitartuner.ui.settings.SettingsFragment
@@ -32,6 +33,9 @@ class MainActivity : AppCompatActivity() {
 
     lateinit var ads: AdsManager
         private set
+
+    /** Recorded instrument samples (res/raw), shared by all screens. */
+    val samples: SampleBank by lazy { SampleBank(this) }
 
     private var currentTab = R.id.nav_tuner
 

@@ -9,7 +9,8 @@ import kotlin.math.sin
 
 /**
  * Sample-accurate metronome: a background thread streams PCM in which the clicks are placed
- * at exact sample positions, so the tempo never drifts.
+ * at exact sample positions, so the tempo never drifts. Clicks longer than one beat are cut
+ * at the next beat.
  * [onBeat] is called (on the audio thread) with the beat index in the bar, 0 = accent.
  */
 class MetronomePlayer(private val onBeat: (Int) -> Unit) {
@@ -25,8 +26,15 @@ class MetronomePlayer(private val onBeat: (Int) -> Unit) {
     @Volatile private var running = false
     private var thread: Thread? = null
 
-    private val accentClick = click(1760.0)
-    private val normalClick = click(1100.0)
+    /** First beat of the bar / other beats. Synthesized until [setSounds] provides samples. */
+    @Volatile private var accentClick = click(1760.0)
+    @Volatile private var normalClick = click(1100.0)
+
+    /** Use recorded click sounds (mono PCM at 44.1 kHz). Nulls keep the current sound. */
+    fun setSounds(accent: ShortArray?, normal: ShortArray?) {
+        accent?.takeIf { it.isNotEmpty() }?.let { accentClick = it }
+        normal?.takeIf { it.isNotEmpty() }?.let { normalClick = it }
+    }
 
     val isRunning: Boolean get() = running
 

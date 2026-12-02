@@ -18,7 +18,7 @@
     <string name="generated_sound">Âm thanh tạo ra</string>
     <string name="generated_sound_value">Âm thanh tạo ra: %1$s</string>
     <string name="sound_sine">Âm thuần</string>
-    <string name="sound_pluck">Tiếng gảy dây</string>
+    <string name="sound_guitar">Tiếng guitar</string>
     <string name="previous_note">Nốt trước</string>
     <string name="next_note">Nốt sau</string>
     <string name="play_reference">Phát nốt mẫu</string>

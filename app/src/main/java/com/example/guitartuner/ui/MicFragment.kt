@@ -3,6 +3,7 @@ package com.example.guitartuner.ui
 import androidx.annotation.LayoutRes
 import androidx.fragment.app.Fragment
 import com.example.guitartuner.audio.AudioPitchRecorder
+import com.example.guitartuner.audio.SampleBank
 import com.example.guitartuner.data.AppSettings
 
 /**
@@ -17,6 +18,7 @@ abstract class MicFragment(@LayoutRes layout: Int) : Fragment(layout) {
 
     protected val mainActivity: MainActivity get() = requireActivity() as MainActivity
     protected val settings: AppSettings get() = mainActivity.settings
+    protected val samples: SampleBank get() = mainActivity.samples
 
     /** Called on the UI thread for every analyzed frame: pitch in Hz, or -1 for none. */
     protected abstract fun onPitch(hz: Float)

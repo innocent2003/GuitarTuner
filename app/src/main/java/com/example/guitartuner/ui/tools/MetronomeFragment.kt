@@ -53,6 +53,10 @@ class MetronomeFragment : Fragment(R.layout.fragment_metronome) {
 
         setBpm(settings.metronomeBpm)
         setBeats(settings.metronomeBeats)
+
+        // Recorded clicks from res/raw (decoded in the background; synthesized until ready).
+        val samples = (requireActivity() as MainActivity).samples
+        samples.preloadMetronome { player.setSounds(samples.metronomeAccent(), samples.metronomeBeat()) }
     }
 
     override fun onPause() {
