@@ -8,11 +8,12 @@ import android.widget.ImageButton
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.example.guitartuner.R
+import com.example.guitartuner.audio.ClickSounds
 import com.example.guitartuner.audio.MetronomePlayer
 import com.example.guitartuner.ui.MainActivity
 import com.example.guitartuner.ui.widget.BeatBoxesView
 import com.example.guitartuner.ui.widget.TempoDialView
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.example.guitartuner.ui.widget.showOptionSheet
 
 /**
  * Metronome: beat boxes (tap to set accent / normal / silent per beat; a normal last beat
@@ -27,6 +28,8 @@ class MetronomeFragment : Fragment(R.layout.fragment_metronome) {
     private lateinit var muteButton: ImageButton
     private lateinit var signatureText: TextView
     private lateinit var soundText: TextView
+    private lateinit var minusButton: View
+    private lateinit var plusButton: View
 
     private val main get() = requireActivity() as MainActivity
     private val settings get() = main.settings
@@ -46,8 +49,10 @@ class MetronomeFragment : Fragment(R.layout.fragment_metronome) {
         dial.minValue = MIN_BPM
         dial.maxValue = MAX_BPM
         dial.onValueChange = { setBpm(it) }
-        repeatOnHold(view.findViewById(R.id.minus_button)) { setBpm(player.bpm - 1) }
-        repeatOnHold(view.findViewById(R.id.plus_button)) { setBpm(player.bpm + 1) }
+        minusButton = view.findViewById(R.id.minus_button)
+        plusButton = view.findViewById(R.id.plus_button)
+        repeatOnHold(minusButton) { setBpm(player.bpm - 1) }
+        repeatOnHold(plusButton) { setBpm(player.bpm + 1) }
         startButton.setOnClickListener { if (running) stop() else start() }
         muteButton.setOnClickListener { setMuted(!player.muted) }
         view.findViewById<View>(R.id.signature_card).setOnClickListener { chooseSignature() }
@@ -73,6 +78,7 @@ class MetronomeFragment : Fragment(R.layout.fragment_metronome) {
 
     private fun start() {
         running = true
+        boxes.running = true
         player.start()
         startButton.setImageResource(R.drawable.ic_stop)
     }
@@ -83,6 +89,7 @@ class MetronomeFragment : Fragment(R.layout.fragment_metronome) {
         if (!::startButton.isInitialized) return
         startButton.setImageResource(R.drawable.ic_play)
         boxes.current = -1
+        boxes.running = false
     }
 
     private fun setBpm(value: Int) {
@@ -90,6 +97,11 @@ class MetronomeFragment : Fragment(R.layout.fragment_metronome) {
         player.bpm = bpm
         settings.metronomeBpm = bpm
         dial.value = bpm
+        // Greyed out at the ends of the range.
+        for ((button, enabled) in listOf(minusButton to (bpm > MIN_BPM), plusButton to (bpm < MAX_BPM))) {
+            button.isEnabled = enabled
+            button.alpha = if (enabled) 1f else 0.35f
+        }
     }
 
     private fun setLevels(levels: IntArray) {
@@ -104,20 +116,16 @@ class MetronomeFragment : Fragment(R.layout.fragment_metronome) {
     }
 
     private fun chooseSignature() {
-        val labels = SIGNATURES.map { "${it.first}/${it.second}" }.toTypedArray()
+        val labels = SIGNATURES.map { "${it.first}/${it.second}" }
         val current = SIGNATURES.indexOf(boxes.levels.size to settings.metronomeNoteValue)
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.time_signature)
-            .setSingleChoiceItems(labels, current) { d, which ->
-                val (beats, note) = SIGNATURES[which]
-                settings.metronomeNoteValue = note
-                // Keep the accents already set; new beats are normal, the first is accented.
-                val old = boxes.levels
-                setLevels(IntArray(beats) { i -> old.getOrElse(i) { if (i == 0) 2 else 1 } })
-                showSignature()
-                d.dismiss()
-            }
-            .show()
+        showOptionSheet(requireContext(), labels, current) { which ->
+            val (beats, note) = SIGNATURES[which]
+            settings.metronomeNoteValue = note
+            // Keep the accents already set; new beats are normal, the first is accented.
+            val old = boxes.levels
+            setLevels(IntArray(beats) { i -> old.getOrElse(i) { if (i == 0) 2 else 1 } })
+            showSignature()
+        }
     }
 
     private fun setMuted(muted: Boolean) {
@@ -128,39 +136,26 @@ class MetronomeFragment : Fragment(R.layout.fragment_metronome) {
     }
 
     private fun chooseSound() {
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.metronome_sound)
-            .setSingleChoiceItems(SOUNDS, settings.metronomeSound) { d, which ->
-                setSound(which)
-                d.dismiss()
-            }
-            .show()
+        showOptionSheet(requireContext(), ClickSounds.NAMES, settings.metronomeSound) { setSound(it) }
     }
 
     private fun setSound(index: Int) {
-        val i = index.coerceIn(SOUNDS.indices)
+        val i = index.coerceIn(ClickSounds.NAMES.indices)
         settings.metronomeSound = i
-        soundText.text = SOUNDS[i]
-        when (i) {
-            0 -> { // Classic: recorded clicks from res/raw, decoded in the background.
-                val samples = main.samples
-                samples.preloadMetronome {
-                    if (settings.metronomeSound == 0) {
-                        player.setSounds(samples.metronomeAccent(), samples.metronomeBeat(), endBeep())
-                    }
+        soundText.text = ClickSounds.NAMES[i]
+        // The last normal beat of every bar is a beep (end of bar).
+        if (i == 0) { // Classic: recorded clicks from res/raw, decoded in the background.
+            val samples = main.samples
+            samples.preloadMetronome {
+                if (settings.metronomeSound == 0) {
+                    player.setSounds(samples.metronomeAccent(), samples.metronomeBeat(), ClickSounds.endBeep())
                 }
             }
-            // Accent, normal and end-of-bar sounds (the last normal beat of the bar is a beep).
-            1 -> player.setSounds(player.click(1760.0), player.click(1100.0), endBeep()) // Click
-            2 -> player.setSounds(player.click(900.0, 45, 110.0), player.click(620.0, 45, 110.0), endBeep()) // Wood
-            else -> player.setSounds( // Beep
-                player.click(1320.0, 90, 35.0), player.click(880.0, 90, 35.0), player.click(587.0, 120, 30.0),
-            )
+        } else {
+            val (accent, normal) = ClickSounds.kit(i)
+            player.setSounds(accent, normal, ClickSounds.endBeep())
         }
     }
-
-    /** End-of-bar sound: a short beep (as in the Beep sound set). */
-    private fun endBeep(): ShortArray = player.click(880.0, 120, 30.0)
 
     /** Tap tempo: average of the last few intervals. */
     private fun onTap() {
@@ -179,6 +174,8 @@ class MetronomeFragment : Fragment(R.layout.fragment_metronome) {
         var held = 0
         val repeater = object : Runnable {
             override fun run() {
+                // Disabled at the end of the range: a disabled view gets no ACTION_UP, so stop here.
+                if (!button.isEnabled) return
                 step()
                 held++
                 button.postDelayed(this, if (held > 8) 40L else 120L)
@@ -206,9 +203,8 @@ class MetronomeFragment : Fragment(R.layout.fragment_metronome) {
         private const val MIN_BPM = 20
         private const val MAX_BPM = 300
         private val SIGNATURES = listOf(
-            1 to 4, 2 to 4, 3 to 4, 4 to 4, 5 to 4, 6 to 4, 7 to 4, 8 to 4, 9 to 4,
-            3 to 8, 5 to 8, 6 to 8, 7 to 8, 9 to 8, 12 to 8,
+            2 to 4, 3 to 4, 4 to 4, 5 to 4, 7 to 4,
+            5 to 8, 6 to 8, 7 to 8, 9 to 8, 12 to 8,
         )
-        private val SOUNDS = arrayOf("Classic", "Click", "Wood", "Beep")
     }
 }

@@ -38,11 +38,6 @@ class TempoDialView @JvmOverloads constructor(
     /** Called with the new value while the user drags. */
     var onValueChange: ((Int) -> Unit)? = null
 
-    private val track = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeCap = Paint.Cap.ROUND
-        color = Color.parseColor("#2A2C31")
-    }
     private val progress = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
@@ -52,7 +47,7 @@ class TempoDialView @JvmOverloads constructor(
     private val knobShadow = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#66000000") }
     private val ticks = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        color = Color.parseColor("#55FFFFFF")
+        color = Color.parseColor("#3DFFFFFF")
     }
     private val number = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.WHITE
@@ -82,23 +77,22 @@ class TempoDialView @JvmOverloads constructor(
         cy = height / 2f
         radius = width / 2f - stroke
         oval.set(cx - radius, cy - radius, cx + radius, cy + radius)
-        track.strokeWidth = stroke
         progress.strokeWidth = stroke
-        canvas.drawArc(oval, START, SWEEP, false, track)
-        val angle = angleFor(value)
-        canvas.drawArc(oval, START, angle - START, false, progress)
-
-        // Grip lines past the knob, towards the end of the arc.
-        ticks.strokeWidth = 1.5f * density
-        val r1 = radius - stroke * 0.45f
-        val r2 = radius + stroke * 0.45f
-        for (i in 1..5) {
-            val a = Math.toRadians((angle + 4f + i * 3f).coerceAtMost(START + SWEEP).toDouble())
+        // Track: fine radial ticks all along the arc; the filled part is drawn over them.
+        ticks.strokeWidth = 1.2f * density
+        val r1 = radius - stroke * 0.4f
+        val r2 = radius + stroke * 0.4f
+        var deg = START
+        while (deg <= START + SWEEP + 0.01f) {
+            val a = Math.toRadians(deg.toDouble())
             canvas.drawLine(
                 cx + r1 * cos(a).toFloat(), cy + r1 * sin(a).toFloat(),
                 cx + r2 * cos(a).toFloat(), cy + r2 * sin(a).toFloat(), ticks,
             )
+            deg += 3f
         }
+        val angle = angleFor(value)
+        if (value > minValue) canvas.drawArc(oval, START, angle - START, false, progress)
 
         val a = Math.toRadians(angle.toDouble())
         val kx = cx + radius * cos(a).toFloat()

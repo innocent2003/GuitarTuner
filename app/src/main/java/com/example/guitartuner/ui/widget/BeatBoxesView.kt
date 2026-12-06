@@ -12,7 +12,8 @@ import kotlin.math.min
 
 /**
  * One box per beat of the bar. The white fill shows the beat's level: full = accent,
- * half = normal, empty = muted. Tapping a box cycles its level; the playing beat lights up.
+ * half = normal, empty = muted. Tapping a box cycles its level. While running, the boxes
+ * are dimmed and the playing beat lights up.
  */
 class BeatBoxesView @JvmOverloads constructor(
     context: Context,
@@ -38,28 +39,40 @@ class BeatBoxesView @JvmOverloads constructor(
     }
     private val empty = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#26282D") }
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val divider = Paint(Paint.ANTI_ALIAS_FLAG).apply { strokeWidth = 1.5f * resources.displayMetrics.density }
     private val clip = RectF()
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         setMeasuredDimension(MeasureSpec.getSize(widthMeasureSpec), (60 * density).toInt())
     }
 
+    /** While the metronome runs the boxes are dimmed and the current beat is highlighted. */
+    var running = false
+        set(v) { if (field != v) { field = v; invalidate() } }
+
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         val n = levels.size
         if (n == 0) return
-        val gap = 8 * density
+        val gap = 10 * density
         val boxW = min((width - gap * (n - 1)) / n, 44 * density)
         val total = boxW * n + gap * (n - 1)
         val left0 = (width - total) / 2f
-        val corner = 5 * density
+        val corner = 7 * density
         outline.strokeWidth = 1.5f * density
         boxes.clear()
         for (i in 0 until n) {
             val r = RectF(left0 + i * (boxW + gap), 0f, left0 + i * (boxW + gap) + boxW, height.toFloat())
             r.inset(outline.strokeWidth, outline.strokeWidth)
             boxes += r
-            val lit = i == current
+            val lit = running && i == current
+            val dim = running && !lit
+            val fillColor = when {
+                lit -> TEAL
+                dim -> Color.parseColor("#8E8E93")
+                else -> Color.WHITE
+            }
+            empty.color = if (dim) Color.parseColor("#1A1B1E") else Color.parseColor("#2A2B2F")
             canvas.drawRoundRect(r, corner, corner, empty)
             val fraction = when (levels[i]) {
                 ACCENT -> 1f
@@ -67,18 +80,24 @@ class BeatBoxesView @JvmOverloads constructor(
                 else -> 0f
             }
             if (fraction > 0f) {
-                fill.color = if (lit) Color.parseColor("#2DE1C2") else Color.WHITE
+                fill.color = fillColor
                 clip.set(r.left, r.bottom - r.height() * fraction, r.right, r.bottom)
                 canvas.save()
                 canvas.clipRect(clip)
                 canvas.drawRoundRect(r, corner, corner, fill)
                 canvas.restore()
             }
-            outline.color = if (lit) Color.parseColor("#2DE1C2") else Color.WHITE
-            canvas.drawRoundRect(r, corner, corner, outline)
-            if (fraction in 0.01f..0.99f) {
-                canvas.drawLine(r.left, r.bottom - r.height() * fraction, r.right, r.bottom - r.height() * fraction, outline)
+            // Accent boxes keep a thin line at the middle, like the normal level boundary.
+            if (levels[i] == ACCENT) {
+                divider.color = if (lit) Color.parseColor("#0E5F52") else Color.parseColor("#5A5B60")
+                canvas.drawLine(r.left, r.centerY(), r.right, r.centerY(), divider)
             }
+            outline.color = when {
+                lit -> TEAL
+                dim -> Color.parseColor("#6E6F75")
+                else -> Color.WHITE
+            }
+            canvas.drawRoundRect(r, corner, corner, outline)
         }
     }
 
@@ -108,5 +127,6 @@ class BeatBoxesView @JvmOverloads constructor(
         const val MUTE = 0
         const val NORMAL = 1
         const val ACCENT = 2
+        private val TEAL = Color.parseColor("#1DE9C8")
     }
 }
