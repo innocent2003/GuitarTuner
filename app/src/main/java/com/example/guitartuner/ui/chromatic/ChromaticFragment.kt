@@ -9,6 +9,8 @@ import com.example.guitartuner.audio.TonePlayer
 import com.example.guitartuner.audio.playGuitarNote
 import com.example.guitartuner.music.Notes
 import com.example.guitartuner.ui.MicFragment
+import com.example.guitartuner.ui.settings.formatHz
+import com.example.guitartuner.ui.settings.showCalibrationDialog
 import com.example.guitartuner.ui.widget.TunerMeterView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -16,9 +18,9 @@ import java.util.Locale
 import kotlin.math.abs
 
 /**
- * Chromatic tuner: pick any target note (C0..B8) with the arrows, the meter shows how far the
- * played pitch is from it. The play button sounds the target note; the bottom pill jumps the
- * target to the note currently being heard.
+ * Chromatic tuner: the big note follows whatever is being played (nearest note, C0..B8) and the
+ * meter shows how far the pitch is from it. The arrows pick a note for the play button; the
+ * bottom pill shows and changes the A4 calibration.
  */
 class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
 
@@ -30,13 +32,12 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
     private lateinit var prevNote: TextView
     private lateinit var nextNote: TextView
     private lateinit var playButton: ImageButton
-    private lateinit var detectedPill: MaterialButton
+    private lateinit var calibrationPill: MaterialButton
     private lateinit var soundTypeText: TextView
 
     private val tonePlayer = TonePlayer()
     private var soundType = SoundType.SINE
     private var targetMidi = 69 // A4
-    private var detectedMidi = -1
     private var smoothedHz = -1.0
     private var silentFrames = 0
 
@@ -47,7 +48,7 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
         prevNote = view.findViewById(R.id.prev_note)
         nextNote = view.findViewById(R.id.next_note)
         playButton = view.findViewById(R.id.play_button)
-        detectedPill = view.findViewById(R.id.detected_pill)
+        calibrationPill = view.findViewById(R.id.calibration_pill)
         soundTypeText = view.findViewById(R.id.sound_type_text)
 
         targetMidi = savedInstanceState?.getInt(KEY_TARGET, 69) ?: 69
@@ -59,12 +60,23 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
         prevNote.setOnClickListener { setTarget(targetMidi - 1) }
         nextNote.setOnClickListener { setTarget(targetMidi + 1) }
         playButton.setOnClickListener { togglePlay() }
-        detectedPill.setOnClickListener { if (detectedMidi >= 0) setTarget(detectedMidi) }
+        calibrationPill.setOnClickListener {
+            showCalibrationDialog(settings) {
+                updateCalibrationLabel()
+                setTarget(targetMidi) // frequencies follow the new A4
+            }
+        }
         view.findViewById<View>(R.id.sound_card).setOnClickListener { chooseSoundType() }
 
         updateSoundTypeLabel()
         setTarget(targetMidi)
-        showDetected(-1)
+        updateCalibrationLabel()
+    }
+
+    /** "A4" at standard pitch, otherwise e.g. "A4 = 442 Hz". */
+    private fun updateCalibrationLabel() {
+        val a4 = settings.a4
+        calibrationPill.text = if (a4 == 440f) "A4" else getString(R.string.a4_value, formatHz(a4))
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -78,7 +90,7 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
     }
 
     override fun onMicDenied() {
-        detectedPill.text = getString(R.string.mic_permission_denied)
+        calibrationPill.text = getString(R.string.mic_permission_denied)
     }
 
     private fun setTarget(midi: Int) {
@@ -140,8 +152,7 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
         if (hz < 25f || hz > 4500f) {
             if (++silentFrames == 8) {
                 smoothedHz = -1.0
-                meter.setCents(null)
-                showDetected(-1)
+                meter.setCents(null) // keep the last note shown
             }
             return
         }
@@ -151,15 +162,11 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
         } else {
             smoothedHz * 0.7 + hz * 0.3
         }
+        // Follow the played note, as a chromatic tuner does.
+        val heard = Notes.nearestMidi(smoothedHz).coerceIn(MIN_MIDI, MAX_MIDI)
+        if (heard != targetMidi) setTarget(heard)
         val cents = Notes.cents(smoothedHz, Notes.midiToFreq(targetMidi)).toFloat()
         meter.setCents(cents)
-        showDetected(Notes.nearestMidi(smoothedHz))
-    }
-
-    private fun showDetected(midi: Int) {
-        detectedMidi = midi
-        detectedPill.text = if (midi >= 0) Notes.display(midi) else "–"
-        detectedPill.isEnabled = midi >= 0
     }
 
     companion object {
