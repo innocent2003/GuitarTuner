@@ -2,6 +2,8 @@ package com.example.guitartuner.audio
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import com.example.guitartuner.music.Notes
 import java.util.concurrent.Executors
@@ -19,6 +21,7 @@ class SampleBank(context: Context) {
     private val cache = HashMap<String, ShortArray>()
     private val missing = HashSet<String>()
     private val loader = Executors.newSingleThreadExecutor()
+    private val main = Handler(Looper.getMainLooper())
 
     /** Resource name for [midi] on [instrument], e.g. (guitar, 46) -> "guitar_ah2". */
     fun resourceName(instrument: String, midi: Int): String {
@@ -43,6 +46,14 @@ class SampleBank(context: Context) {
     /** Decode these notes in the background so the first tap plays instantly. */
     fun preload(instrument: String, midis: List<Int>) {
         loader.execute { midis.forEach { note(instrument, it) } }
+    }
+
+    /** Decodes [midis] for [instrument] in the background, then runs [onReady] on the main thread. */
+    fun load(instrument: String, midis: List<Int>, onReady: () -> Unit) {
+        loader.execute {
+            midis.forEach { note(instrument, it) }
+            main.post { onReady() }
+        }
     }
 
     fun preloadMetronome(onReady: () -> Unit) {
@@ -95,8 +106,12 @@ fun TonePlayer.playGuitarNote(bank: SampleBank, midi: Int): Long =
     playInstrumentNote(bank, SampleBank.INSTRUMENT_GUITAR, midi)
 
 /** Strums [midis] with guitar recordings (synthesized if any note is missing). Returns ms. */
-fun TonePlayer.playGuitarChord(bank: SampleBank, midis: List<Int>): Long {
-    val samples = midis.map { bank.guitar(it) }
+fun TonePlayer.playGuitarChord(bank: SampleBank, midis: List<Int>): Long =
+    playInstrumentChord(bank, SampleBank.INSTRUMENT_GUITAR, midis)
+
+/** Strums [midis] (low string first) with [instrument]'s recordings, or synthesized. Returns ms. */
+fun TonePlayer.playInstrumentChord(bank: SampleBank, instrument: String, midis: List<Int>): Long {
+    val samples = midis.map { bank.note(instrument, it) }
     return if (samples.all { it != null }) {
         playChordPcm(samples.filterNotNull())
     } else {

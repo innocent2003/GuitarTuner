@@ -27,22 +27,9 @@
     <string name="tool_chord_quiz">Learn chords</string>
     <string name="tool_chord_library">Chord library</string>
     <string name="back">Back</string>
-    <string name="beats_per_bar">Beats per bar</string>
-    <string name="tap_tempo">Tap tempo</string>
     <string name="start">Start</string>
-    <string name="stop">Stop</string>
-    <string name="chord_major">major</string>
-    <string name="chord_minor">minor</string>
     <string name="voicing_n">#%1$d · %2$s</string>
-    <string name="tap_to_hear">Tap a diagram to hear the chord</string>
-    <string name="quiz_basic">Major / minor</string>
-    <string name="quiz_all">All chords</string>
-    <string name="quiz_question">Which chord is this?</string>
     <string name="listen">Listen</string>
-    <string name="next">Next chord</string>
-    <string name="quiz_correct">Correct!</string>
-    <string name="quiz_wrong">Not quite, it is %1$s</string>
-    <string name="quiz_score">Score: %1$d / %2$d</string>
     <string name="settings_header_title">Tune · Play · Practice</string>
     <string name="settings_header_subtitle">Everything you need to keep your guitar in tune.</string>
     <string name="calibration">Calibration</string>
@@ -100,4 +87,47 @@ A guitar tuner with chromatic tuner, metronome and chord tools.</string>
     <string name="decrease_bpm">Slower</string>
     <string name="increase_bpm">Faster</string>
     <string name="beat_boxes_hint">Tap a beat to change its accent</string>
+    <string name="instrument_guitar">Guitar</string>
+    <string name="instrument_ukulele">Ukulele</string>
+    <string name="play_chord">Play chord</string>
+    <string name="previous_shape">Previous shape</string>
+    <string name="next_shape">Next shape</string>
+    <string name="finger_legend">Finger colours: index, middle, ring, little</string>
+    <string name="remember_chord">Remember this chord</string>
+    <string name="tap_to_continue">Tap to continue</string>
+    <string name="get_ready">GET READY</string>
+    <string name="go">GO!</string>
+    <string name="which_chord">Which chord is this?</string>
+    <string name="score_label">SCORE</string>
+    <string name="seconds_format">%1$.1fs</string>
+    <string name="game_over">GAME OVER</string>
+    <string name="watch_ad_hint">Watch an ad for one more chance</string>
+    <string name="watch_ad">Watch ad</string>
+    <string name="end_game">End game</string>
+    <string name="ad_not_ready">No ad available right now</string>
+    <string name="paused">Paused</string>
+    <string name="resume">Resume</string>
+    <string name="quit">Quit</string>
+    <string name="your_score">Your score:</string>
+    <string name="high_score">High score!</string>
+    <string name="give_up">Quit</string>
+    <string name="replay">Replay</string>
+    <string name="next_level">Next</string>
+    <string name="keep_practicing">Keep practicing!</string>
+    <string name="well_done">Well done!</string>
+    <string name="excellent">Excellent!</string>
+    <string name="perfect">Perfect!</string>
+    <string name="test_badge">Test</string>
+    <string name="level_locked">Earn a star in the previous test to unlock</string>
+    <string name="time_up">Time\'s up!</string>
+    <string-array name="praise">
+        <item>Great!</item>
+        <item>Correct!</item>
+        <item>Nice one!</item>
+    </string-array>
+    <string-array name="wrong_messages">
+        <item>Wrong. Keep going!</item>
+        <item>Oops. Next one!</item>
+        <item>Not quite</item>
+    </string-array>
 </resources>

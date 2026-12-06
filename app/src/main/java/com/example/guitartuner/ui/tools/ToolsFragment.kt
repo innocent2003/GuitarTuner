@@ -12,7 +12,7 @@ class ToolsFragment : Fragment(R.layout.fragment_tools) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val main = requireActivity() as MainActivity
         view.findViewById<View>(R.id.card_metronome).setOnClickListener { main.openScreen(MetronomeFragment()) }
-        view.findViewById<View>(R.id.card_chord_quiz).setOnClickListener { main.openScreen(ChordQuizFragment()) }
+        view.findViewById<View>(R.id.card_chord_quiz).setOnClickListener { main.openScreen(ChordLevelsFragment()) }
         view.findViewById<View>(R.id.card_chord_library).setOnClickListener { main.openScreen(ChordLibraryFragment()) }
     }
 }

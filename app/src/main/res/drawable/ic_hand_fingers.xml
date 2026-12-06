@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Hand with coloured fingertips: index teal, middle orange, ring red, little purple. -->
+    <path android:fillColor="#00000000" android:strokeColor="#FFF2F2F4" android:strokeWidth="2.6" android:strokeLineCap="round" android:pathData="M6.6,15.2L3.6,11.6" />
+    <path android:fillColor="#FFF2F2F4" android:pathData="M6.4,11.2h12.2v6.2c0,2.9 -2.4,5.2 -5.3,5.2h-1.6c-2.9,0 -5.3,-2.3 -5.3,-5.2z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFF2F2F4" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M8.2,12.5V8.5M11.2,12.5V7M14.2,12.5V7.8M17.2,12.5V10" />
+    <path android:fillColor="#00000000" android:strokeColor="#FF1DE9C8" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M8.2,8.2V4.2" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFF5A623" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M11.2,6.8V2.4" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFF0553A" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M14.2,7.6V3.4" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFA855F7" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M17.2,9.8V6.4" />
+</vector>

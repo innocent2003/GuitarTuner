@@ -60,15 +60,20 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
             // The nav bar's background runs behind the system navigation bar.
             findViewById<View>(R.id.nav_bar).setPadding(0, 0, 0, systemBars.bottom)
+            bottomInset = systemBars.bottom
+            updateChrome()
             insets
         }
 
         for (id in NAV_ITEMS) {
             findViewById<View>(id).setOnClickListener { onNavClick(id) }
         }
+        // Sub-screens (metronome, chords…) use the whole screen: no top bar or tab bar.
+        supportFragmentManager.addOnBackStackChangedListener { updateChrome() }
         currentTab = savedInstanceState?.getInt(KEY_TAB, R.id.nav_tuner) ?: R.id.nav_tuner
         updateNavSelection()
         if (savedInstanceState == null) showTab(currentTab)
+        updateChrome()
 
         findViewById<View>(R.id.premium_button).setOnClickListener { showPremium() }
         findViewById<View>(R.id.fullscreen_button).setOnClickListener { setFullscreen(!fullscreen) }
@@ -124,6 +129,17 @@ class MainActivity : AppCompatActivity() {
         currentTab = id
         updateNavSelection()
         showTab(id)
+    }
+
+    /** Height of the system navigation bar; kept clear by the tab bar, or by padding without it. */
+    private var bottomInset = 0
+
+    private fun updateChrome() {
+        val root = supportFragmentManager.backStackEntryCount == 0
+        val visibility = if (root) View.VISIBLE else View.GONE
+        for (id in listOf(R.id.top_bar, R.id.nav_divider, R.id.nav_bar)) findViewById<View>(id).visibility = visibility
+        val main = findViewById<View>(R.id.main)
+        main.setPadding(main.paddingLeft, main.paddingTop, main.paddingRight, if (root) 0 else bottomInset)
     }
 
     private fun updateNavSelection() {

@@ -3,8 +3,10 @@
     <!--
         AdMob IDs. These are Google's official TEST IDs: they always show test ads and are safe
         to use while developing. Before publishing, replace both with the IDs from your AdMob
-        account (Apps > App settings, and Ad units > Banner).
+        account (Apps > App settings, and Ad units > Banner / Rewarded).
     -->
     <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
     <string name="admob_banner_id" translatable="false">ca-app-pub-3940256099942544/9214589741</string>
+    <!-- Rewarded ad ("watch an ad for one more chance" in Learn chords). Test ID. -->
+    <string name="admob_rewarded_id" translatable="false">ca-app-pub-3940256099942544/5224354917</string>
 </resources>

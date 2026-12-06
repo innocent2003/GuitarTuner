@@ -8,8 +8,9 @@
     android:orientation="vertical"
     tools:context=".ui.MainActivity">
 
-    <!-- Top bar: title, premium, full screen -->
+    <!-- Top bar: title, premium, full screen (hidden on sub-screens) -->
     <LinearLayout
+        android:id="@+id/top_bar"
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:gravity="center_vertical"
@@ -64,11 +65,12 @@
         android:visibility="gone" />
 
     <View
+        android:id="@+id/nav_divider"
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:background="@color/divider" />
 
-    <!-- Bottom navigation -->
+    <!-- Bottom navigation (hidden on sub-screens) -->
     <LinearLayout
         android:id="@+id/nav_bar"
         android:layout_width="match_parent"

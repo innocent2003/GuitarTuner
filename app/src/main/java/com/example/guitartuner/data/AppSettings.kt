@@ -60,6 +60,16 @@ class AppSettings(context: Context) {
         get() = prefs.getBoolean(KEY_MUTED, false)
         set(value) = prefs.edit { putBoolean(KEY_MUTED, value) }
 
+    /** Instrument shown in the chord library ("GUITAR" / "UKULELE"). */
+    var chordInstrument: String
+        get() = prefs.getString(KEY_CHORD_INSTRUMENT, null) ?: "GUITAR"
+        set(value) = prefs.edit { putString(KEY_CHORD_INSTRUMENT, value) }
+
+    /** Best "Learn chords" score of the level with this id (0 = never played). */
+    fun bestScore(levelId: String): Int = prefs.getInt("chord_best_$levelId", 0)
+
+    fun setBestScore(levelId: String, score: Int) = prefs.edit { putInt("chord_best_$levelId", score) }
+
     /** Apply stored values to global state (call once at startup). */
     fun apply() {
         Notes.a4 = a4.toDouble()
@@ -76,6 +86,7 @@ class AppSettings(context: Context) {
         private const val KEY_NOTE_VALUE = "metronome_note_value"
         private const val KEY_SOUND = "metronome_sound"
         private const val KEY_MUTED = "metronome_muted"
+        private const val KEY_CHORD_INSTRUMENT = "chord_instrument"
 
         val A4_RANGE = 430f..450f
         val TOLERANCES = listOf(2, 3, 5, 10)
