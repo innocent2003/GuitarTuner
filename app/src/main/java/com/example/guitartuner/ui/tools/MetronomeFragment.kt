@@ -144,10 +144,10 @@ class MetronomeFragment : Fragment(R.layout.fragment_metronome) {
         settings.metronomeSound = i
         soundText.text = ClickSounds.NAMES[i]
         // The last normal beat of every bar is a beep (end of bar).
-        if (i == 0) { // Classic: recorded clicks from res/raw, decoded in the background.
+        if (i == ClickSounds.RECORDED) { // Stick: recorded clicks from res/raw, decoded in the background.
             val samples = main.samples
             samples.preloadMetronome {
-                if (settings.metronomeSound == 0) {
+                if (settings.metronomeSound == ClickSounds.RECORDED) {
                     player.setSounds(samples.metronomeAccent(), samples.metronomeBeat(), ClickSounds.endBeep())
                 }
             }
