@@ -2,61 +2,67 @@ package com.example.guitartuner.ui.tools
 
 import android.os.Bundle
 import android.os.SystemClock
+import android.view.MotionEvent
 import android.view.View
-import android.widget.LinearLayout
+import android.widget.ImageButton
 import android.widget.TextView
-import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.example.guitartuner.R
 import com.example.guitartuner.audio.MetronomePlayer
 import com.example.guitartuner.ui.MainActivity
-import com.google.android.material.button.MaterialButton
-import com.google.android.material.button.MaterialButtonToggleGroup
-import com.google.android.material.slider.Slider
+import com.example.guitartuner.ui.widget.BeatBoxesView
+import com.example.guitartuner.ui.widget.TempoDialView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
-/** Metronome: BPM (slider, ±, tap tempo), beats per bar, visual beat indicator. */
+/**
+ * Metronome: beat boxes (tap to set accent / normal / silent per beat), tempo dial with
+ * previous / next, play, time signature, mute, click sound and a large tap-tempo area.
+ */
 class MetronomeFragment : Fragment(R.layout.fragment_metronome) {
 
-    private lateinit var bpmText: TextView
-    private lateinit var tempoName: TextView
-    private lateinit var slider: Slider
-    private lateinit var startButton: MaterialButton
-    private lateinit var beatRow: LinearLayout
+    private lateinit var dial: TempoDialView
+    private lateinit var boxes: BeatBoxesView
+    private lateinit var startButton: ImageButton
+    private lateinit var muteButton: ImageButton
+    private lateinit var signatureText: TextView
+    private lateinit var soundText: TextView
 
-    private val settings get() = (requireActivity() as MainActivity).settings
-    private val player = MetronomePlayer { beat -> view?.post { showBeat(beat) } }
+    private val main get() = requireActivity() as MainActivity
+    private val settings get() = main.settings
+    private var running = false
+    private val player = MetronomePlayer { beat -> view?.post { if (running) boxes.current = beat } }
     private val taps = ArrayDeque<Long>()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         setupSubHeader(view, R.string.tool_metronome)
-        bpmText = view.findViewById(R.id.bpm_text)
-        tempoName = view.findViewById(R.id.tempo_name)
-        slider = view.findViewById(R.id.bpm_slider)
+        dial = view.findViewById(R.id.tempo_dial)
+        boxes = view.findViewById(R.id.beat_boxes)
         startButton = view.findViewById(R.id.start_button)
-        beatRow = view.findViewById(R.id.beat_row)
+        muteButton = view.findViewById(R.id.mute_button)
+        signatureText = view.findViewById(R.id.signature_text)
+        soundText = view.findViewById(R.id.sound_text)
 
-        slider.valueFrom = MIN_BPM.toFloat()
-        slider.valueTo = MAX_BPM.toFloat()
-        slider.stepSize = 1f
-        slider.addOnChangeListener { _, value, fromUser -> if (fromUser) setBpm(value.toInt()) }
-        view.findViewById<View>(R.id.minus_button).setOnClickListener { setBpm(player.bpm - 1) }
-        view.findViewById<View>(R.id.plus_button).setOnClickListener { setBpm(player.bpm + 1) }
-        view.findViewById<View>(R.id.tap_button).setOnClickListener { onTap() }
-        startButton.setOnClickListener { if (player.isRunning) stop() else start() }
+        dial.minValue = MIN_BPM
+        dial.maxValue = MAX_BPM
+        dial.onValueChange = { setBpm(it) }
+        repeatOnHold(view.findViewById(R.id.minus_button)) { setBpm(player.bpm - 1) }
+        repeatOnHold(view.findViewById(R.id.plus_button)) { setBpm(player.bpm + 1) }
+        startButton.setOnClickListener { if (running) stop() else start() }
+        muteButton.setOnClickListener { setMuted(!player.muted) }
+        view.findViewById<View>(R.id.signature_card).setOnClickListener { chooseSignature() }
+        view.findViewById<View>(R.id.sound_card).setOnClickListener { chooseSound() }
+        view.findViewById<View>(R.id.tap_area).setOnClickListener { onTap() }
 
-        val beatsGroup = view.findViewById<MaterialButtonToggleGroup>(R.id.beats_group)
-        val beatButtons = mapOf(2 to R.id.beats_2, 3 to R.id.beats_3, 4 to R.id.beats_4, 6 to R.id.beats_6)
-        beatsGroup.check(beatButtons[settings.metronomeBeats] ?: R.id.beats_4)
-        beatsGroup.addOnButtonCheckedListener { _, id, checked ->
-            if (checked) setBeats(beatButtons.entries.first { it.value == id }.key)
+        boxes.onLevelsChange = { levels ->
+            player.levels = levels
+            settings.metronomeLevels = levels
         }
 
         setBpm(settings.metronomeBpm)
-        setBeats(settings.metronomeBeats)
-
-        // Recorded clicks from res/raw (decoded in the background; synthesized until ready).
-        val samples = (requireActivity() as MainActivity).samples
-        samples.preloadMetronome { player.setSounds(samples.metronomeAccent(), samples.metronomeBeat()) }
+        setLevels(settings.metronomeLevels)
+        showSignature()
+        setMuted(settings.metronomeMuted)
+        setSound(settings.metronomeSound)
     }
 
     override fun onPause() {
@@ -65,55 +71,85 @@ class MetronomeFragment : Fragment(R.layout.fragment_metronome) {
     }
 
     private fun start() {
+        running = true
         player.start()
-        startButton.setText(R.string.stop)
-        startButton.setIconResource(R.drawable.ic_stop)
+        startButton.setImageResource(R.drawable.ic_stop)
     }
 
     private fun stop() {
+        running = false
         player.stop()
         if (!::startButton.isInitialized) return
-        startButton.setText(R.string.start)
-        startButton.setIconResource(R.drawable.ic_play)
-        showBeat(-1)
+        startButton.setImageResource(R.drawable.ic_play)
+        boxes.current = -1
     }
 
     private fun setBpm(value: Int) {
         val bpm = value.coerceIn(MIN_BPM, MAX_BPM)
         player.bpm = bpm
         settings.metronomeBpm = bpm
-        bpmText.text = bpm.toString()
-        slider.value = bpm.toFloat()
-        tempoName.text = tempoName(bpm)
+        dial.value = bpm
     }
 
-    private fun setBeats(beats: Int) {
-        player.beatsPerBar = beats
-        settings.metronomeBeats = beats
-        beatRow.removeAllViews()
-        val size = resources.getDimensionPixelSize(R.dimen.beat_dot)
-        repeat(beats) {
-            beatRow.addView(View(requireContext()).apply {
-                layoutParams = LinearLayout.LayoutParams(size, size).apply {
-                    marginStart = size / 3
-                    marginEnd = size / 3
-                }
-                setBackgroundResource(R.drawable.bg_beat_dot)
-            })
-        }
-        showBeat(-1)
+    private fun setLevels(levels: IntArray) {
+        player.levels = levels
+        boxes.levels = levels
+        settings.metronomeLevels = levels
+        settings.metronomeBeats = levels.size
     }
 
-    private fun showBeat(beat: Int) {
-        if (!isAdded) return
-        for (i in 0 until beatRow.childCount) {
-            val dot = beatRow.getChildAt(i)
-            val color = when {
-                i != beat -> R.color.beat_idle
-                i == 0 -> R.color.accent
-                else -> R.color.white
+    private fun showSignature() {
+        signatureText.text = "${boxes.levels.size}/${settings.metronomeNoteValue}"
+    }
+
+    private fun chooseSignature() {
+        val labels = SIGNATURES.map { "${it.first}/${it.second}" }.toTypedArray()
+        val current = SIGNATURES.indexOf(boxes.levels.size to settings.metronomeNoteValue)
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.time_signature)
+            .setSingleChoiceItems(labels, current) { d, which ->
+                val (beats, note) = SIGNATURES[which]
+                settings.metronomeNoteValue = note
+                // Keep the accents already set; new beats are normal, the first is accented.
+                val old = boxes.levels
+                setLevels(IntArray(beats) { i -> old.getOrElse(i) { if (i == 0) 2 else 1 } })
+                showSignature()
+                d.dismiss()
             }
-            dot.background.mutate().setTint(ContextCompat.getColor(requireContext(), color))
+            .show()
+    }
+
+    private fun setMuted(muted: Boolean) {
+        player.muted = muted
+        settings.metronomeMuted = muted
+        muteButton.setImageResource(if (muted) R.drawable.ic_volume_off else R.drawable.ic_volume)
+        muteButton.alpha = if (muted) 0.6f else 1f
+    }
+
+    private fun chooseSound() {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.metronome_sound)
+            .setSingleChoiceItems(SOUNDS, settings.metronomeSound) { d, which ->
+                setSound(which)
+                d.dismiss()
+            }
+            .show()
+    }
+
+    private fun setSound(index: Int) {
+        val i = index.coerceIn(SOUNDS.indices)
+        settings.metronomeSound = i
+        soundText.text = SOUNDS[i]
+        when (i) {
+            0 -> { // Classic: recorded clicks from res/raw, decoded in the background.
+                val samples = main.samples
+                samples.preloadMetronome {
+                    if (settings.metronomeSound == 0) player.setSounds(samples.metronomeAccent(), samples.metronomeBeat())
+                }
+            }
+            1 -> player.setSounds(player.click(1760.0), player.click(1100.0)) // Click
+            2 -> player.setSounds(player.click(900.0, 45, 110.0), player.click(620.0, 45, 110.0)) // Wood
+            else -> player.setSounds(player.click(1320.0, 90, 35.0), player.click(880.0, 90, 35.0)) // Beep
         }
     }
 
@@ -122,25 +158,48 @@ class MetronomeFragment : Fragment(R.layout.fragment_metronome) {
         val now = SystemClock.elapsedRealtime()
         if (taps.isNotEmpty() && now - taps.last() > 2000) taps.clear()
         taps.addLast(now)
-        while (taps.size > 5) taps.removeFirst()
+        while (taps.size > 6) taps.removeFirst()
         if (taps.size >= 2) {
             val avg = (taps.last() - taps.first()).toDouble() / (taps.size - 1)
             setBpm((60000 / avg).toInt())
         }
     }
 
-    private fun tempoName(bpm: Int): String = when {
-        bpm < 60 -> "Largo"
-        bpm < 76 -> "Adagio"
-        bpm < 108 -> "Andante"
-        bpm < 120 -> "Moderato"
-        bpm < 168 -> "Allegro"
-        bpm < 200 -> "Presto"
-        else -> "Prestissimo"
+    /** Click = one step; hold = keep stepping, faster after a moment. */
+    private fun repeatOnHold(button: View, step: () -> Unit) {
+        var held = 0
+        val repeater = object : Runnable {
+            override fun run() {
+                step()
+                held++
+                button.postDelayed(this, if (held > 8) 40L else 120L)
+            }
+        }
+        button.setOnTouchListener { v, e ->
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    v.isPressed = true
+                    held = 0
+                    step()
+                    v.postDelayed(repeater, 400)
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    v.isPressed = false
+                    v.removeCallbacks(repeater)
+                    if (e.actionMasked == MotionEvent.ACTION_UP) v.performClick()
+                }
+            }
+            true
+        }
     }
 
     companion object {
-        private const val MIN_BPM = 30
-        private const val MAX_BPM = 250
+        private const val MIN_BPM = 20
+        private const val MAX_BPM = 300
+        private val SIGNATURES = listOf(
+            1 to 4, 2 to 4, 3 to 4, 4 to 4, 5 to 4, 6 to 4, 7 to 4, 8 to 4, 9 to 4,
+            3 to 8, 5 to 8, 6 to 8, 7 to 8, 9 to 8, 12 to 8,
+        )
+        private val SOUNDS = arrayOf("Classic", "Click", "Wood", "Beep")
     }
 }

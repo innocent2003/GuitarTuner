@@ -87,4 +87,11 @@
     <string name="premium">Premium</string>
     <string name="premium_message">Premium (mở khóa mọi kiểu lên dây, không quảng cáo) sắp ra mắt.</string>
     <string name="fullscreen">Toàn màn hình</string>
+    <string name="time_signature">Chữ ký</string>
+    <string name="metronome_sound">Âm thanh</string>
+    <string name="tap_here">VỖ NHẸ</string>
+    <string name="mute">Tắt tiếng</string>
+    <string name="decrease_bpm">Chậm hơn</string>
+    <string name="increase_bpm">Nhanh hơn</string>
+    <string name="beat_boxes_hint">Chạm vào một phách để đổi trọng âm</string>
 </resources>

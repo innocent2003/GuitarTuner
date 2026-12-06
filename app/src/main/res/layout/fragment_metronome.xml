@@ -4,139 +4,188 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center_horizontal"
     android:orientation="vertical"
     tools:context=".ui.tools.MetronomeFragment">
 
     <include layout="@layout/view_sub_header" />
 
-    <LinearLayout
-        android:id="@+id/beat_row"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:gravity="center"
-        android:orientation="horizontal" />
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
 
-    <LinearLayout
-        android:layout_width="wrap_content"
+    <!-- One box per beat: full = accent, half = normal, empty = silent. Tap to change. -->
+    <com.example.guitartuner.ui.widget.BeatBoxesView
+        android:id="@+id/beat_boxes"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="20dp"
+        android:contentDescription="@string/beat_boxes_hint" />
+
+    <!-- Tempo dial with previous / next and the play button in its opening -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_weight="1.3"
+        android:minHeight="200dp">
+
+        <!-- Square dial (as large as fits); the play button sits in its bottom opening. -->
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginHorizontal="64dp">
+
+            <com.example.guitartuner.ui.widget.TempoDialView
+                android:id="@+id/tempo_dial"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <ImageButton
+                android:id="@+id/start_button"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="2dp"
+                android:background="@drawable/bg_circle_white"
+                android:contentDescription="@string/start"
+                android:padding="20dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_play"
+                app:tint="#FF0E0F12" />
+        </FrameLayout>
+
+        <ImageButton
+            android:id="@+id/minus_button"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="start|center_vertical"
+            android:layout_marginStart="16dp"
+            android:background="@drawable/bg_circle_dark"
+            android:contentDescription="@string/decrease_bpm"
+            android:src="@drawable/ic_chevron_left" />
+
+        <ImageButton
+            android:id="@+id/plus_button"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bg_circle_dark"
+            android:contentDescription="@string/increase_bpm"
+            android:src="@drawable/ic_chevron_right" />
+
+    </FrameLayout>
+
+    <!-- Time signature · mute · sound -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="16dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/minus_button"
-            style="@style/RoundIconButton"
-            android:text="−" />
-
         <LinearLayout
-            android:layout_width="160dp"
-            android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
+            android:id="@+id/signature_card"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_option_card"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
             android:orientation="vertical">
 
             <TextView
-                android:id="@+id/bpm_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/time_signature"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/signature_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/white"
-                android:textSize="64sp"
+                android:textSize="20sp"
                 android:textStyle="bold"
-                tools:text="100" />
+                tools:text="4/4" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/mute_button"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_marginHorizontal="16dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/mute"
+            android:padding="18dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_volume" />
+
+        <LinearLayout
+            android:id="@+id/sound_card"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_option_card"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="BPM"
+                android:text="@string/metronome_sound"
                 android:textColor="@color/text_secondary"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-        </LinearLayout>
+                android:textSize="14sp" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/plus_button"
-            style="@style/RoundIconButton"
-            android:text="+" />
+            <TextView
+                android:id="@+id/sound_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                tools:text="Classic" />
+        </LinearLayout>
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/tempo_name"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:textColor="@color/accent"
-        android:textSize="16sp"
-        tools:text="Andante" />
-
-    <com.google.android.material.slider.Slider
-        android:id="@+id/bpm_slider"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="24dp"
-        android:layout_marginTop="16dp"
-        android:valueFrom="30"
-        android:valueTo="250"
-        android:value="100"
-        app:labelBehavior="gone" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/beats_per_bar"
-        android:textColor="@color/text_secondary"
-        android:textSize="14sp" />
-
-    <com.google.android.material.button.MaterialButtonToggleGroup
-        android:id="@+id/beats_group"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        app:selectionRequired="true"
-        app:singleSelection="true">
-
-        <com.google.android.material.button.MaterialButton android:id="@+id/beats_2" style="@style/BeatsButton" android:text="2/4" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/beats_3" style="@style/BeatsButton" android:text="3/4" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/beats_4" style="@style/BeatsButton" android:text="4/4" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/beats_6" style="@style/BeatsButton" android:text="6/8" />
-    </com.google.android.material.button.MaterialButtonToggleGroup>
-
-    <View
+    <!-- Tap tempo -->
+    <LinearLayout
+        android:id="@+id/tap_area"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="24dp"
-        android:layout_marginBottom="24dp"
+        android:layout_margin="20dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_tap_area"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:minHeight="120dp"
         android:orientation="horizontal">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/tap_button"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_marginEnd="12dp"
-            android:layout_weight="1"
-            android:text="@string/tap_tempo"
-            android:textColor="@color/white"
-            android:textSize="16sp"
-            app:strokeColor="@color/white" />
+        <TextView
+            android:id="@+id/tap_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/tap_here"
+            android:textColor="#FF8A8F98"
+            android:textSize="24sp"
+            android:textStyle="bold" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/start_button"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_weight="1.4"
-            android:backgroundTint="@color/accent"
-            android:text="@string/start"
-            android:textColor="#FF0B0C0E"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:icon="@drawable/ic_play"
-            app:iconTint="#FF0B0C0E" />
+        <ImageView
+            android:id="@+id/tap_icon"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginStart="4dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_tap"
+            app:tint="#FF8A8F98" />
     </LinearLayout>
 </LinearLayout>

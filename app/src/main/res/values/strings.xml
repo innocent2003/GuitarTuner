@@ -93,4 +93,11 @@ A guitar tuner with chromatic tuner, metronome and chord tools.</string>
     <string name="premium">Premium</string>
     <string name="premium_message">Premium (all tunings, no ads) is coming soon.</string>
     <string name="fullscreen">Full screen</string>
+    <string name="time_signature">Time signature</string>
+    <string name="metronome_sound">Sound</string>
+    <string name="tap_here">TAP</string>
+    <string name="mute">Mute</string>
+    <string name="decrease_bpm">Slower</string>
+    <string name="increase_bpm">Faster</string>
+    <string name="beat_boxes_hint">Tap a beat to change its accent</string>
 </resources>
