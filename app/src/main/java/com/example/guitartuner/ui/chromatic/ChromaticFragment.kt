@@ -55,10 +55,10 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
         meter.detailed = true
         meter.tolerance = settings.tolerance.toFloat()
 
-        view.findViewById<View>(R.id.prev_button).setOnClickListener { setTarget(targetMidi - 1) }
-        view.findViewById<View>(R.id.next_button).setOnClickListener { setTarget(targetMidi + 1) }
-        prevNote.setOnClickListener { setTarget(targetMidi - 1) }
-        nextNote.setOnClickListener { setTarget(targetMidi + 1) }
+        view.findViewById<View>(R.id.prev_button).setOnClickListener { setTarget(wrap(targetMidi - 1)) }
+        view.findViewById<View>(R.id.next_button).setOnClickListener { setTarget(wrap(targetMidi + 1)) }
+        prevNote.setOnClickListener { setTarget(wrap(targetMidi - 1)) }
+        nextNote.setOnClickListener { setTarget(wrap(targetMidi + 1)) }
         playButton.setOnClickListener { togglePlay() }
         calibrationPill.setOnClickListener {
             showCalibrationDialog(settings) {
@@ -97,11 +97,14 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
         targetMidi = midi.coerceIn(MIN_MIDI, MAX_MIDI)
         noteText.text = Notes.display(targetMidi)
         freqText.text = String.format(Locale.getDefault(), "%.1f Hz", Notes.midiToFreq(targetMidi))
-        prevNote.text = if (targetMidi > MIN_MIDI) Notes.display(targetMidi - 1) else ""
-        nextNote.text = if (targetMidi < MAX_MIDI) Notes.display(targetMidi + 1) else ""
+        prevNote.text = Notes.display(wrap(targetMidi - 1))
+        nextNote.text = Notes.display(wrap(targetMidi + 1))
         meter.centerLabel = Notes.display(targetMidi)
         if (tonePlayer.isPlaying) startTone() // follow the new note
     }
+
+    /** The note range is a loop: after B8 comes C0, before C0 comes B8. */
+    private fun wrap(midi: Int): Int = MIN_MIDI + Math.floorMod(midi - MIN_MIDI, MAX_MIDI - MIN_MIDI + 1)
 
     private fun togglePlay() {
         if (tonePlayer.isPlaying) stopTone() else startTone()
