@@ -89,50 +89,34 @@
         android:layout_marginTop="12dp"
         android:background="@color/divider" />
 
-    <!-- Detected note + meter -->
-    <TextView
-        android:id="@+id/note_text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="12dp"
-        android:textColor="@color/white"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        tools:text="A2" />
-
+    <!-- Meter: target note above, neighbouring notes on the scale, deviation under the pointer -->
     <com.example.guitartuner.ui.widget.TunerMeterView
         android:id="@+id/meter"
         android:layout_width="match_parent"
-        android:layout_height="150dp"
-        android:layout_marginHorizontal="12dp" />
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginTop="10dp"
+        android:layout_weight="2"
+        android:minHeight="170dp" />
 
-    <TextView
-        android:id="@+id/freq_text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="6dp"
-        android:textColor="@color/text_secondary"
-        android:textSize="13sp"
-        tools:text="110.0 Hz · +0 cent" />
-
+    <!-- Only for messages (microphone denied, reference tone playing). -->
     <TextView
         android:id="@+id/status_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:layout_marginTop="4dp"
         android:textColor="@color/text_secondary"
         android:textSize="13sp"
+        android:visibility="invisible"
         tools:text="@string/play_a_string" />
 
     <!-- Headstock with string buttons -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="16dp"
-        android:layout_weight="1">
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        android:layout_weight="3">
 
         <com.example.guitartuner.ui.widget.HeadstockView
             android:id="@+id/headstock"

@@ -84,4 +84,7 @@
     <string name="free_tunings">Lên dây miễn phí</string>
     <string name="premium_tunings">Lên dây cao cấp</string>
     <string name="premium_badge">PRO</string>
+    <string name="premium">Premium</string>
+    <string name="premium_message">Premium (mở khóa mọi kiểu lên dây, không quảng cáo) sắp ra mắt.</string>
+    <string name="fullscreen">Toàn màn hình</string>
 </resources>

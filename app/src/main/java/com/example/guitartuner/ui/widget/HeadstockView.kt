@@ -146,7 +146,7 @@ class HeadstockView @JvmOverloads constructor(
         val holeR = btn * 0.17f
         val keyW = 13 * density
         val keyH = 22 * density
-        val hiColor = if (highlightState == State.IN_TUNE) Color.parseColor("#22C55E") else Color.parseColor("#2DD4BF")
+        val hiColor = if (highlightState == State.IN_TUNE) Color.parseColor("#22C55E") else Color.parseColor("#F5F6F7")
 
         val nutStep = 1.6f * bottomHalf / maxOf(n - 1, 1)
         for (slot in 0 until n) {
@@ -165,6 +165,10 @@ class HeadstockView @JvmOverloads constructor(
             canvas.drawLine(holeX, cy + holeR, nutX, bottom, line)
             line.strokeWidth = 1.8f * density
             canvas.drawCircle(holeX, cy, holeR, line)
+            if (isHi) {
+                buttonFill.color = hiColor
+                canvas.drawCircle(holeX, cy, holeR, buttonFill)
+            }
 
             // Tuner key on the side of the headstock, with a short shaft.
             val shaft = 6 * density
@@ -172,7 +176,8 @@ class HeadstockView @JvmOverloads constructor(
             val keyRect = RectF(keyX, cy - keyH / 2f, keyX + keyW, cy + keyH / 2f)
             val shaftFrom = if (left) keyRect.right else keyRect.left
             canvas.drawLine(shaftFrom, cy, edgeX, cy, outline)
-            canvas.drawRoundRect(keyRect, 4 * density, 4 * density, fill)
+            buttonFill.color = hiColor
+            canvas.drawRoundRect(keyRect, 4 * density, 4 * density, if (isHi) buttonFill else fill)
             canvas.drawRoundRect(keyRect, 4 * density, 4 * density, outline)
 
             // Note button; an L-shaped line connects it to the key.
@@ -182,8 +187,9 @@ class HeadstockView @JvmOverloads constructor(
             b.set(bx, by, bx + btn, by + btn)
             val joinX = if (left) b.left + btn * 0.25f else b.right - btn * 0.25f
             val lineY = cy + keyH * 0.25f
-            canvas.drawLine(joinX, b.bottom, joinX, lineY, outline)
-            canvas.drawLine(joinX, lineY, if (left) keyRect.left else keyRect.right, lineY, outline)
+            val connector = if (isHi) line.apply { color = hiColor; strokeWidth = 2f * density } else outline
+            canvas.drawLine(joinX, b.bottom, joinX, lineY, connector)
+            canvas.drawLine(joinX, lineY, if (left) keyRect.left else keyRect.right, lineY, connector)
 
             buttonFill.color = if (isHi) hiColor else Color.parseColor("#1E2024")
             canvas.drawRoundRect(b, corner, corner, buttonFill)

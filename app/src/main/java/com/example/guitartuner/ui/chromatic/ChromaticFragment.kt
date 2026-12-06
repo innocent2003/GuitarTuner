@@ -83,11 +83,11 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
 
     private fun setTarget(midi: Int) {
         targetMidi = midi.coerceIn(MIN_MIDI, MAX_MIDI)
-        noteText.text = Notes.label(targetMidi)
+        noteText.text = Notes.display(targetMidi)
         freqText.text = String.format(Locale.getDefault(), "%.1f Hz", Notes.midiToFreq(targetMidi))
-        prevNote.text = if (targetMidi > MIN_MIDI) Notes.label(targetMidi - 1) else ""
-        nextNote.text = if (targetMidi < MAX_MIDI) Notes.label(targetMidi + 1) else ""
-        meter.centerLabel = Notes.label(targetMidi)
+        prevNote.text = if (targetMidi > MIN_MIDI) Notes.display(targetMidi - 1) else ""
+        nextNote.text = if (targetMidi < MAX_MIDI) Notes.display(targetMidi + 1) else ""
+        meter.centerLabel = Notes.display(targetMidi)
         if (tonePlayer.isPlaying) startTone() // follow the new note
     }
 
@@ -158,7 +158,7 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
 
     private fun showDetected(midi: Int) {
         detectedMidi = midi
-        detectedPill.text = if (midi >= 0) Notes.label(midi) else "–"
+        detectedPill.text = if (midi >= 0) Notes.display(midi) else "–"
         detectedPill.isEnabled = midi >= 0
     }
 

@@ -11,6 +11,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import android.widget.ImageButton
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.example.guitartuner.R
@@ -67,8 +70,33 @@ class MainActivity : AppCompatActivity() {
         updateNavSelection()
         if (savedInstanceState == null) showTab(currentTab)
 
+        findViewById<View>(R.id.premium_button).setOnClickListener { showPremium() }
+        findViewById<View>(R.id.fullscreen_button).setOnClickListener { setFullscreen(!fullscreen) }
+        setFullscreen(savedInstanceState?.getBoolean(KEY_FULLSCREEN) ?: false)
+
         ads = AdsManager(this, findViewById(R.id.ad_container))
         ads.start()
+    }
+
+    private var fullscreen = false
+
+    /** Hides the status and navigation bars (they come back briefly with a swipe). */
+    private fun setFullscreen(on: Boolean) {
+        fullscreen = on
+        val controller = WindowInsetsControllerCompat(window, window.decorView)
+        controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        if (on) controller.hide(WindowInsetsCompat.Type.systemBars())
+        else controller.show(WindowInsetsCompat.Type.systemBars())
+        findViewById<ImageButton>(R.id.fullscreen_button)
+            .setImageResource(if (on) R.drawable.ic_fullscreen_exit else R.drawable.ic_fullscreen)
+    }
+
+    private fun showPremium() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.premium)
+            .setMessage(R.string.premium_message)
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
     }
 
     override fun onPause() {
@@ -84,6 +112,7 @@ class MainActivity : AppCompatActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putInt(KEY_TAB, currentTab)
+        outState.putBoolean(KEY_FULLSCREEN, fullscreen)
     }
 
     private fun onNavClick(id: Int) {
@@ -160,6 +189,7 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val KEY_TAB = "tab"
+        private const val KEY_FULLSCREEN = "fullscreen"
         private val NAV_ITEMS = listOf(R.id.nav_tuner, R.id.nav_chromatic, R.id.nav_tools, R.id.nav_settings)
     }
 }

@@ -90,4 +90,7 @@ A guitar tuner with chromatic tuner, metronome and chord tools.</string>
     <string name="free_tunings">Free tunings</string>
     <string name="premium_tunings">Premium tunings</string>
     <string name="premium_badge">PRO</string>
+    <string name="premium">Premium</string>
+    <string name="premium_message">Premium (all tunings, no ads) is coming soon.</string>
+    <string name="fullscreen">Full screen</string>
 </resources>

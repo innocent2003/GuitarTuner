@@ -16,8 +16,9 @@ import kotlin.math.roundToInt
  * Row of vertical bars. The center bar is "in tune"; a highlighted bar moves left (flat)
  * or right (sharp) to show the deviation, -50..+50 cents.
  *
- * Detailed mode ([detailed] = true) adds a cents scale, a note label above the center
- * and the cents value under the pointer.
+ * Detailed mode ([detailed] = true) adds a scale, a note label above the center and the cents
+ * value under the pointer. The scale shows -50..+50 cents, or the neighbouring notes when
+ * [leftLabel] / [rightLabel] are set (guitar tuner).
  */
 class TunerMeterView @JvmOverloads constructor(
     context: Context,
@@ -35,6 +36,12 @@ class TunerMeterView @JvmOverloads constructor(
 
     /** Text above the center bar in detailed mode (e.g. the target note). */
     var centerLabel: String = ""
+        set(value) { field = value; invalidate() }
+
+    /** Neighbouring notes shown on the scale instead of cents (empty = cents scale). */
+    var leftLabel: String = ""
+        set(value) { field = value; invalidate() }
+    var rightLabel: String = ""
         set(value) { field = value; invalidate() }
 
     /** Shown under the pointer when the pitch is beyond the scale (> +50 / < -50 cents). */
@@ -96,7 +103,7 @@ class TunerMeterView @JvmOverloads constructor(
     private fun colorFor(cents: Float): Int = when {
         abs(cents) <= tolerance -> Color.parseColor("#22C55E")
         abs(cents) <= 15f -> Color.parseColor("#FACC15")
-        else -> Color.parseColor("#F97316")
+        else -> Color.parseColor("#FF5A2C")
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -114,8 +121,13 @@ class TunerMeterView @JvmOverloads constructor(
             val scaleY = top - 10 * density
             canvas.drawText("···", barX(0), scaleY, labelPaint)
             canvas.drawText("···", barX(barCount - 1), scaleY, labelPaint)
-            for (c in listOf(-50, -25, 25, 50)) {
-                canvas.drawText(if (c > 0) "+$c" else "$c", xForCents(c.toFloat()), scaleY, labelPaint)
+            if (leftLabel.isNotEmpty() || rightLabel.isNotEmpty()) {
+                canvas.drawText(leftLabel, xForCents(-36f), scaleY, labelPaint)
+                canvas.drawText(rightLabel, xForCents(36f), scaleY, labelPaint)
+            } else {
+                for (c in listOf(-50, -25, 25, 50)) {
+                    canvas.drawText(if (c > 0) "+$c" else "$c", xForCents(c.toFloat()), scaleY, labelPaint)
+                }
             }
             // Note label + small down-pointing triangle above the center bar.
             canvas.drawText(centerLabel, barX(center), 22 * density, bigLabelPaint)

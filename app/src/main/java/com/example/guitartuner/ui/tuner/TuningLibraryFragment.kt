@@ -171,7 +171,7 @@ class TuningLibraryFragment : Fragment(R.layout.fragment_tuning_library) {
         val notes = row.findViewById<ChipGroup>(R.id.notes)
         for (s in t.strings) {
             val box = inflater.inflate(R.layout.item_note_box, notes, false) as TextView
-            box.text = s.label.replace("#", "♯")
+            box.text = s.display
             notes.addView(box)
         }
         row.setOnClickListener {

@@ -8,6 +8,7 @@ import kotlin.math.roundToInt
 data class GuitarString(val midi: Int) {
     val frequency: Double get() = Notes.midiToFreq(midi)
     val label: String get() = Notes.label(midi)
+    val display: String get() = Notes.display(midi)
 }
 
 /**
@@ -71,6 +72,9 @@ object Notes {
     fun octave(midi: Int): Int = Math.floorDiv(midi, 12) - 1
 
     fun label(midi: Int): String = name(midi) + octave(midi)
+
+    /** Label for display, with a real sharp sign: "C♯6". */
+    fun display(midi: Int): String = label(midi).replace('#', '♯')
 
     private val NOTE_REGEX = Regex("""^([A-Ga-g])([#♯b♭]?)(-?\d+)$""")
     private val BASE = mapOf('C' to 0, 'D' to 2, 'E' to 4, 'F' to 5, 'G' to 7, 'A' to 9, 'B' to 11)

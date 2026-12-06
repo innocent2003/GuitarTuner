@@ -15,7 +15,6 @@ import com.example.guitartuner.ui.MicFragment
 import com.example.guitartuner.ui.widget.HeadstockView
 import com.example.guitartuner.ui.widget.TunerMeterView
 import com.google.android.material.materialswitch.MaterialSwitch
-import java.util.Locale
 import kotlin.math.abs
 
 /** Guitar tuner: auto-detects the string (or tune one selected string), headstock buttons play reference notes. */
@@ -23,8 +22,6 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
 
     private lateinit var meter: TunerMeterView
     private lateinit var headstock: HeadstockView
-    private lateinit var noteText: TextView
-    private lateinit var freqText: TextView
     private lateinit var statusText: TextView
     private lateinit var tuningName: TextView
     private lateinit var tuningSubtitle: TextView
@@ -44,13 +41,12 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
 
     private lateinit var warningText: TextView
     private var tooHighFrames = 0
+    private val clearMessage = Runnable { showMessage(null) }
     private val hideWarning = Runnable { warningText.animate().alpha(0f).withEndAction { warningText.visibility = View.GONE } }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         meter = view.findViewById(R.id.meter)
         headstock = view.findViewById(R.id.headstock)
-        noteText = view.findViewById(R.id.note_text)
-        freqText = view.findViewById(R.id.freq_text)
         statusText = view.findViewById(R.id.status_text)
         tuningName = view.findViewById(R.id.tuning_name)
         tuningSubtitle = view.findViewById(R.id.tuning_subtitle)
@@ -58,6 +54,7 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         autoSwitch = view.findViewById(R.id.auto_switch)
 
         meter.barCount = 19
+        meter.detailed = true
         meter.tooHighText = getString(R.string.too_high)
         meter.tooLowText = getString(R.string.too_low)
         warningText = view.findViewById(R.id.warning_text)
@@ -81,6 +78,7 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
 
     override fun onDestroyView() {
         warningText.removeCallbacks(hideWarning)
+        statusText.removeCallbacks(clearMessage)
         super.onDestroyView()
     }
 
@@ -103,7 +101,20 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
     }
 
     override fun onMicDenied() {
-        statusText.setText(R.string.mic_permission_denied)
+        showMessage(getString(R.string.mic_permission_denied))
+    }
+
+    /** One-line message under the meter; null hides it (keeping its space so nothing jumps). */
+    private fun showMessage(text: String?) {
+        statusText.text = text.orEmpty()
+        statusText.visibility = if (text == null) View.INVISIBLE else View.VISIBLE
+    }
+
+    /** Target note above the meter, its neighbours on the scale; -1 clears them. */
+    private fun showTarget(midi: Int) {
+        meter.centerLabel = if (midi >= 0) Notes.display(midi) else ""
+        meter.leftLabel = if (midi >= 0) Notes.display(midi - 1) else ""
+        meter.rightLabel = if (midi >= 0) Notes.display(midi + 1) else ""
     }
 
     private fun applyTuning(t: Tuning) {
@@ -112,7 +123,7 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         tuningName.text = t.name
         tuningSubtitle.text = t.instrumentLabel
         if (selectedIndex >= t.strings.size) selectedIndex = if (autoSwitch.isChecked) -1 else 0
-        headstock.labels = t.strings.map { it.label }
+        headstock.labels = t.strings.map { it.display }
         samples.preload(t.soundPrefix, t.strings.map { it.midi }.distinct())
         smoothedHz = -1.0
         showIdle()
@@ -129,10 +140,10 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         meter.setCents(null)
         headstock.highlightState = HeadstockView.State.SELECTED
         headstock.highlighted = index
-        noteText.text = string.label
-        freqText.text = String.format(Locale.US, "%.2f Hz", string.frequency)
-        statusText.text = getString(R.string.playing_reference, string.label)
+        showTarget(string.midi)
+        showMessage(getString(R.string.playing_reference, string.display))
         statusText.setTextColor(ContextCompat.getColor(requireContext(), R.color.accent))
+        statusText.postDelayed(clearMessage, durationMs)
     }
 
     override fun onPitch(hz: Float) {
@@ -169,11 +180,11 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
             // Far from every open string: show the nearest chromatic note instead.
             val midi = Notes.nearestMidi(freq)
             targetHz = Notes.midiToFreq(midi)
-            noteText.text = Notes.label(midi)
+            showTarget(midi)
             headstock.highlighted = -1
         } else {
             targetHz = target.frequency
-            noteText.text = target.label
+            showTarget(target.midi)
             headstock.highlighted = stringIndex
         }
 
@@ -189,17 +200,6 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         val inTune = abs(cents) <= settings.tolerance
         meter.setCents(cents)
         headstock.highlightState = if (inTune) HeadstockView.State.IN_TUNE else HeadstockView.State.SELECTED
-        freqText.text = String.format(Locale.US, "%.1f Hz · %+.0f cent", freq, cents)
-        statusText.setText(
-            when {
-                inTune -> R.string.in_tune
-                cents < 0 -> R.string.tune_up
-                else -> R.string.tune_down
-            }
-        )
-        statusText.setTextColor(
-            ContextCompat.getColor(requireContext(), if (inTune) R.color.in_tune else R.color.white)
-        )
     }
 
     private fun showIdle() {
@@ -207,10 +207,7 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         headstock.highlightState = HeadstockView.State.SELECTED
         headstock.highlighted = selectedIndex
         val selected = tuning.strings.getOrNull(selectedIndex)
-        noteText.text = selected?.label ?: "–"
-        freqText.text = selected?.let { String.format(Locale.US, "%.2f Hz", it.frequency) } ?: ""
-        statusText.setText(R.string.play_a_string)
-        statusText.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_secondary))
+        showTarget(selected?.midi ?: -1)
     }
 
     companion object {
