@@ -1,5 +1,7 @@
 package com.example.guitartuner.ui.chromatic
 
+import android.content.res.ColorStateList
+import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageButton
@@ -60,11 +62,15 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
         prevNote.setOnClickListener { setTarget(wrap(targetMidi - 1)) }
         nextNote.setOnClickListener { setTarget(wrap(targetMidi + 1)) }
         playButton.setOnClickListener { togglePlay() }
-        calibrationPill.setOnClickListener {
+        // Tap: tuning fork (A4 reference tone) on/off. Long press: A4 calibration.
+        calibrationPill.setOnClickListener { toggleFork() }
+        calibrationPill.setOnLongClickListener {
             showCalibrationDialog(settings) {
                 updateCalibrationLabel()
                 setTarget(targetMidi) // frequencies follow the new A4
+                if (forkPlaying) startFork()
             }
+            true
         }
         view.findViewById<View>(R.id.sound_card).setOnClickListener { chooseSoundType() }
 
@@ -100,17 +106,41 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
         prevNote.text = Notes.display(wrap(targetMidi - 1))
         nextNote.text = Notes.display(wrap(targetMidi + 1))
         meter.centerLabel = Notes.display(targetMidi)
-        if (tonePlayer.isPlaying) startTone() // follow the new note
+        if (tonePlayer.isPlaying && !forkPlaying) startTone() // follow the new note
     }
 
     /** The note range is a loop: after B8 comes C0, before C0 comes B8. */
     private fun wrap(midi: Int): Int = MIN_MIDI + Math.floorMod(midi - MIN_MIDI, MAX_MIDI - MIN_MIDI + 1)
 
     private fun togglePlay() {
-        if (tonePlayer.isPlaying) stopTone() else startTone()
+        if (tonePlayer.isPlaying && !forkPlaying) stopTone() else startTone()
+    }
+
+    /** True while the tuning-fork pill plays A4; the pill is then shown filled white. */
+    private var forkPlaying = false
+
+    private fun toggleFork() {
+        if (forkPlaying) stopTone() else startFork()
+    }
+
+    private fun startFork() {
+        playButton.setImageResource(R.drawable.ic_play)
+        meter.setCents(null)
+        tonePlayer.playSineLoop(Notes.a4)
+        setForkPlaying(true)
+    }
+
+    private fun setForkPlaying(on: Boolean) {
+        forkPlaying = on
+        if (!::calibrationPill.isInitialized) return
+        val fg = if (on) 0xFF0E0F12.toInt() else Color.WHITE
+        calibrationPill.backgroundTintList = ColorStateList.valueOf(if (on) Color.WHITE else Color.TRANSPARENT)
+        calibrationPill.setTextColor(fg)
+        calibrationPill.iconTint = ColorStateList.valueOf(fg)
     }
 
     private fun startTone() {
+        setForkPlaying(false)
         val f = Notes.midiToFreq(targetMidi)
         playButton.setImageResource(R.drawable.ic_stop)
         meter.setCents(null)
@@ -126,6 +156,7 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
 
     private fun stopTone() {
         tonePlayer.stop()
+        setForkPlaying(false)
         if (::playButton.isInitialized) playButton.setImageResource(R.drawable.ic_play)
     }
 
@@ -136,7 +167,7 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
             .setSingleChoiceItems(items, soundType.ordinal) { d, which ->
                 soundType = SoundType.entries[which]
                 updateSoundTypeLabel()
-                if (tonePlayer.isPlaying) startTone()
+                if (tonePlayer.isPlaying && !forkPlaying) startTone()
                 d.dismiss()
             }
             .show()
