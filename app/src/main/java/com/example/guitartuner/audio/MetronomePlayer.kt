@@ -12,7 +12,7 @@ import kotlin.math.sin
  * at exact sample positions, so the tempo never drifts. Clicks longer than one beat are cut
  * at the next beat.
  * Each beat of the bar has a level ([levels]: 0 = silent, 1 = normal, 2 = accent). A normal
- * last beat plays its own lower "end of bar" click, so the bar can be followed by ear.
+ * last beat plays its own "end of bar" sound, so the bar can be followed by ear.
  * [onBeat] is called (on the audio thread) with the beat index in the bar.
  */
 class MetronomePlayer(private val onBeat: (Int) -> Unit) {

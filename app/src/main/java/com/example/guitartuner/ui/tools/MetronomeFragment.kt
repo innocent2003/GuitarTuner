@@ -16,7 +16,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /**
  * Metronome: beat boxes (tap to set accent / normal / silent per beat; a normal last beat
- * sounds a lower end-of-bar click), tempo dial with
+ * sounds an end-of-bar beep), tempo dial with
  * previous / next, play, time signature, mute, click sound and a large tap-tempo area.
  */
 class MetronomeFragment : Fragment(R.layout.fragment_metronome) {
@@ -145,19 +145,22 @@ class MetronomeFragment : Fragment(R.layout.fragment_metronome) {
             0 -> { // Classic: recorded clicks from res/raw, decoded in the background.
                 val samples = main.samples
                 samples.preloadMetronome {
-                    if (settings.metronomeSound == 0) player.setSounds(samples.metronomeAccent(), samples.metronomeBeat())
+                    if (settings.metronomeSound == 0) {
+                        player.setSounds(samples.metronomeAccent(), samples.metronomeBeat(), endBeep())
+                    }
                 }
             }
-            // Accent, normal and end-of-bar clicks (the last normal beat of the bar).
-            1 -> player.setSounds(player.click(1760.0), player.click(1100.0), player.click(740.0)) // Click
-            2 -> player.setSounds( // Wood
-                player.click(900.0, 45, 110.0), player.click(620.0, 45, 110.0), player.click(415.0, 50, 100.0),
-            )
+            // Accent, normal and end-of-bar sounds (the last normal beat of the bar is a beep).
+            1 -> player.setSounds(player.click(1760.0), player.click(1100.0), endBeep()) // Click
+            2 -> player.setSounds(player.click(900.0, 45, 110.0), player.click(620.0, 45, 110.0), endBeep()) // Wood
             else -> player.setSounds( // Beep
                 player.click(1320.0, 90, 35.0), player.click(880.0, 90, 35.0), player.click(587.0, 120, 30.0),
             )
         }
     }
+
+    /** End-of-bar sound: a short beep (as in the Beep sound set). */
+    private fun endBeep(): ShortArray = player.click(880.0, 120, 30.0)
 
     /** Tap tempo: average of the last few intervals. */
     private fun onTap() {
