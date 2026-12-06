@@ -11,7 +11,8 @@ import kotlin.math.sin
  * Sample-accurate metronome: a background thread streams PCM in which the clicks are placed
  * at exact sample positions, so the tempo never drifts. Clicks longer than one beat are cut
  * at the next beat.
- * Each beat of the bar has a level ([levels]: 0 = silent, 1 = normal, 2 = accent).
+ * Each beat of the bar has a level ([levels]: 0 = silent, 1 = normal, 2 = accent). A normal
+ * last beat plays its own lower "end of bar" click, so the bar can be followed by ear.
  * [onBeat] is called (on the audio thread) with the beat index in the bar.
  */
 class MetronomePlayer(private val onBeat: (Int) -> Unit) {
@@ -34,11 +35,29 @@ class MetronomePlayer(private val onBeat: (Int) -> Unit) {
     /** First beat of the bar / other beats. Synthesized until [setSounds] provides samples. */
     @Volatile private var accentClick = click(1760.0)
     @Volatile private var normalClick = click(1100.0)
+    @Volatile private var endClick = lower(normalClick)
 
-    /** Use recorded click sounds (mono PCM at 44.1 kHz). Nulls keep the current sound. */
-    fun setSounds(accent: ShortArray?, normal: ShortArray?) {
+    /**
+     * Use these click sounds (mono PCM at 44.1 kHz). Nulls keep the current sound. Without
+     * [end], the end-of-bar click is the normal click played lower.
+     */
+    fun setSounds(accent: ShortArray?, normal: ShortArray?, end: ShortArray? = null) {
         accent?.takeIf { it.isNotEmpty() }?.let { accentClick = it }
         normal?.takeIf { it.isNotEmpty() }?.let { normalClick = it }
+        endClick = end?.takeIf { it.isNotEmpty() } ?: lower(normalClick)
+    }
+
+    /** [pcm] played slower, so lower in pitch (a fifth down by default). */
+    fun lower(pcm: ShortArray, ratio: Double = 2.0 / 3.0): ShortArray {
+        val n = (pcm.size / ratio).toInt()
+        return ShortArray(n) { i ->
+            val pos = i * ratio
+            val j = pos.toInt()
+            val f = pos - j
+            val a = pcm[j.coerceAtMost(pcm.size - 1)]
+            val b = pcm[(j + 1).coerceAtMost(pcm.size - 1)]
+            (a + (b - a) * f).toInt().toShort()
+        }
     }
 
     val isRunning: Boolean get() = running
@@ -96,6 +115,7 @@ class MetronomePlayer(private val onBeat: (Int) -> Unit) {
                         current = when {
                             muted -> null
                             lv[b] >= 2 -> accentClick
+                            lv[b] == 1 && b == lv.size - 1 && lv.size > 1 -> endClick
                             lv[b] == 1 -> normalClick
                             else -> null
                         }

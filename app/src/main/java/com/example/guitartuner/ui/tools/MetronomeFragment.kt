@@ -15,7 +15,8 @@ import com.example.guitartuner.ui.widget.TempoDialView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /**
- * Metronome: beat boxes (tap to set accent / normal / silent per beat), tempo dial with
+ * Metronome: beat boxes (tap to set accent / normal / silent per beat; a normal last beat
+ * sounds a lower end-of-bar click), tempo dial with
  * previous / next, play, time signature, mute, click sound and a large tap-tempo area.
  */
 class MetronomeFragment : Fragment(R.layout.fragment_metronome) {
@@ -147,9 +148,14 @@ class MetronomeFragment : Fragment(R.layout.fragment_metronome) {
                     if (settings.metronomeSound == 0) player.setSounds(samples.metronomeAccent(), samples.metronomeBeat())
                 }
             }
-            1 -> player.setSounds(player.click(1760.0), player.click(1100.0)) // Click
-            2 -> player.setSounds(player.click(900.0, 45, 110.0), player.click(620.0, 45, 110.0)) // Wood
-            else -> player.setSounds(player.click(1320.0, 90, 35.0), player.click(880.0, 90, 35.0)) // Beep
+            // Accent, normal and end-of-bar clicks (the last normal beat of the bar).
+            1 -> player.setSounds(player.click(1760.0), player.click(1100.0), player.click(740.0)) // Click
+            2 -> player.setSounds( // Wood
+                player.click(900.0, 45, 110.0), player.click(620.0, 45, 110.0), player.click(415.0, 50, 100.0),
+            )
+            else -> player.setSounds( // Beep
+                player.click(1320.0, 90, 35.0), player.click(880.0, 90, 35.0), player.click(587.0, 120, 30.0),
+            )
         }
     }
 
