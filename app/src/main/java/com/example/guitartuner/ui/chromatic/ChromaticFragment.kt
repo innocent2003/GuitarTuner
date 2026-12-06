@@ -113,7 +113,8 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
     private fun wrap(midi: Int): Int = MIN_MIDI + Math.floorMod(midi - MIN_MIDI, MAX_MIDI - MIN_MIDI + 1)
 
     private fun togglePlay() {
-        if (tonePlayer.isPlaying && !forkPlaying) stopTone() else startTone()
+        // ▶ stops whatever is sounding (its own note or the A4 fork), otherwise plays the note.
+        if (tonePlayer.isPlaying) stopTone() else startTone()
     }
 
     /** True while the tuning-fork pill plays A4; the pill is then shown filled white. */
@@ -124,7 +125,7 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
     }
 
     private fun startFork() {
-        playButton.setImageResource(R.drawable.ic_play)
+        playButton.setImageResource(R.drawable.ic_stop) // ▶ shows that a sound is playing
         meter.setCents(null)
         tonePlayer.playSineLoop(Notes.a4)
         setForkPlaying(true)
