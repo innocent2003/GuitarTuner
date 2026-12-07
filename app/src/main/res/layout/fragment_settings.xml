@@ -12,32 +12,64 @@
         android:orientation="vertical"
         android:paddingBottom="16dp">
 
-        <!-- Header -->
+        <!-- Premium banner -->
         <LinearLayout
+            android:id="@+id/premium_banner"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_settings_header"
+            android:background="@drawable/bg_premium_banner"
+            android:clickable="true"
+            android:focusable="true"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:paddingHorizontal="24dp"
-            android:paddingVertical="28dp">
+            android:paddingHorizontal="20dp"
+            android:paddingTop="56dp"
+            android:paddingBottom="20dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/settings_header_title"
+                android:text="@string/premium_banner_title"
                 android:textColor="@color/white"
-                android:textSize="26sp"
+                android:textSize="30sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="2dp"
                 android:gravity="center"
-                android:text="@string/settings_header_subtitle"
-                android:textColor="#DDFFFFFF"
-                android:textSize="16sp" />
+                android:text="@string/premium_banner_text"
+                android:textColor="@color/white"
+                android:textSize="18sp" />
+
+            <LinearLayout
+                android:id="@+id/premium_pill"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_premium_pill"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_crown" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="@string/premium"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold|italic" />
+            </LinearLayout>
         </LinearLayout>
 
         <LinearLayout
@@ -157,20 +189,13 @@
 
         <LinearLayout
             android:id="@+id/item_about"
-            style="@style/SettingsRow">
-
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_marginEnd="16dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_info"
-                app:tint="@color/accent" />
+            style="@style/SettingsRow"
+            android:layout_height="52dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/about_app"
+                android:text="@string/about_section"
                 android:textColor="@color/white"
                 android:textSize="18sp" />
         </LinearLayout>

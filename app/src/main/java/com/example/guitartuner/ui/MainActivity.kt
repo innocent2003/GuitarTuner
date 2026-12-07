@@ -52,7 +52,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        settings = AppSettings(this).also { it.apply() }
+        settings = AppSettings(this).also { it.apply(this) }
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -77,7 +77,7 @@ class MainActivity : AppCompatActivity() {
 
         findViewById<View>(R.id.premium_button).setOnClickListener { showPremium() }
         findViewById<View>(R.id.fullscreen_button).setOnClickListener { setFullscreen(!fullscreen) }
-        setFullscreen(savedInstanceState?.getBoolean(KEY_FULLSCREEN) ?: false)
+        setFullscreen(savedInstanceState?.getBoolean(KEY_FULLSCREEN) ?: settings.fullscreenOnStart)
 
         ads = AdsManager(this, findViewById(R.id.ad_container))
         ads.start()
@@ -96,7 +96,7 @@ class MainActivity : AppCompatActivity() {
             .setImageResource(if (on) R.drawable.ic_fullscreen_exit else R.drawable.ic_fullscreen)
     }
 
-    private fun showPremium() {
+    fun showPremium() {
         MaterialAlertDialogBuilder(this)
             .setTitle(R.string.premium)
             .setMessage(R.string.premium_message)
@@ -129,6 +129,7 @@ class MainActivity : AppCompatActivity() {
         currentTab = id
         updateNavSelection()
         showTab(id)
+        updateChrome()
     }
 
     /** Height of the system navigation bar; kept clear by the tab bar, or by padding without it. */
@@ -137,7 +138,9 @@ class MainActivity : AppCompatActivity() {
     private fun updateChrome() {
         val root = supportFragmentManager.backStackEntryCount == 0
         val visibility = if (root) View.VISIBLE else View.GONE
-        for (id in listOf(R.id.top_bar, R.id.nav_divider, R.id.nav_bar)) findViewById<View>(id).visibility = visibility
+        for (id in listOf(R.id.nav_divider, R.id.nav_bar)) findViewById<View>(id).visibility = visibility
+        // The Settings tab starts with its own banner instead of the top bar.
+        findViewById<View>(R.id.top_bar).visibility = if (root && currentTab != R.id.nav_settings) View.VISIBLE else View.GONE
         val main = findViewById<View>(R.id.main)
         main.setPadding(main.paddingLeft, main.paddingTop, main.paddingRight, if (root) 0 else bottomInset)
     }

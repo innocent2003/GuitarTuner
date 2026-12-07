@@ -9,6 +9,7 @@ import android.widget.TextView
 import com.example.guitartuner.R
 import com.example.guitartuner.audio.TonePlayer
 import com.example.guitartuner.audio.playGuitarNote
+import com.example.guitartuner.data.AppSettings
 import com.example.guitartuner.music.Notes
 import com.example.guitartuner.ui.MicFragment
 import com.example.guitartuner.ui.settings.formatHz
@@ -41,6 +42,9 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
     private var soundType = SoundType.SINE
     private var targetMidi = 69 // A4
     private var smoothedHz = -1.0
+
+    /** Weight of each new reading in the smoothed pitch (setting "Response"). */
+    private var smoothing = 0.3
     private var silentFrames = 0
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -88,6 +92,16 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putInt(KEY_TARGET, targetMidi)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Options may have changed in the settings meanwhile.
+        meter.range = AppSettings.METER_RANGES[settings.meterRange.coerceIn(AppSettings.METER_RANGES.indices)].second.toFloat()
+        meter.tolerance = settings.tolerance.toFloat()
+        smoothing = AppSettings.RESPONSE_WEIGHTS[settings.response.coerceIn(AppSettings.RESPONSE_WEIGHTS.indices)]
+        setTarget(targetMidi) // note names / pitch settings
+        updateCalibrationLabel()
     }
 
     override fun onPause() {
@@ -195,7 +209,7 @@ class ChromaticFragment : MicFragment(R.layout.fragment_chromatic) {
         smoothedHz = if (smoothedHz < 0 || abs(Notes.cents(hz.toDouble(), smoothedHz)) > 50) {
             hz.toDouble()
         } else {
-            smoothedHz * 0.7 + hz * 0.3
+            smoothedHz * (1 - smoothing) + hz * smoothing
         }
         // Follow the played note, as a chromatic tuner does.
         val heard = Notes.nearestMidi(smoothedHz).coerceIn(MIN_MIDI, MAX_MIDI)

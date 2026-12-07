@@ -8,6 +8,8 @@ import androidx.core.content.ContextCompat
 import com.example.guitartuner.R
 import com.example.guitartuner.audio.TonePlayer
 import com.example.guitartuner.audio.playInstrumentNote
+import com.example.guitartuner.data.AppSettings
+import com.example.guitartuner.music.GuitarString
 import com.example.guitartuner.music.Notes
 import com.example.guitartuner.music.Tuning
 import com.example.guitartuner.music.TuningRepository
@@ -34,6 +36,9 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
     /** Manually selected string index (0 = lowest); -1 = auto detect. */
     private var selectedIndex = -1
     private var smoothedHz = -1.0
+
+    /** Weight of each new reading in the smoothed pitch (setting "Response"). */
+    private var smoothing = 0.3
     private var silentFrames = 0
 
     /** Ignore the microphone until this time, so we don't "hear" our own reference tone. */
@@ -41,7 +46,10 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
 
     private lateinit var warningText: TextView
     private var tooHighFrames = 0
-    private val clearMessage = Runnable { showMessage(null) }
+    private val clearMessage = Runnable {
+        showMessage(null)
+        showHint(R.string.play_a_string)
+    }
     private val hideWarning = Runnable { warningText.animate().alpha(0f).withEndAction { warningText.visibility = View.GONE } }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -71,6 +79,20 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         applyTuning(repository.byId(settings.tuningId) ?: repository.default)
     }
 
+    override fun onResume() {
+        super.onResume()
+        applyOptions()
+    }
+
+    /** Tuner options from the settings (they can change while this screen is in the back stack). */
+    private fun applyOptions() {
+        meter.range = AppSettings.METER_RANGES[settings.meterRange.coerceIn(AppSettings.METER_RANGES.indices)].first.toFloat()
+        meter.tolerance = settings.tolerance.toFloat()
+        headstock.showHeadstock = settings.showHeadstock
+        smoothing = AppSettings.RESPONSE_WEIGHTS[settings.response.coerceIn(AppSettings.RESPONSE_WEIGHTS.indices)]
+        showIdle()
+    }
+
     override fun onPause() {
         super.onPause()
         tonePlayer.stop()
@@ -87,6 +109,7 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
      * Called for every analyzed frame with the cents relative to the target string.
      */
     private fun checkOverTension(cents: Float) {
+        if (!settings.breakWarning) return
         tooHighFrames = if (cents > WARN_CENTS) tooHighFrames + 1 else 0
         if (tooHighFrames == WARN_FRAMES) showWarning()
     }
@@ -104,10 +127,26 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         showMessage(getString(R.string.mic_permission_denied))
     }
 
+    /** A message (microphone denied, reference playing) is shown and takes precedence over hints. */
+    private var messageShown = false
+
     /** One-line message under the meter; null hides it (keeping its space so nothing jumps). */
     private fun showMessage(text: String?) {
+        messageShown = text != null
         statusText.text = text.orEmpty()
         statusText.visibility = if (text == null) View.INVISIBLE else View.VISIBLE
+    }
+
+    /** Text hint under the meter (setting "Text hints"); hidden when hints are off. */
+    private fun showHint(textRes: Int?, colorRes: Int = R.color.text_secondary) {
+        if (messageShown) return
+        if (textRes == null || !settings.textHints) {
+            statusText.visibility = View.INVISIBLE
+            return
+        }
+        statusText.setText(textRes)
+        statusText.setTextColor(ContextCompat.getColor(requireContext(), colorRes))
+        statusText.visibility = View.VISIBLE
     }
 
     /** Target note above the meter, its neighbours on the scale; -1 clears them. */
@@ -117,9 +156,12 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         meter.rightLabel = if (midi >= 0) Notes.display(midi + 1) else ""
     }
 
-    private fun applyTuning(t: Tuning) {
+    private fun applyTuning(original: Tuning) {
+        // Transpose setting: every string moves by the same number of semitones.
+        val t = if (settings.transpose == 0) original
+            else original.copy(strings = original.strings.map { GuitarString(it.midi + settings.transpose) })
         tuning = t
-        settings.tuningId = t.id
+        settings.tuningId = original.id
         tuningName.text = t.name
         tuningSubtitle.text = t.instrumentLabel
         if (selectedIndex >= t.strings.size) selectedIndex = if (autoSwitch.isChecked) -1 else 0
@@ -134,7 +176,11 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         selectedIndex = index
         if (autoSwitch.isChecked) autoSwitch.isChecked = false // listener keeps selectedIndex
         val string = tuning.strings[index]
-        val durationMs = tonePlayer.playInstrumentNote(samples, tuning.soundPrefix, string.midi)
+        val durationMs = if (settings.realStringSound) {
+            tonePlayer.playInstrumentNote(samples, tuning.soundPrefix, string.midi)
+        } else {
+            tonePlayer.playPluck(string.frequency)
+        }
         muteMicUntil = SystemClock.elapsedRealtime() + durationMs
         smoothedHz = -1.0
         meter.setCents(null)
@@ -149,9 +195,10 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
     override fun onPitch(hz: Float) {
         if (SystemClock.elapsedRealtime() < muteMicUntil) return
 
-        // Ignore silence and values far outside the instrument's range.
-        val low = (tuning.strings.minOf { it.frequency } * 0.6).coerceAtLeast(25.0)
-        val high = tuning.highest.frequency * 3
+        // Ignore silence and (with the frequency filter) values far outside the instrument's range.
+        val filter = settings.frequencyFilter
+        val low = if (filter) (tuning.strings.minOf { it.frequency } * 0.6).coerceAtLeast(25.0) else 25.0
+        val high = if (filter) tuning.highest.frequency * 3 else 4500.0
         if (hz < low || hz > high) {
             tooHighFrames = 0
             if (++silentFrames == 8) {
@@ -165,7 +212,7 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         smoothedHz = if (smoothedHz < 0 || abs(Notes.cents(hz.toDouble(), smoothedHz)) > 50) {
             hz.toDouble()
         } else {
-            smoothedHz * 0.7 + hz * 0.3
+            smoothedHz * (1 - smoothing) + hz * smoothing
         }
         val freq = smoothedHz
 
@@ -200,6 +247,11 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         val inTune = abs(cents) <= settings.tolerance
         meter.setCents(cents)
         headstock.highlightState = if (inTune) HeadstockView.State.IN_TUNE else HeadstockView.State.SELECTED
+        when {
+            inTune -> showHint(R.string.in_tune, R.color.in_tune)
+            cents < 0 -> showHint(R.string.tune_up, R.color.white)
+            else -> showHint(R.string.tune_down, R.color.white)
+        }
     }
 
     private fun showIdle() {
@@ -208,6 +260,7 @@ class TunerFragment : MicFragment(R.layout.fragment_tuner) {
         headstock.highlighted = selectedIndex
         val selected = tuning.strings.getOrNull(selectedIndex)
         showTarget(selected?.midi ?: -1)
+        showHint(R.string.play_a_string)
     }
 
     companion object {
