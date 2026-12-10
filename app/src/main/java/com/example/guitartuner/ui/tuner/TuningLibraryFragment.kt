@@ -73,12 +73,6 @@ class TuningLibraryFragment : Fragment(R.layout.fragment_tuning_library) {
         }
     }
 
-    private fun iconFor(instrument: String): Int = when (instrument.lowercase()) {
-        "ukulele", "cavaquinho", "balalaika", "domra" -> R.drawable.ic_inst_ukulele
-        "violin", "viola", "cello", "doublebass", "fiddle" -> R.drawable.ic_inst_violin
-        "clarinet", "oboe", "flute", "saxophone", "trumpet", "trombone" -> R.drawable.ic_inst_wind
-        else -> R.drawable.ic_inst_guitar
-    }
 
     private fun selectInstrument(name: String, keepType: Boolean) {
         instrument = name
@@ -171,7 +165,7 @@ class TuningLibraryFragment : Fragment(R.layout.fragment_tuning_library) {
         val notes = row.findViewById<ChipGroup>(R.id.notes)
         for (s in t.strings) {
             val box = inflater.inflate(R.layout.item_note_box, notes, false) as TextView
-            box.text = s.label.replace("#", "♯")
+            box.text = s.display
             notes.addView(box)
         }
         row.setOnClickListener {
@@ -187,5 +181,15 @@ class TuningLibraryFragment : Fragment(R.layout.fragment_tuning_library) {
             marginEnd = marginStart
         }
         setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.divider))
+    }
+
+    companion object {
+        /** Icon for an instrument name from tunings.json. */
+        fun iconFor(instrument: String): Int = when (instrument.lowercase()) {
+            "ukulele", "cavaquinho", "balalaika", "domra" -> R.drawable.ic_inst_ukulele
+            "violin", "viola", "cello", "doublebass", "fiddle" -> R.drawable.ic_inst_violin
+            "clarinet", "oboe", "flute", "saxophone", "trumpet", "trombone" -> R.drawable.ic_inst_wind
+            else -> R.drawable.ic_inst_guitar
+        }
     }
 }

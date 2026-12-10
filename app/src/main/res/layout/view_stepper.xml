@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «  ‹  value  ›  » with the step sizes under the buttons. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <LinearLayout style="@style/StepperColumn">
+        <ImageButton android:id="@+id/step_down_big" style="@style/StepperButton" android:src="@drawable/ic_chevrons_left" />
+        <TextView style="@style/StepperLabel" android:text="@string/step_big" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/StepperColumn" android:layout_marginStart="16dp">
+        <ImageButton android:id="@+id/step_down" style="@style/StepperButton" android:src="@drawable/ic_chevron_left" />
+        <TextView style="@style/StepperLabel" android:text="@string/step_small" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/step_value"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="20dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:textColor="@color/white"
+        android:textSize="26sp"
+        tools:text="440.0" />
+
+    <LinearLayout style="@style/StepperColumn" android:layout_marginEnd="16dp">
+        <ImageButton android:id="@+id/step_up" style="@style/StepperButton" android:src="@drawable/ic_chevron_right" />
+        <TextView style="@style/StepperLabel" android:text="@string/step_small" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/StepperColumn">
+        <ImageButton android:id="@+id/step_up_big" style="@style/StepperButton" android:src="@drawable/ic_chevrons_right" />
+        <TextView style="@style/StepperLabel" android:text="@string/step_big" />
+    </LinearLayout>
+</LinearLayout>

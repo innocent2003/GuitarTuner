@@ -3,23 +3,18 @@ package com.example.guitartuner.ui.settings
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.net.toUri
-import androidx.core.os.LocaleListCompat
 import androidx.fragment.app.Fragment
 import com.example.guitartuner.R
 import com.example.guitartuner.data.AppSettings
 import com.example.guitartuner.ui.MainActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.materialswitch.MaterialSwitch
-import com.google.android.material.slider.Slider
 import java.util.Locale
 
-/** Settings tab: calibration, tuner options, app options and about / share / links. */
+/** Settings tab: premium banner, tuning settings, tuner options, app settings and about / share / links. */
 class SettingsFragment : Fragment(R.layout.fragment_settings) {
 
     private val main get() = requireActivity() as MainActivity
@@ -34,9 +29,11 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
         tunerSubtitle = view.findViewById(R.id.tuner_subtitle)
         appSubtitle = view.findViewById(R.id.app_subtitle)
 
-        view.findViewById<View>(R.id.item_calibration).setOnClickListener { showCalibrationDialog() }
-        view.findViewById<View>(R.id.item_tuner).setOnClickListener { showToleranceDialog() }
-        view.findViewById<View>(R.id.item_app).setOnClickListener { showAppSettingsDialog() }
+        view.findViewById<View>(R.id.premium_banner).setOnClickListener { main.showPremium() }
+        view.findViewById<View>(R.id.premium_pill).setOnClickListener { main.showPremium() }
+        view.findViewById<View>(R.id.item_calibration).setOnClickListener { main.openScreen(TuningSettingsFragment()) }
+        view.findViewById<View>(R.id.item_tuner).setOnClickListener { main.openScreen(TunerOptionsFragment()) }
+        view.findViewById<View>(R.id.item_app).setOnClickListener { main.openScreen(AppSettingsFragment()) }
         view.findViewById<View>(R.id.item_about).setOnClickListener { showAbout() }
         view.findViewById<View>(R.id.item_support).setOnClickListener { contactSupport() }
         view.findViewById<View>(R.id.item_rate).setOnClickListener { rateApp() }
@@ -48,97 +45,23 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
             setOnClickListener { main.ads.showPrivacyOptions() }
         }
         view.findViewById<TextView>(R.id.version_text).text = getString(R.string.version_format, appVersion())
+    }
 
-        refreshSubtitles()
+    override fun onResume() {
+        super.onResume()
+        refreshSubtitles() // values may have changed on a sub-screen
     }
 
     private fun refreshSubtitles() {
-        calibrationSubtitle.text = getString(R.string.calibration_subtitle, formatHz(settings.a4))
-        tunerSubtitle.text = getString(R.string.tuner_options_subtitle, settings.tolerance)
-        val screen = getString(if (settings.keepScreenOn) R.string.on else R.string.off)
-        appSubtitle.text = getString(R.string.app_settings_subtitle, currentLanguageName(), screen)
-    }
-
-    private fun formatHz(v: Float) = String.format(Locale.getDefault(), "%.1f", v)
-
-    private fun showCalibrationDialog() {
-        val content = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_calibration, null)
-        val slider = content.findViewById<Slider>(R.id.a4_slider)
-        val value = content.findViewById<TextView>(R.id.a4_value)
-        slider.valueFrom = AppSettings.A4_RANGE.start
-        slider.valueTo = AppSettings.A4_RANGE.endInclusive
-        slider.stepSize = 0.5f
-        slider.value = settings.a4.coerceIn(AppSettings.A4_RANGE)
-        value.text = getString(R.string.a4_value, formatHz(slider.value))
-        slider.addOnChangeListener { _, v, _ -> value.text = getString(R.string.a4_value, formatHz(v)) }
-
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.calibration)
-            .setView(content)
-            .setNeutralButton(R.string.reset) { _, _ ->
-                settings.a4 = 440f
-                refreshSubtitles()
-            }
-            .setNegativeButton(android.R.string.cancel, null)
-            .setPositiveButton(android.R.string.ok) { _, _ ->
-                settings.a4 = slider.value
-                refreshSubtitles()
-            }
-            .show()
-    }
-
-    private fun showToleranceDialog() {
-        val options = AppSettings.TOLERANCES
-        val labels = options.map { getString(R.string.tolerance_option, it) }.toTypedArray()
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.tuner_options)
-            .setSingleChoiceItems(labels, options.indexOf(settings.tolerance)) { d, which ->
-                settings.tolerance = options[which]
-                refreshSubtitles()
-                d.dismiss()
-            }
-            .show()
-    }
-
-    private fun showAppSettingsDialog() {
-        val content = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_app_settings, null)
-        val screenSwitch = content.findViewById<MaterialSwitch>(R.id.screen_on_switch)
-        screenSwitch.isChecked = settings.keepScreenOn
-        screenSwitch.setOnCheckedChangeListener { _, checked ->
-            settings.keepScreenOn = checked
-            main.applyKeepScreenOn()
-            refreshSubtitles()
-        }
-        val dialog = MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.app_settings)
-            .setView(content)
-            .setPositiveButton(android.R.string.ok, null)
-            .show()
-        content.findViewById<View>(R.id.language_row).setOnClickListener {
-            dialog.dismiss()
-            showLanguageDialog()
-        }
-        content.findViewById<TextView>(R.id.language_value).text = currentLanguageName()
-    }
-
-    private fun showLanguageDialog() {
-        val tags = listOf("", "en", "vi")
-        val names = arrayOf(getString(R.string.language_system), "English", "Tiếng Việt")
-        val current = AppCompatDelegate.getApplicationLocales().toLanguageTags()
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.language)
-            .setSingleChoiceItems(names, tags.indexOf(current).coerceAtLeast(0)) { d, which ->
-                d.dismiss()
-                // Recreates the activity with the new locale (persisted by AppCompat).
-                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tags[which]))
-            }
-            .show()
-    }
-
-    private fun currentLanguageName(): String = when (AppCompatDelegate.getApplicationLocales().toLanguageTags()) {
-        "en" -> "English"
-        "vi" -> "Tiếng Việt"
-        else -> getString(R.string.language_system)
+        val transpose = settings.transpose.let { if (it > 0) "+$it" else "$it" }
+        calibrationSubtitle.text = getString(
+            R.string.pitch_settings_subtitle,
+            String.format(Locale.US, "%.1f", settings.a4),
+            String.format(Locale.US, "%.1f", settings.centsOffset),
+            transpose,
+        )
+        tunerSubtitle.setText(R.string.tuner_options_summary)
+        appSubtitle.setText(R.string.app_settings_summary)
     }
 
     private fun showAbout() {

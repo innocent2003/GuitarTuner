@@ -11,6 +11,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import android.widget.ImageButton
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.example.guitartuner.R
@@ -49,7 +52,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        settings = AppSettings(this).also { it.apply() }
+        settings = AppSettings(this).also { it.apply(this) }
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -57,18 +60,48 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
             // The nav bar's background runs behind the system navigation bar.
             findViewById<View>(R.id.nav_bar).setPadding(0, 0, 0, systemBars.bottom)
+            bottomInset = systemBars.bottom
+            updateChrome()
             insets
         }
 
         for (id in NAV_ITEMS) {
             findViewById<View>(id).setOnClickListener { onNavClick(id) }
         }
+        // Sub-screens (metronome, chords…) use the whole screen: no top bar or tab bar.
+        supportFragmentManager.addOnBackStackChangedListener { updateChrome() }
         currentTab = savedInstanceState?.getInt(KEY_TAB, R.id.nav_tuner) ?: R.id.nav_tuner
         updateNavSelection()
         if (savedInstanceState == null) showTab(currentTab)
+        updateChrome()
+
+        findViewById<View>(R.id.premium_button).setOnClickListener { showPremium() }
+        findViewById<View>(R.id.fullscreen_button).setOnClickListener { setFullscreen(!fullscreen) }
+        setFullscreen(savedInstanceState?.getBoolean(KEY_FULLSCREEN) ?: settings.fullscreenOnStart)
 
         ads = AdsManager(this, findViewById(R.id.ad_container))
         ads.start()
+    }
+
+    private var fullscreen = false
+
+    /** Hides the status and navigation bars (they come back briefly with a swipe). */
+    private fun setFullscreen(on: Boolean) {
+        fullscreen = on
+        val controller = WindowInsetsControllerCompat(window, window.decorView)
+        controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        if (on) controller.hide(WindowInsetsCompat.Type.systemBars())
+        else controller.show(WindowInsetsCompat.Type.systemBars())
+        findViewById<ImageButton>(R.id.fullscreen_button)
+            .setImageResource(if (on) R.drawable.ic_fullscreen_exit else R.drawable.ic_fullscreen)
+    }
+
+    fun showPremium() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.premium)
+            .setMessage(R.string.premium_message)
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
     }
 
     override fun onPause() {
@@ -84,6 +117,7 @@ class MainActivity : AppCompatActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putInt(KEY_TAB, currentTab)
+        outState.putBoolean(KEY_FULLSCREEN, fullscreen)
     }
 
     private fun onNavClick(id: Int) {
@@ -95,6 +129,20 @@ class MainActivity : AppCompatActivity() {
         currentTab = id
         updateNavSelection()
         showTab(id)
+        updateChrome()
+    }
+
+    /** Height of the system navigation bar; kept clear by the tab bar, or by padding without it. */
+    private var bottomInset = 0
+
+    private fun updateChrome() {
+        val root = supportFragmentManager.backStackEntryCount == 0
+        val visibility = if (root) View.VISIBLE else View.GONE
+        for (id in listOf(R.id.nav_divider, R.id.nav_bar)) findViewById<View>(id).visibility = visibility
+        // The Settings tab starts with its own banner instead of the top bar.
+        findViewById<View>(R.id.top_bar).visibility = if (root && currentTab != R.id.nav_settings) View.VISIBLE else View.GONE
+        val main = findViewById<View>(R.id.main)
+        main.setPadding(main.paddingLeft, main.paddingTop, main.paddingRight, if (root) 0 else bottomInset)
     }
 
     private fun updateNavSelection() {
@@ -160,6 +208,7 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val KEY_TAB = "tab"
+        private const val KEY_FULLSCREEN = "fullscreen"
         private val NAV_ITEMS = listOf(R.id.nav_tuner, R.id.nav_chromatic, R.id.nav_tools, R.id.nav_settings)
     }
 }

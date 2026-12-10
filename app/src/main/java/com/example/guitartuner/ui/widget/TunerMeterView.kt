@@ -14,10 +14,11 @@ import kotlin.math.roundToInt
 
 /**
  * Row of vertical bars. The center bar is "in tune"; a highlighted bar moves left (flat)
- * or right (sharp) to show the deviation, -50..+50 cents.
+ * or right (sharp) to show the deviation, -[range]..+[range] cents.
  *
- * Detailed mode ([detailed] = true) adds a cents scale, a note label above the center
- * and the cents value under the pointer.
+ * Detailed mode ([detailed] = true) adds a scale, a note label above the center and the cents
+ * value under the pointer. The scale shows -50..+50 cents, or the neighbouring notes when
+ * [leftLabel] / [rightLabel] are set (guitar tuner).
  */
 class TunerMeterView @JvmOverloads constructor(
     context: Context,
@@ -37,9 +38,19 @@ class TunerMeterView @JvmOverloads constructor(
     var centerLabel: String = ""
         set(value) { field = value; invalidate() }
 
+    /** Neighbouring notes shown on the scale instead of cents (empty = cents scale). */
+    var leftLabel: String = ""
+        set(value) { field = value; invalidate() }
+    var rightLabel: String = ""
+        set(value) { field = value; invalidate() }
+
     /** Shown under the pointer when the pitch is beyond the scale (> +50 / < -50 cents). */
     var tooHighText: String = ""
     var tooLowText: String = ""
+
+    /** Half-range of the scale in cents (the ends of the meter are -range / +range). */
+    var range = 50f
+        set(value) { field = value.coerceAtLeast(1f); invalidate() }
 
     /** ± cents treated as in tune. */
     var tolerance = 5f
@@ -80,7 +91,7 @@ class TunerMeterView @JvmOverloads constructor(
     fun setCents(cents: Float?) {
         active = cents != null
         rawCents = cents ?: 0f
-        val target = rawCents.coerceIn(-50f, 50f)
+        val target = rawCents.coerceIn(-range, range)
         animator?.cancel()
         animator = ValueAnimator.ofFloat(position, target).apply {
             duration = 120
@@ -95,8 +106,8 @@ class TunerMeterView @JvmOverloads constructor(
 
     private fun colorFor(cents: Float): Int = when {
         abs(cents) <= tolerance -> Color.parseColor("#22C55E")
-        abs(cents) <= 15f -> Color.parseColor("#FACC15")
-        else -> Color.parseColor("#F97316")
+        abs(cents) <= maxOf(tolerance * 3, range * 0.3f) -> Color.parseColor("#FACC15")
+        else -> Color.parseColor("#FF5A2C")
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -108,14 +119,20 @@ class TunerMeterView @JvmOverloads constructor(
         val midY = top + maxH / 2f
         barPaint.strokeWidth = (step * 0.3f).coerceAtMost(6 * density)
         fun barX(i: Int) = step * (i + 0.5f)
-        fun xForCents(c: Float) = barX(center) + c / 50f * center * step
+        fun xForCents(c: Float) = barX(center) + c / range * center * step
 
         if (detailed) {
             val scaleY = top - 10 * density
             canvas.drawText("···", barX(0), scaleY, labelPaint)
             canvas.drawText("···", barX(barCount - 1), scaleY, labelPaint)
-            for (c in listOf(-50, -25, 25, 50)) {
-                canvas.drawText(if (c > 0) "+$c" else "$c", xForCents(c.toFloat()), scaleY, labelPaint)
+            if (leftLabel.isNotEmpty() || rightLabel.isNotEmpty()) {
+                canvas.drawText(leftLabel, xForCents(-range * 0.72f), scaleY, labelPaint)
+                canvas.drawText(rightLabel, xForCents(range * 0.72f), scaleY, labelPaint)
+            } else {
+                val r = range.roundToInt()
+                for (c in listOf(-r, -r / 2, r / 2, r)) {
+                    canvas.drawText(if (c > 0) "+$c" else "$c", xForCents(c.toFloat()), scaleY, labelPaint)
+                }
             }
             // Note label + small down-pointing triangle above the center bar.
             canvas.drawText(centerLabel, barX(center), 22 * density, bigLabelPaint)
@@ -135,7 +152,7 @@ class TunerMeterView @JvmOverloads constructor(
         }
 
         val inTune = active && abs(position) <= tolerance
-        val pointer = center + (position / 50f * center).roundToInt()
+        val pointer = center + (position / range * center).roundToInt()
         val strong = colorFor(position)
         val idle = Color.parseColor("#3A3D44")
         val centerColor = Color.parseColor("#D9DCE1")
@@ -156,7 +173,7 @@ class TunerMeterView @JvmOverloads constructor(
             canvas.drawLine(barX(i), midY - h / 2f, barX(i), midY + h / 2f, barPaint)
         }
 
-        val beyond = rawCents > 50f || rawCents < -50f
+        val beyond = rawCents > range || rawCents < -range
         if (active && (detailed || beyond)) {
             val px = barX(pointer)
             val ty = midY + maxH / 2f + 6 * density
@@ -171,8 +188,8 @@ class TunerMeterView @JvmOverloads constructor(
 
             val v = rawCents.roundToInt()
             val text = when {
-                rawCents > 50f && tooHighText.isNotEmpty() -> tooHighText
-                rawCents < -50f && tooLowText.isNotEmpty() -> tooLowText
+                rawCents > range && tooHighText.isNotEmpty() -> tooHighText
+                rawCents < -range && tooLowText.isNotEmpty() -> tooLowText
                 v > 0 -> "+$v"
                 else -> "$v"
             }

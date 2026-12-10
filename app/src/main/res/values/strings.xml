@@ -27,37 +27,16 @@
     <string name="tool_chord_quiz">Learn chords</string>
     <string name="tool_chord_library">Chord library</string>
     <string name="back">Back</string>
-    <string name="beats_per_bar">Beats per bar</string>
-    <string name="tap_tempo">Tap tempo</string>
     <string name="start">Start</string>
-    <string name="stop">Stop</string>
-    <string name="chord_major">major</string>
-    <string name="chord_minor">minor</string>
     <string name="voicing_n">#%1$d · %2$s</string>
-    <string name="tap_to_hear">Tap a diagram to hear the chord</string>
-    <string name="quiz_basic">Major / minor</string>
-    <string name="quiz_all">All chords</string>
-    <string name="quiz_question">Which chord is this?</string>
     <string name="listen">Listen</string>
-    <string name="next">Next chord</string>
-    <string name="quiz_correct">Correct!</string>
-    <string name="quiz_wrong">Not quite, it is %1$s</string>
-    <string name="quiz_score">Score: %1$d / %2$d</string>
-    <string name="settings_header_title">Tune · Play · Practice</string>
-    <string name="settings_header_subtitle">Everything you need to keep your guitar in tune.</string>
     <string name="calibration">Calibration</string>
-    <string name="calibration_subtitle">Concert pitch A4 = %1$s Hz</string>
     <string name="calibration_hint">Standard concert pitch is 440 Hz. Change it to tune together with an instrument that cannot be retuned (e.g. a piano).</string>
     <string name="a4_value">A4 = %1$s Hz</string>
     <string name="reset">Reset</string>
     <string name="tuner_options">Tuner options</string>
-    <string name="tuner_options_subtitle">In-tune accuracy ±%1$d cents</string>
     <string name="tolerance_option">±%1$d cents</string>
     <string name="app_settings">App settings</string>
-    <string name="app_settings_subtitle">Language: %1$s · Keep screen on: %2$s</string>
-    <string name="on">on</string>
-    <string name="off">off</string>
-    <string name="language">Language</string>
     <string name="language_system">System default</string>
     <string name="keep_screen_on">Keep screen on while tuning</string>
     <string name="about_app">About the app</string>
@@ -90,4 +69,105 @@ A guitar tuner with chromatic tuner, metronome and chord tools.</string>
     <string name="free_tunings">Free tunings</string>
     <string name="premium_tunings">Premium tunings</string>
     <string name="premium_badge">PRO</string>
+    <string name="premium">Premium</string>
+    <string name="premium_message">Premium (all tunings, no ads) is coming soon.</string>
+    <string name="fullscreen">Full screen</string>
+    <string name="time_signature">Time signature</string>
+    <string name="metronome_sound">Sound</string>
+    <string name="tap_here">TAP</string>
+    <string name="mute">Mute</string>
+    <string name="decrease_bpm">Slower</string>
+    <string name="increase_bpm">Faster</string>
+    <string name="beat_boxes_hint">Tap a beat to change its accent</string>
+    <string name="instrument_guitar">Guitar</string>
+    <string name="instrument_ukulele">Ukulele</string>
+    <string name="play_chord">Play chord</string>
+    <string name="previous_shape">Previous shape</string>
+    <string name="next_shape">Next shape</string>
+    <string name="finger_legend">Finger colours: index, middle, ring, little</string>
+    <string name="remember_chord">Remember this chord</string>
+    <string name="tap_to_continue">Tap to continue</string>
+    <string name="get_ready">GET READY</string>
+    <string name="go">GO!</string>
+    <string name="which_chord">Which chord is this?</string>
+    <string name="score_label">SCORE</string>
+    <string name="seconds_format">%1$.1fs</string>
+    <string name="game_over">GAME OVER</string>
+    <string name="watch_ad_hint">Watch an ad for one more chance</string>
+    <string name="watch_ad">Watch ad</string>
+    <string name="end_game">End game</string>
+    <string name="ad_not_ready">No ad available right now</string>
+    <string name="paused">Paused</string>
+    <string name="resume">Resume</string>
+    <string name="quit">Quit</string>
+    <string name="your_score">Your score:</string>
+    <string name="high_score">High score!</string>
+    <string name="give_up">Quit</string>
+    <string name="replay">Replay</string>
+    <string name="next_level">Next</string>
+    <string name="keep_practicing">Keep practicing!</string>
+    <string name="well_done">Well done!</string>
+    <string name="excellent">Excellent!</string>
+    <string name="perfect">Perfect!</string>
+    <string name="test_badge">Test</string>
+    <string name="level_locked">Earn a star in the previous test to unlock</string>
+    <string name="time_up">Time\'s up!</string>
+    <string-array name="praise">
+        <item>Great!</item>
+        <item>Correct!</item>
+        <item>Nice one!</item>
+    </string-array>
+    <string-array name="wrong_messages">
+        <item>Wrong. Keep going!</item>
+        <item>Oops. Next one!</item>
+        <item>Not quite</item>
+    </string-array>
+    <string name="pitch_settings_subtitle">Concert pitch %1$s Hz • Cents %2$s • Transpose %3$s</string>
+    <string name="tuner_options_summary">Display options, accuracy, sound</string>
+    <string name="app_settings_summary">Note names, display, language, ad options</string>
+    <string name="premium_banner_title">Let\'s play!</string>
+    <string name="premium_banner_text">Tap to get full access without ads!</string>
+    <string name="about_section">About the app</string>
+    <string name="presets">Presets</string>
+    <string name="current_tuning">Current tuning</string>
+    <string name="browse">Browse</string>
+    <string name="advanced_settings">Advanced settings</string>
+    <string name="reset_all">Reset all</string>
+    <string name="concert_pitch">Concert pitch (Hz)</string>
+    <string name="cents_offset">Cents</string>
+    <string name="temperament">Temperament</string>
+    <string name="transpose">Transpose</string>
+    <string name="transposed_strings">Transposed strings</string>
+    <string name="decrease_by">Decrease by %1$s</string>
+    <string name="increase_by">Increase by %1$s</string>
+    <string name="preset_standard">Standard · A4 = 440 Hz</string>
+    <string name="preset_baroque">Baroque · A4 = 415 Hz</string>
+    <string name="preset_classical">Classical · A4 = 430 Hz</string>
+    <string name="preset_432">Verdi · A4 = 432 Hz</string>
+    <string name="preset_orchestra_442">Orchestra · A4 = 442 Hz</string>
+    <string name="preset_orchestra_443">Orchestra · A4 = 443 Hz</string>
+    <string name="headstock_option">Instrument headstock</string>
+    <string name="break_warning_option">String break warning</string>
+    <string name="text_hints">Text hints</string>
+    <string name="response">Response</string>
+    <string name="response_slow">Slow (default)</string>
+    <string name="response_medium">Medium</string>
+    <string name="response_fast">Fast</string>
+    <string name="meter_range">Meter range (accuracy)</string>
+    <string name="meter_range_value">Tuner: ±%1$d cents, Chromatic: ±%2$d cents</string>
+    <string name="string_sound">String sound (Tuner)</string>
+    <string name="string_sound_real">Real instrument sound</string>
+    <string name="string_sound_synth">Synthesized tone</string>
+    <string name="tolerance_title">In-tune tolerance</string>
+    <string name="note_names">Note names</string>
+    <string name="accidentals">Accidentals</string>
+    <string name="sharps_only">Sharps only (♯)</string>
+    <string name="flats_only">Flats only (♭)</string>
+    <string name="fullscreen_on_start">Full screen at start</string>
+    <string name="frequency_filter">Frequency filter</string>
+    <string name="frequency_filter_hint">Only listen in the instrument\'s range</string>
+    <string name="app_language">App language</string>
+    <string name="step_big">1.0</string>
+    <string name="step_small">0.1</string>
+    <string name="change_language">Change language</string>
 </resources>

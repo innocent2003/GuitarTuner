@@ -26,37 +26,16 @@
     <string name="tool_chord_quiz">Học hợp âm</string>
     <string name="tool_chord_library">Thư viện hợp âm</string>
     <string name="back">Quay lại</string>
-    <string name="beats_per_bar">Số phách mỗi ô nhịp</string>
-    <string name="tap_tempo">Gõ nhịp</string>
     <string name="start">Bắt đầu</string>
-    <string name="stop">Dừng</string>
-    <string name="chord_major">trưởng</string>
-    <string name="chord_minor">thứ</string>
     <string name="voicing_n">#%1$d · %2$s</string>
-    <string name="tap_to_hear">Chạm vào hình bấm để nghe hợp âm</string>
-    <string name="quiz_basic">Trưởng / thứ</string>
-    <string name="quiz_all">Tất cả</string>
-    <string name="quiz_question">Đây là hợp âm gì?</string>
     <string name="listen">Nghe</string>
-    <string name="next">Hợp âm tiếp theo</string>
-    <string name="quiz_correct">Chính xác!</string>
-    <string name="quiz_wrong">Chưa đúng, đây là %1$s</string>
-    <string name="quiz_score">Điểm: %1$d / %2$d</string>
-    <string name="settings_header_title">Lên dây · Chơi · Luyện tập</string>
-    <string name="settings_header_subtitle">Mọi thứ bạn cần để cây đàn luôn đúng tông.</string>
     <string name="calibration">Điều chỉnh cài đặt</string>
-    <string name="calibration_subtitle">Cao độ chuẩn A4 = %1$s Hz</string>
     <string name="calibration_hint">Cao độ chuẩn là 440 Hz. Đổi giá trị này khi cần chơi cùng nhạc cụ không chỉnh được (vd. piano).</string>
     <string name="a4_value">A4 = %1$s Hz</string>
     <string name="reset">Đặt lại</string>
     <string name="tuner_options">Tùy chỉnh bộ dò</string>
-    <string name="tuner_options_subtitle">Độ chính xác ±%1$d cent</string>
     <string name="tolerance_option">±%1$d cent</string>
     <string name="app_settings">Cài đặt ứng dụng</string>
-    <string name="app_settings_subtitle">Ngôn ngữ: %1$s · Giữ màn hình sáng: %2$s</string>
-    <string name="on">bật</string>
-    <string name="off">tắt</string>
-    <string name="language">Ngôn ngữ</string>
     <string name="language_system">Theo hệ thống</string>
     <string name="keep_screen_on">Giữ màn hình sáng khi lên dây</string>
     <string name="about_app">Giới thiệu về ứng dụng</string>
@@ -84,4 +63,105 @@
     <string name="free_tunings">Lên dây miễn phí</string>
     <string name="premium_tunings">Lên dây cao cấp</string>
     <string name="premium_badge">PRO</string>
+    <string name="premium">Premium</string>
+    <string name="premium_message">Premium (mở khóa mọi kiểu lên dây, không quảng cáo) sắp ra mắt.</string>
+    <string name="fullscreen">Toàn màn hình</string>
+    <string name="time_signature">Chữ ký</string>
+    <string name="metronome_sound">Âm thanh</string>
+    <string name="tap_here">VỖ NHẸ</string>
+    <string name="mute">Tắt tiếng</string>
+    <string name="decrease_bpm">Chậm hơn</string>
+    <string name="increase_bpm">Nhanh hơn</string>
+    <string name="beat_boxes_hint">Chạm vào một phách để đổi trọng âm</string>
+    <string name="instrument_guitar">Đàn ghi ta</string>
+    <string name="instrument_ukulele">Đàn ukulele</string>
+    <string name="play_chord">Nghe hợp âm</string>
+    <string name="previous_shape">Thế bấm trước</string>
+    <string name="next_shape">Thế bấm sau</string>
+    <string name="finger_legend">Màu ngón tay: trỏ, giữa, áp út, út</string>
+    <string name="remember_chord">Hãy nhớ hợp âm này</string>
+    <string name="tap_to_continue">Nhấn để tiếp tục</string>
+    <string name="get_ready">GET READY</string>
+    <string name="go">GO!</string>
+    <string name="which_chord">Hợp âm này là gì?</string>
+    <string name="score_label">SCORE</string>
+    <string name="seconds_format">%1$.1fs</string>
+    <string name="game_over">KẾT THÚC</string>
+    <string name="watch_ad_hint">Xem quảng cáo để có thêm 1 cơ hội</string>
+    <string name="watch_ad">Xem quảng cáo</string>
+    <string name="end_game">Tàn cuộc</string>
+    <string name="ad_not_ready">Hiện chưa có quảng cáo</string>
+    <string name="paused">Tạm dừng</string>
+    <string name="resume">Tiếp tục</string>
+    <string name="quit">Thoát</string>
+    <string name="your_score">Số điểm của bạn:</string>
+    <string name="high_score">Điểm cao!</string>
+    <string name="give_up">Từ bỏ</string>
+    <string name="replay">Lặp lại</string>
+    <string name="next_level">Kế tiếp</string>
+    <string name="keep_practicing">Tiếp tục tập luyện!</string>
+    <string name="well_done">Làm tốt lắm!</string>
+    <string name="excellent">Xuất sắc!</string>
+    <string name="perfect">Hoàn hảo!</string>
+    <string name="test_badge">Test</string>
+    <string name="level_locked">Đạt 1 sao ở bài kiểm tra trước để mở khóa</string>
+    <string name="time_up">Hết giờ!</string>
+    <string-array name="praise">
+        <item>Tuyệt quá!</item>
+        <item>Chính xác!</item>
+        <item>Hay lắm!</item>
+    </string-array>
+    <string-array name="wrong_messages">
+        <item>Sai. Tiếp tục!</item>
+        <item>Sai lầm. Đi tiếp!</item>
+        <item>Không chính xác</item>
+    </string-array>
+    <string name="pitch_settings_subtitle">Cao độ chuẩn %1$s Hz • Xu %2$s • Chuyển vị %3$s</string>
+    <string name="tuner_options_summary">Xem các tùy chọn, độ chính xác, âm thanh</string>
+    <string name="app_settings_summary">Tên nốt, hiển thị, ngôn ngữ, tùy chọn quảng cáo</string>
+    <string name="premium_banner_title">Hãy chơi!</string>
+    <string name="premium_banner_text">Nhấp vào và có toàn quyền truy cập mà không có quảng cáo!</string>
+    <string name="about_section">Giới thiệu về ứng dụng</string>
+    <string name="presets">Cài đặt trước</string>
+    <string name="current_tuning">Điều chỉnh hiện tại</string>
+    <string name="browse">Duyệt</string>
+    <string name="advanced_settings">Cài đặt nâng cao</string>
+    <string name="reset_all">Đặt lại tất cả</string>
+    <string name="concert_pitch">Cao độ buổi hòa nhạc (Hz)</string>
+    <string name="cents_offset">Xu</string>
+    <string name="temperament">Tính khí âm nhạc</string>
+    <string name="transpose">Chuyển vị</string>
+    <string name="transposed_strings">Chuỗi chuyển đổi</string>
+    <string name="decrease_by">Giảm %1$s</string>
+    <string name="increase_by">Tăng %1$s</string>
+    <string name="preset_standard">Tiêu chuẩn · A4 = 440 Hz</string>
+    <string name="preset_baroque">Baroque · A4 = 415 Hz</string>
+    <string name="preset_classical">Cổ điển · A4 = 430 Hz</string>
+    <string name="preset_432">Verdi · A4 = 432 Hz</string>
+    <string name="preset_orchestra_442">Dàn nhạc · A4 = 442 Hz</string>
+    <string name="preset_orchestra_443">Dàn nhạc · A4 = 443 Hz</string>
+    <string name="headstock_option">Headstock dụng cụ</string>
+    <string name="break_warning_option">Cảnh báo đứt dây</string>
+    <string name="text_hints">Gợi ý văn bản</string>
+    <string name="response">Sự phản ứng lại</string>
+    <string name="response_slow">Chậm (mặc định)</string>
+    <string name="response_medium">Vừa</string>
+    <string name="response_fast">Nhanh</string>
+    <string name="meter_range">Phạm vi biểu đồ (độ chính xác)</string>
+    <string name="meter_range_value">Tuner: ±%1$d xu, Sắc: ±%2$d xu</string>
+    <string name="string_sound">Âm thanh của dây (Tuner)</string>
+    <string name="string_sound_real">Âm thanh nhạc cụ thực</string>
+    <string name="string_sound_synth">Âm tổng hợp</string>
+    <string name="tolerance_title">Ngưỡng đúng tông</string>
+    <string name="note_names">Tên của các âm thanh</string>
+    <string name="accidentals">Dấu hóa</string>
+    <string name="sharps_only">Chỉ dấu thăng (♯)</string>
+    <string name="flats_only">Chỉ dấu giáng (♭)</string>
+    <string name="fullscreen_on_start">Chế độ toàn màn hình khi khởi động</string>
+    <string name="frequency_filter">Bộ lọc tần số</string>
+    <string name="frequency_filter_hint">Chỉ nghe trong âm vực của nhạc cụ</string>
+    <string name="app_language">Ngôn ngữ ứng dụng</string>
+    <string name="step_big">1,0</string>
+    <string name="step_small">0,1</string>
+    <string name="change_language">Thay đổi ngôn ngữ</string>
 </resources>

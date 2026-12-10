@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Premium banner on the Settings tab: dark stage with a teal spotlight and a purple corner. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape><solid android:color="#FF0E1016" /></shape>
+    </item>
+    <item>
+        <shape>
+            <gradient android:type="radial" android:centerX="0.7" android:centerY="0.15" android:gradientRadius="70%p"
+                android:startColor="#AA1DE9C8" android:centerColor="#3313807A" android:endColor="#000E1016" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <gradient android:type="radial" android:centerX="0.05" android:centerY="0.2" android:gradientRadius="45%p"
+                android:startColor="#996D28D9" android:endColor="#006D28D9" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <gradient android:angle="270" android:startColor="#00000000" android:endColor="#FF0E0F12" />
+        </shape>
+    </item>
+</layer-list>
