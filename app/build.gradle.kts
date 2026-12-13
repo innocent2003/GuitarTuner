@@ -47,14 +47,12 @@ dependencies {
     implementation("com.android.billingclient:billing:6.0.1")
     // WorkManager
     implementation("androidx.work:work-runtime:2.9.0")
-    // Ads
-    implementation("com.google.android.gms:play-services-ads:23.2.0")
+    // Ads (AdMob is libs.play.services.ads above). The Yandex Mobile Ads 7.0.0 and AppMetrica
+    // SDKs were removed: the app does not use them, and Yandex Ads 7.0.0 starts by itself and
+    // crashes on new Android versions ("protocol TLSv1 is not supported").
     implementation("com.google.android.gms:play-services-ads-identifier:18.0.1")
-    implementation("com.yandex.android:mobileads:7.0.0")
     implementation("com.facebook.android:audience-network-sdk:6.14.0")
     implementation("com.applovin:applovin-sdk:12.3.0")
-    // AppMetrica
-    implementation("com.yandex.android:appmetrica-sdk:5.5.0")
     // Profile Installer
     implementation("androidx.profileinstaller:profileinstaller:1.3.1")
 
