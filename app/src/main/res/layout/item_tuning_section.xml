@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Title of a group of tunings (top of the section card). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="16dp"
     android:layout_marginTop="16dp"
-    android:background="@drawable/bg_section_card"
+    android:background="@drawable/bg_section_top"
     android:orientation="vertical"
-    android:paddingVertical="8dp">
+    android:paddingTop="18dp">
 
     <TextView
         android:id="@+id/section_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="14dp"
-        android:layout_marginTop="10dp"
         android:textColor="@color/white"
         android:textSize="22sp" />
 
@@ -23,10 +23,4 @@
         android:layout_marginHorizontal="14dp"
         android:layout_marginTop="14dp"
         android:background="@color/divider" />
-
-    <LinearLayout
-        android:id="@+id/section_items"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical" />
 </LinearLayout>

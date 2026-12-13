@@ -34,6 +34,7 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
     implementation(libs.material)
+    implementation(libs.androidx.recyclerview)
 
     implementation(libs.play.services.ads)
     implementation(libs.user.messaging.platform)
