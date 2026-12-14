@@ -147,6 +147,14 @@ class AppSettings(context: Context) {
 
     fun setBestScore(levelId: String, score: Int) = prefs.edit { putInt("chord_best_$levelId", score) }
 
+    /**
+     * The first-launch instrument picker has been shown. Installs from before it existed
+     * (they already have a saved tuning) count as done.
+     */
+    var onboardingDone: Boolean
+        get() = prefs.getBoolean(KEY_ONBOARDING, prefs.contains(KEY_TUNING))
+        set(value) = prefs.edit { putBoolean(KEY_ONBOARDING, value) }
+
     /** Apply stored values to global state (call once at startup). */
     fun apply(context: Context) {
         Notes.a4 = a4.toDouble()
@@ -198,6 +206,7 @@ class AppSettings(context: Context) {
         private const val KEY_SOUND = "metronome_sound"
         private const val KEY_MUTED = "metronome_muted"
         private const val KEY_CHORD_INSTRUMENT = "chord_instrument"
+        private const val KEY_ONBOARDING = "onboarding_done"
 
         val A4_RANGE = 410f..470f
         val CENTS_RANGE = -50f..50f

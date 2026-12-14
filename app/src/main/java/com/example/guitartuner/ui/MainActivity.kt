@@ -72,7 +72,9 @@ class MainActivity : AppCompatActivity() {
         supportFragmentManager.addOnBackStackChangedListener { updateChrome() }
         currentTab = savedInstanceState?.getInt(KEY_TAB, R.id.nav_tuner) ?: R.id.nav_tuner
         updateNavSelection()
-        if (savedInstanceState == null) showTab(currentTab)
+        if (savedInstanceState == null) {
+            if (settings.onboardingDone) showTab(currentTab) else showOnboarding()
+        }
         updateChrome()
 
         findViewById<View>(R.id.premium_button).setOnClickListener { showPremium() }
@@ -135,8 +137,29 @@ class MainActivity : AppCompatActivity() {
     /** Height of the system navigation bar; kept clear by the tab bar, or by padding without it. */
     private var bottomInset = 0
 
+    /** First launch: the instrument picker fills the screen (no top bar, no tabs). */
+    private fun showOnboarding() {
+        supportFragmentManager.beginTransaction()
+            .setReorderingAllowed(true)
+            .replace(R.id.fragment_container, OnboardingFragment())
+            .commitNow() // so the top bar and tabs are hidden right away
+    }
+
+    /** Called by [OnboardingFragment] once an instrument is picked (or skipped). */
+    fun finishOnboarding(tab: Int) {
+        settings.onboardingDone = true
+        currentTab = tab
+        updateNavSelection()
+        showTab(tab)
+        supportFragmentManager.executePendingTransactions()
+        updateChrome()
+    }
+
+    private val onboardingShown: Boolean
+        get() = supportFragmentManager.findFragmentById(R.id.fragment_container) is OnboardingFragment
+
     private fun updateChrome() {
-        val root = supportFragmentManager.backStackEntryCount == 0
+        val root = supportFragmentManager.backStackEntryCount == 0 && !onboardingShown
         val visibility = if (root) View.VISIBLE else View.GONE
         for (id in listOf(R.id.nav_divider, R.id.nav_bar)) findViewById<View>(id).visibility = visibility
         // The Settings tab starts with its own banner instead of the top bar.

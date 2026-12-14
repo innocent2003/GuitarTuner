@@ -170,4 +170,17 @@ A guitar tuner with chromatic tuner, metronome and chord tools.</string>
     <string name="step_big">1.0</string>
     <string name="step_small">0.1</string>
     <string name="change_language">Change language</string>
+    <string name="onboarding_title">How do you want to tune?</string>
+    <string name="onboarding_subtitle">You can change this later</string>
+    <string name="skip_for_now">Skip for now</string>
+    <string name="all_sounds">All sounds</string>
+    <string name="inst_guitar">Guitar</string>
+    <string name="inst_bass_guitar">Bass guitar</string>
+    <string name="inst_ukulele">Ukulele</string>
+    <string name="inst_violin">Violin</string>
+    <string name="inst_viola">Viola</string>
+    <string name="inst_cello">Cello</string>
+    <string name="inst_doublebass">Double bass</string>
+    <string name="inst_flute">Flute</string>
+    <string name="inst_trumpet">Trumpet</string>
 </resources>

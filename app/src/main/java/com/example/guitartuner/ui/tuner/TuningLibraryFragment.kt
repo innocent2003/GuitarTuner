@@ -237,7 +237,10 @@ class TuningLibraryFragment : Fragment(R.layout.fragment_tuning_library) {
 
         /** Icon for an instrument name from tunings.json. */
         fun iconFor(instrument: String): Int = when (instrument.lowercase()) {
-            "ukulele", "cavaquinho", "balalaika", "domra" -> R.drawable.ic_inst_ukulele
+            "ukulele", "cavaquinho" -> R.drawable.ic_inst_ukulele
+            "banjo" -> R.drawable.ic_inst_banjo
+            "mandolin", "bouzouki", "domra" -> R.drawable.ic_inst_mandolin
+            "balalaika" -> R.drawable.ic_inst_balalaika
             "violin", "viola", "cello", "doublebass", "fiddle" -> R.drawable.ic_inst_violin
             "clarinet", "oboe", "flute", "saxophone", "trumpet", "trombone" -> R.drawable.ic_inst_wind
             else -> R.drawable.ic_inst_guitar

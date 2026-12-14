@@ -164,4 +164,17 @@
     <string name="step_big">1,0</string>
     <string name="step_small">0,1</string>
     <string name="change_language">Thay đổi ngôn ngữ</string>
+    <string name="onboarding_title">Bạn muốn điều chỉnh như thế nào?</string>
+    <string name="onboarding_subtitle">Bạn có thể thay đổi nó sau</string>
+    <string name="skip_for_now">Bỏ qua bây giờ</string>
+    <string name="all_sounds">Tất cả các âm thanh</string>
+    <string name="inst_guitar">Đàn ghi ta</string>
+    <string name="inst_bass_guitar">Guitar bass</string>
+    <string name="inst_ukulele">Đàn ukulele</string>
+    <string name="inst_violin">Đàn vi ô lông</string>
+    <string name="inst_viola">Đàn viola</string>
+    <string name="inst_cello">Đàn cello</string>
+    <string name="inst_doublebass">Đàn contrabass</string>
+    <string name="inst_flute">Sáo</string>
+    <string name="inst_trumpet">Kèn trumpet</string>
 </resources>
