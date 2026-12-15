@@ -8,7 +8,7 @@ import androidx.annotation.RawRes
 import java.nio.ByteOrder
 import kotlin.math.floor
 
-/** Decodes a compressed audio resource (e.g. res/raw/*.ogg) to 16-bit mono PCM. */
+/** Decodes a compressed audio resource (e.g. res/raw files) to 16-bit mono PCM. */
 object SampleDecoder {
 
     private const val TIMEOUT_US = 10_000L
