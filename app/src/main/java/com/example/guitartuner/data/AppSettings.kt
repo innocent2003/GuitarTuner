@@ -148,12 +148,18 @@ class AppSettings(context: Context) {
     fun setBestScore(levelId: String, score: Int) = prefs.edit { putInt("chord_best_$levelId", score) }
 
     /**
-     * The first-launch instrument picker has been shown. Installs from before it existed
-     * (they already have a saved tuning) count as done.
+     * The first-launch instrument picker has been shown on this install. Kept as a marker
+     * file in noBackupFilesDir, not in the preferences: Android's Auto Backup restores the
+     * preferences after a reinstall, and the picker must show again on every new install
+     * (and after "Clear data").
      */
     var onboardingDone: Boolean
-        get() = prefs.getBoolean(KEY_ONBOARDING, prefs.contains(KEY_TUNING))
-        set(value) = prefs.edit { putBoolean(KEY_ONBOARDING, value) }
+        get() = onboardingMarker.exists()
+        set(value) {
+            if (value) runCatching { onboardingMarker.createNewFile() } else onboardingMarker.delete()
+        }
+
+    private val onboardingMarker = java.io.File(context.applicationContext.noBackupFilesDir, "onboarding_done")
 
     /** Apply stored values to global state (call once at startup). */
     fun apply(context: Context) {
@@ -206,7 +212,6 @@ class AppSettings(context: Context) {
         private const val KEY_SOUND = "metronome_sound"
         private const val KEY_MUTED = "metronome_muted"
         private const val KEY_CHORD_INSTRUMENT = "chord_instrument"
-        private const val KEY_ONBOARDING = "onboarding_done"
 
         val A4_RANGE = 410f..470f
         val CENTS_RANGE = -50f..50f
