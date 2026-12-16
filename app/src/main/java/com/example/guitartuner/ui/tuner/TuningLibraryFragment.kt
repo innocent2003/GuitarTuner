@@ -51,6 +51,9 @@ class TuningLibraryFragment : Fragment(R.layout.fragment_tuning_library) {
         repository = TuningRepository.get(requireContext())
 
         val list = view.findViewById<RecyclerView>(R.id.list)
+        // The layout manager must be set before inflating into the list: RecyclerView builds
+        // the header's layout params through it (and throws without one).
+        list.layoutManager = LinearLayoutManager(requireContext())
         header = LayoutInflater.from(requireContext()).inflate(R.layout.view_tuning_library_header, list, false)
         instrumentRow = header.findViewById(R.id.instrument_row)
         typeScroll = header.findViewById(R.id.type_scroll)
@@ -58,7 +61,6 @@ class TuningLibraryFragment : Fragment(R.layout.fragment_tuning_library) {
         categoryText = header.findViewById(R.id.category_text)
         header.findViewById<View>(R.id.category_button).setOnClickListener { showCategoryMenu(it) }
 
-        list.layoutManager = LinearLayoutManager(requireContext())
         list.adapter = adapter
         list.setHasFixedSize(true)
 
